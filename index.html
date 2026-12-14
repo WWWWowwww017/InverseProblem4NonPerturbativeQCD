@@ -767,36 +767,23 @@
           </div>
         </div>
 
-        <!-- A-04: Tabbed Discussions -->
-        <div class="app-block" id="app-discussions" data-reveal>
-          <div class="pillar-step-head">
+        <!-- A-04: Sequential Discussions -->
+        <div class="app-block" id="app-discussions">
+          <div class="pillar-step-head" data-reveal>
             <span class="pillar-num">04</span>
             <div>
               <h3><span class="lang-zh">渐进重构、参数稳定平台与物理深度讨论</span><span class="lang-en">Progressive Reconstruction, Stability Plateaus &amp; Physical Discussions</span></h3>
             </div>
           </div>
 
-          <div class="tab-shell" data-tabs>
-            <div class="tab-bar" role="tablist" aria-label="Application 详细分析切换" data-label-zh="Application 详细分析切换" data-label-en="Application detailed analysis tabs">
-              <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="tab-evolution" id="btn-evolution">
-                <span class="lang-zh">6 步渐进重构</span><span class="lang-en">6-Step Evolution</span>
-              </button>
-              <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-plateaus" id="btn-plateaus">
-                <span class="lang-zh">五参数稳定平台</span><span class="lang-en">Stability Plateaus</span>
-              </button>
-              <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-convergence" id="btn-convergence">
-                <span class="lang-zh">解的收敛性</span><span class="lang-en">Convergence</span>
-              </button>
-              <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-duality-borel" id="btn-duality-borel">
-                <span class="lang-zh">夸克–强子对偶与 Borel 变换</span><span class="lang-en">Duality &amp; Borel</span>
-              </button>
-              <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-decomposition" id="btn-decomposition">
-                <span class="lang-zh">谱分解与凝聚超收敛</span><span class="lang-en">Spectral Decomposition</span>
-              </button>
-            </div>
-
-            <!-- Tab 1: 6-step evolution -->
-            <div class="tab-panel is-active" role="tabpanel" id="tab-evolution" aria-labelledby="btn-evolution">
+          <div class="discussion-stack">
+            <!-- 4.1: 6-step evolution -->
+            <section class="discussion-panel" id="tab-evolution" data-reveal>
+              <div class="discussion-panel-head">
+                <span class="discussion-panel-num">4.1</span>
+                <h4><span class="lang-zh">6 步渐进重构</span><span class="lang-en">6-Step Evolution</span></h4>
+              </div>
+              <div class="discussion-panel-body">
               <p class="tab-intro">
                 <span class="lang-zh">逐步引入正则化、边界条件与物理先验的 6 步重构过程。判据要求解在所有方法参数上存在稳定平台且在 <span class="math-inline" data-math="s\simeq\Lambda">s ≃ Λ</span> 附近平顺贴合 OPE：<strong>(e) 加入 <span class="math-inline" data-math="\pi">π</span> 与 <span class="math-inline" data-math="a_1(1260)">a₁(1260)</span> 满足全部判据并被最终采纳</strong>；(f) 再引入 <span class="math-inline" data-math="a_1(1640)">a₁(1640)</span> 后高能端 <span class="math-inline" data-math="s\in[4,6]\ \mathrm{GeV}^2">s ∈ [4,6] GeV²</span> 出现振荡偏离 OPE，因而被排除。</span>
                 <span class="lang-en">Six-step progression incorporating regularization, boundary conditions, and physical priors. Reliable solutions must exhibit stability plateaus and match <span class="math-inline" data-math="\rho^{\mathrm{OPE}}(s)">ρOPE(s)</span> smoothly near <span class="math-inline" data-math="s\simeq\Lambda">s ≃ Λ</span>: <strong>(e) <span class="math-inline" data-math="\pi + a_1(1260)">π + a₁(1260)</span> passes both criteria and is adopted</strong>, whereas (f) adding <span class="math-inline" data-math="a_1(1640)">a₁(1640)</span> induces high-<span class="math-inline" data-math="s">s</span> oscillations and is excluded at current input precision.</span>
@@ -845,10 +832,16 @@
                   <figcaption><strong>(f) ✗</strong> <span class="lang-zh">+ <span class="math-inline" data-math="a_1(1640)">a₁(1640)</span>：高能端振荡偏离 OPE（排除）</span><span class="lang-en">+ <span class="math-inline" data-math="a_1(1640)">a₁(1640)</span>: high-<span class="math-inline" data-math="s">s</span> deviation (excluded)</span></figcaption>
                 </figure>
               </div>
-            </div>
+              </div>
+            </section>
 
-            <!-- Tab 2: Stability Plateaus -->
-            <div class="tab-panel" role="tabpanel" id="tab-plateaus" aria-labelledby="btn-plateaus" hidden>
+            <!-- 4.2: Stability Plateaus -->
+            <section class="discussion-panel" id="tab-plateaus" data-reveal>
+              <div class="discussion-panel-head">
+                <span class="discussion-panel-num">4.2</span>
+                <h4><span class="lang-zh">五参数稳定平台</span><span class="lang-en">Stability Plateaus</span></h4>
+              </div>
+              <div class="discussion-panel-body">
               <p class="tab-intro">
                 <span class="lang-zh">物理观测量应对方法参数不敏感。重构的 <span class="math-inline" data-math="f_\pi">fπ</span>（黑）、<span class="math-inline" data-math="f_{a_1}">fa₁</span>（紫）及连续谱范数（蓝）在五个参数上均表现出宽广平坦的稳定平台：<span class="math-inline" data-math="\alpha\in[10^{-18},10^{-15}]">α ∈ [10⁻¹⁸, 10⁻¹⁵]</span>（跨越 3 个量级）、<span class="math-inline" data-math="\Lambda\in[5,10]\ \mathrm{GeV}^2">Λ ∈ [5, 10] GeV²</span>、<span class="math-inline" data-math="q_{\mathrm{up}}^2\in[-20,-6]\ \mathrm{GeV}^2">q²up ∈ [−20, −6] GeV²</span>、<span class="math-inline" data-math="q_{\mathrm{low}}^2\in[-300,-100]\ \mathrm{GeV}^2">q²low ∈ [−300, −100] GeV²</span> 与 <span class="math-inline" data-math="\sigma_0\in[-1000,-400]\ \mathrm{GeV}^2">σ₀ ∈ [−1000, −400] GeV²</span>。</span>
                 <span class="lang-en">Physical observables exhibit broad stability plateaus across all five method parameters: <span class="math-inline" data-math="\alpha\in[10^{-18},10^{-15}]">α ∈ [10⁻¹⁸, 10⁻¹⁵]</span> (spanning three orders of magnitude), <span class="math-inline" data-math="\Lambda\in[5,10]\ \mathrm{GeV}^2">Λ ∈ [5, 10] GeV²</span>, <span class="math-inline" data-math="q_{\mathrm{up}}^2\in[-20,-6]\ \mathrm{GeV}^2">q²up ∈ [−20, −6] GeV²</span>, <span class="math-inline" data-math="q_{\mathrm{low}}^2\in[-300,-100]\ \mathrm{GeV}^2">q²low ∈ [−300, −100] GeV²</span>, and <span class="math-inline" data-math="\sigma_0\in[-1000,-400]\ \mathrm{GeV}^2">σ₀ ∈ [−1000, −400] GeV²</span>.</span>
@@ -890,10 +883,16 @@
                   <figcaption><strong>(e)</strong> <span class="math-inline" data-math="\sigma_0">σ₀</span>-<span class="lang-zh">依赖性</span><span class="lang-en">dependence</span></figcaption>
                 </figure>
               </div>
-            </div>
+              </div>
+            </section>
 
-            <!-- Tab 3: Convergence of solutions -->
-            <div class="tab-panel" role="tabpanel" id="tab-convergence" aria-labelledby="btn-convergence" hidden>
+            <!-- 4.3: Convergence of solutions -->
+            <section class="discussion-panel" id="tab-convergence" data-reveal>
+              <div class="discussion-panel-head">
+                <span class="discussion-panel-num">4.3</span>
+                <h4><span class="lang-zh">解的收敛性</span><span class="lang-en">Convergence</span></h4>
+              </div>
+              <div class="discussion-panel-body">
               <p class="tab-intro">
                 <span class="lang-zh">在真实物理问题中直接验证解的收敛性：随着输入从<strong>纯 LO</strong>（<span class="math-inline" data-math="f_\pi = 106.9\ \mathrm{MeV}">fπ = 106.9 MeV</span>）逐步升级为 <strong>LO + 凝聚</strong>（<span class="math-inline" data-math="126.5\ \mathrm{MeV}">126.5 MeV</span>）直至 <strong>LO + NLO + 凝聚</strong>（<span class="math-inline" data-math="130.8\ \mathrm{MeV}">130.8 MeV</span>），衰变常数单调逼近实验值（<span class="math-inline" data-math="130.57\ \mathrm{MeV}">130.57 MeV</span>），谱函数与 ALEPH 数据及高能 OPE 吻合度同步提升。作为对照，仅输入次要的纯 NLO 项（约占 10% 动力学）给出 <span class="math-inline" data-math="f_\pi = 33.0\ \mathrm{MeV}">fπ = 33.0 MeV</span>，亦直观印证解的唯一性。</span>
                 <span class="lang-en">Direct physical demonstration of convergence: upgrading the input from <strong>pure LO</strong> (<span class="math-inline" data-math="f_\pi=106.9\ \mathrm{MeV}">106.9 MeV</span>) to <strong>LO + condensates</strong> (<span class="math-inline" data-math="126.5\ \mathrm{MeV}">126.5 MeV</span>) and <strong>full LO + NLO + condensates</strong> (<span class="math-inline" data-math="130.8\ \mathrm{MeV}">130.8 MeV</span>) systematically drives <span class="math-inline" data-math="f_\pi">fπ</span> toward experiment (<span class="math-inline" data-math="130.57\ \mathrm{MeV}">130.57 MeV</span>) and sharpens agreement with ALEPH data. Pure NLO alone (~10% of input) yields <span class="math-inline" data-math="33.0\ \mathrm{MeV}">33.0 MeV</span>, illustrating uniqueness as well.</span>
@@ -928,13 +927,19 @@
                   <figcaption><strong>(d)</strong> <span class="lang-zh">纯 NLO 对照：<span class="math-inline" data-math="f_\pi=33.0\ \mathrm{MeV},\ f_{a_1}=88.5\ \mathrm{MeV}">fπ = 33.0 MeV, fa₁ = 88.5 MeV</span></span><span class="lang-en">Pure NLO control: <span class="math-inline" data-math="f_\pi=33.0\ \mathrm{MeV},\ f_{a_1}=88.5\ \mathrm{MeV}">fπ = 33.0 MeV, fa₁ = 88.5 MeV</span></span></figcaption>
                 </figure>
               </div>
-            </div>
+              </div>
+            </section>
 
-            <!-- Tab 4: Quark-Hadron Duality & Borel Transformation -->
-            <div class="tab-panel" role="tabpanel" id="tab-duality-borel" aria-labelledby="btn-duality-borel" hidden>
+            <!-- 4.4: Quark-Hadron Duality & Borel Transformation -->
+            <section class="discussion-panel" id="tab-duality-borel" data-reveal>
+              <div class="discussion-panel-head">
+                <span class="discussion-panel-num">4.4</span>
+                <h4><span class="lang-zh">夸克–强子对偶与 Borel 变换</span><span class="lang-en">Duality &amp; Borel</span></h4>
+              </div>
+              <div class="discussion-panel-body">
               <div class="figure-grid-2">
                 <div class="discussion-card">
-                  <h4><span class="lang-zh">夸克–强子对偶在高能自动涌现</span><span class="lang-en">Quark–Hadron Duality Emerges Naturally</span></h4>
+                  <h5><span class="lang-zh">夸克–强子对偶在高能自动涌现</span><span class="lang-en">Quark–Hadron Duality Emerges Naturally</span></h5>
                   <p>
                     <span class="lang-zh">反问题仅在微扰可靠的 <span class="math-inline" data-math="s \geqslant \Lambda">s ≥ Λ</span> 处使用对偶输入，但反演结果在 <span class="math-inline" data-math="s \gtrsim 5\ \mathrm{GeV}^2">s ≳ 5 GeV²</span> 自动贴合 OPE，对偶破缺 <span class="math-inline" data-math="\|\rho-\rho^{\mathrm{OPE}}\|_{L^2(5,\Lambda)}/\|\rho^{\mathrm{OPE}}\|_{L^2(5,\Lambda)}">‖ρ − ρOPE‖/‖ρOPE‖</span> 仅为 <strong>(1–4)%</strong>。相比之下，QCD 求和规则在低能区强加整体对偶，需引入强通道依赖的自由阈值参数 <span class="math-inline" data-math="s_0^\pi\simeq 0.7\ \mathrm{GeV}^2">s₀π ≃ 0.7 GeV²</span>、<span class="math-inline" data-math="s_0^{a_1}\simeq(1.3\text{--}1.7)\ \mathrm{GeV}^2">s₀a₁ ≃ (1.3–1.7) GeV²</span>。</span>
                     <span class="lang-en">Duality is assumed only for <span class="math-inline" data-math="s \geqslant \Lambda">s ≥ Λ</span>, yet the reconstructed spectrum matches OPE automatically for <span class="math-inline" data-math="s \gtrsim 5\ \mathrm{GeV}^2">s ≳ 5 GeV²</span> with only <strong>(1–4)%</strong> duality violation—eliminating QCD sum rules' low-energy duality ansatz and channel-dependent <span class="math-inline" data-math="s_0">s₀</span>.</span>
@@ -949,7 +954,7 @@
                 </div>
 
                 <div class="discussion-card">
-                  <h4><span class="lang-zh">无需 Borel 变换，结果高度等价</span><span class="lang-en">No Borel Transformation Needed</span></h4>
+                  <h5><span class="lang-zh">无需 Borel 变换，结果高度等价</span><span class="lang-en">No Borel Transformation Needed</span></h5>
                   <p>
                     <span class="lang-zh">将色散核换为 Borel 核 <span class="math-inline" data-math="e^{-s/M^2}">exp(−s/M²)</span>（<span class="math-inline" data-math="M^2\in[5,100]\ \mathrm{GeV}^2">M² ∈ [5, 100] GeV²</span>）求解逆问题，得到 <span class="math-inline" data-math="f_\pi^{\mathrm{Borel}}=128.8\ \mathrm{MeV}">128.8 MeV</span>、<span class="math-inline" data-math="f_{a_1}^{\mathrm{Borel}}=277.1\ \mathrm{MeV}">277.1 MeV</span>，与无 Borel 变换结果（<span class="math-inline" data-math="130.8 / 274.9\ \mathrm{MeV}">130.8 / 274.9 MeV</span>）相差不超过 <span class="math-inline" data-math="2\ \mathrm{MeV}">2 MeV</span> 且谱曲线几乎完全重叠——彻底避免了 QCD 求和规则中 Borel 窗口选取的任意性。</span>
                     <span class="lang-en">Solving the Borel-transformed inverse equation yields <span class="math-inline" data-math="f_\pi^{\mathrm{Borel}}=128.8\ \mathrm{MeV}">128.8 MeV</span> and <span class="math-inline" data-math="f_{a_1}^{\mathrm{Borel}}=277.1\ \mathrm{MeV}">277.1 MeV</span>—matching the un-Borelized spectrum within ~2 MeV and eliminating arbitrary Borel-window prescriptions.</span>
@@ -963,10 +968,16 @@
                   </figure>
                 </div>
               </div>
-            </div>
+              </div>
+            </section>
 
-            <!-- Tab 5: Spectral Decomposition & Superconvergence -->
-            <div class="tab-panel" role="tabpanel" id="tab-decomposition" aria-labelledby="btn-decomposition" hidden>
+            <!-- 4.5: Spectral Decomposition & Superconvergence -->
+            <section class="discussion-panel" id="tab-decomposition" data-reveal>
+              <div class="discussion-panel-head">
+                <span class="discussion-panel-num">4.5</span>
+                <h4><span class="lang-zh">谱分解与凝聚超收敛</span><span class="lang-en">Spectral Decomposition</span></h4>
+              </div>
+              <div class="discussion-panel-body">
               <p class="tab-intro">
                 <span class="lang-zh">利用逆问题的线性性，可将总谱权 <span class="math-inline" data-math="\int_{t_{\min}}^{\Lambda}\mathrm{d}s\,\rho(s) = f_\pi^2 + f_{a_1}^2\eta + \int_{s_{\mathrm{th}}}^{\Lambda}\mathrm{d}s\,\rho^c(s)">∫ ρ(s) ds = fπ² + fa₁²η + ∫ ρc(s) ds</span>（其中 <span class="math-inline" data-math="\eta \equiv \int_{s_{\mathrm{th}}}^{\Lambda}\mathrm{d}s\,\mathbb{BW}(s,M_{a_1},\Gamma_{a_1}) = 0.80">η = 0.80</span>）逐项分解到 OPE 各输入分量。表中显式揭示两点物理洞察：(1) 真空凝聚不仅贡献基态，还显著贡献激发态与连续谱；(2) 每个凝聚项在三列中的数值之和严格抵消为零，验证了超收敛关系 <span class="math-inline" data-math="\int_0^\infty \mathrm{d}s\,\rho_i(s) = 0">∫ ρi(s) ds = 0</span>。</span>
                 <span class="lang-en">By linearity, the total spectral weight <span class="math-inline" data-math="\int_{t_{\min}}^{\Lambda}\mathrm{d}s\,\rho(s) = f_\pi^2 + f_{a_1}^2\eta + \int_{s_{\mathrm{th}}}^{\Lambda}\mathrm{d}s\,\rho^c(s)">∫ ρ(s) ds = fπ² + fa₁²η + ∫ ρc(s) ds</span> (<span class="math-inline" data-math="\eta = 0.80">η = 0.80</span>) decomposes across individual OPE terms. Condensates contribute to ground state, excited state, and continuum alike, and each condensate row sums to zero within numerical accuracy—explicitly verifying condensate superconvergence <span class="math-inline" data-math="\int_0^\infty \mathrm{d}s\,\rho_i(s) = 0">∫ ρi(s) ds = 0</span>.</span>
@@ -1025,7 +1036,8 @@
                   </tbody>
                 </table>
               </div>
-            </div>
+              </div>
+            </section>
           </div>
         </div>
 
@@ -1137,13 +1149,13 @@
               <span class="badge badge--id">arXiv:2612.03280</span>
             </div>
             <h3>
-              <span class="lang-zh">飞米学质子–质子源函数反演</span>
+              <span class="lang-zh">费米镜的质子–质子源函数反演</span>
               <span class="lang-en">Proton–Proton Source Function in Femtoscopy</span>
             </h3>
             <p class="broader-paper-title">Model-Independent Reconstruction of the Proton-Proton Source Function via Regularized Inversion</p>
             <p class="broader-authors">A.-S. Xiong, Q.-W. Yuan, D.-L. Ge, M.-Z. Liu, F.-S. Yu, Z.-W. Liu, L.-S. Geng</p>
             <p class="broader-desc">
-              <span class="lang-zh">直接反演飞米学 Koonin–Pratt 积分方程，采用加权 Tikhonov 正则化与拟最优准则，无需预设高斯形状即可从 ALICE 实验 <span class="math-inline" data-math="pp">pp</span> 与 Pb–Pb 关联函数重构有效 <span class="math-inline" data-math="p\text{--}p">p–p</span> 发射源，揭示显著的非高斯长尾与核–晕结构演化。</span>
+              <span class="lang-zh">直接反演费米镜 Koonin–Pratt 积分方程，采用加权 Tikhonov 正则化与拟最优准则，无需预设高斯形状即可从 ALICE 实验 <span class="math-inline" data-math="pp">pp</span> 与 Pb–Pb 关联函数重构有效 <span class="math-inline" data-math="p\text{--}p">p–p</span> 发射源，揭示显著的非高斯长尾与核–晕结构演化。</span>
               <span class="lang-en">Inverts the Koonin–Pratt integral equation via weighted Tikhonov regularization and quasi-optimality directly from ALICE <span class="math-inline" data-math="pp">pp</span> and Pb–Pb correlation data without a Gaussian ansatz, revealing non-Gaussian resonance-fed tails and core–corona evolution.</span>
             </p>
             <div class="broader-formula">
