@@ -1,6 +1,6 @@
 # Inverse Problem Approach for Non-Perturbative QCD
 
-兰州大学非微扰 QCD 逆问题方法研究展示网站（纯静态架构，支持本地双击 `index.html` 离线浏览及 GitHub Pages 直接部署）。
+兰州大学非微扰 QCD 反问题方法研究展示网站（纯静态架构，支持本地双击 `index.html` 离线浏览及 GitHub Pages 直接部署）。
 
 ## 站点结构
 
