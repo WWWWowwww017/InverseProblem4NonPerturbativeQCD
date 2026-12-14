@@ -2081,6 +2081,117 @@ main {
   color: var(--navy);
 }
 
+/* Section 06: Team Showcase & Faculty Links */
+.team-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 28px 32px;
+  align-items: start;
+}
+
+.team-photo-figure .figure-trigger {
+  padding: 6px;
+  border-top: 2px solid var(--navy);
+}
+
+.team-photo-figure .figure-trigger img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.team-overview {
+  min-width: 0;
+  padding: 22px 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--navy);
+}
+
+.team-overview h3 {
+  margin: 0 0 12px;
+  color: var(--navy);
+  font: 600 18px/1.35 var(--sans);
+}
+
+.team-intro {
+  margin: 0 0 16px;
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.78;
+}
+
+.team-highlights {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.72;
+}
+
+.team-highlights strong {
+  color: var(--navy);
+}
+
+.team-members-block {
+  margin-top: 32px;
+}
+
+.team-member-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.team-member-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--navy);
+}
+
+.team-member-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.team-member-head h4 {
+  margin: 0;
+  color: var(--navy);
+  font: 600 18px/1.3 var(--sans);
+}
+
+.team-member-desc {
+  margin: 0;
+  flex: 1 1 auto;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.72;
+}
+
+.team-member-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.team-member-links .action-btn {
+  padding: 7px 12px;
+  font-size: 12.5px;
+}
+
 /* Responsive adjustments for V2 layout */
 @media (max-width: 1180px) {
   .advantages-grid {
@@ -2095,8 +2206,12 @@ main {
   .split-showcase,
   .split-showcase--compact,
   .result-hero-grid,
+  .team-showcase,
   .dual-boxes {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .team-member-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .trio-grid,
   .trio-grid--two {
@@ -2113,6 +2228,7 @@ main {
   .logic-grid,
   .advantages-grid,
   .broader-grid,
+  .team-member-grid,
   .figure-pair,
   .figure-grid-2 {
     grid-template-columns: minmax(0, 1fr);
@@ -2161,7 +2277,9 @@ main {
   .paper-header-bar {
     padding: 18px 0 22px;
   }
-  .broader-card {
+  .broader-card,
+  .team-overview,
+  .team-member-card {
     padding: 16px;
   }
 }
