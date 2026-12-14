@@ -3,131 +3,324 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#152c28">
-  <meta name="description" content="ηc 与 J/ψ 逆问题代码、归档结果和谱函数回放工作台。">
+  <meta name="theme-color" content="#17384d">
+  <meta name="description" content="π、ρ(770) 与 a₁(1260) 的三粒子 N+2 非微扰 QCD 逆问题工作台：7 维参数联合扫描、谱函数重构、OPE 收敛与谱权线性分解。">
   <link rel="canonical" href="__SITE_URL__code-lab.html">
-  <meta property="og:title" content="代码与数值结果 | Inverse Problem Approach">
-  <meta property="og:description" content="ηc 与 J/ψ 逆问题代码、归档结果和谱函数回放工作台。">
+  <meta property="og:title" content="三粒子 N+2 谱函数工作台 | Inverse Problem Approach">
+  <meta property="og:description" content="π、ρ(770) 与 a₁(1260) 三粒子 N+2 联合反演谱函数、OPE 收敛性、夸克–强子对偶破缺与线性谱权分解。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="__SITE_URL__code-lab.html">
   <meta property="og:image" content="__SITE_URL__assets/paper_spectral.png">
-  <meta property="og:site_name" content="非微扰 QCD 逆问题研究资料">
+  <meta property="og:site_name" content="非微扰 QCD 的逆问题方法">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="代码与数值结果 | Inverse Problem Approach">
-  <meta name="twitter:description" content="ηc 与 J/ψ 逆问题代码、归档结果和谱函数回放工作台。">
+  <meta name="twitter:title" content="三粒子 N+2 谱函数工作台 | Inverse Problem Approach">
+  <meta name="twitter:description" content="π、ρ(770) 与 a₁(1260) 的三粒子 N+2 联合反演数值工作台。">
   <meta name="twitter:image" content="__SITE_URL__assets/paper_spectral.png">
-  <title>代码与数值结果 | Inverse Problem Approach</title>
+  <title>三粒子 N+2 谱函数工作台 | Inverse Problem Approach</title>
   <link rel="icon" href="./assets/lzu_logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./lab.css">
-  <link rel="stylesheet" href="./vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="./lab.css?v=sci-v4">
 </head>
-<body class="lab-standalone" data-language="zh" data-title-zh="代码与数值结果 | Inverse Problem Approach" data-title-en="Code & Numerical Results | Inverse Problem Approach">
+<body class="lab-standalone" data-language="zh" data-title-zh="三粒子 N+2 谱函数工作台 | Inverse Problem Approach" data-title-en="Three-Particle N+2 Spectral Workbench | Inverse Problem Approach">
   <header class="lab-site-bar">
     <a href="./index.html" aria-label="返回研究展示首页" data-label-zh="返回研究展示首页" data-label-en="Back to research archive home">
-      <span>QCD / INVERSE PROBLEM</span>
-      <span class="lab-site-title">NON-PERTURBATIVE QCD / LANZHOU UNIVERSITY</span>
+      <span>QCD / INVERSE PROBLEM · WORKBENCH A</span>
+      <span class="lab-site-title">NON-PERTURBATIVE QCD · LANZHOU UNIVERSITY</span>
     </a>
-    <div class="lab-site-actions">
+    <nav class="lab-site-actions" aria-label="工作台导航" data-label-zh="工作台导航" data-label-en="Workbench navigation">
       <a href="./index.html"><span class="lang-zh">返回主页</span><span class="lang-en">Home</span></a>
-      <button class="language-button" type="button" aria-label="切换语言" data-label-zh="切换语言" data-label-en="Switch language" aria-pressed="false">
-        <span class="lang-zh">EN</span><span class="lang-en">中文</span>
-      </button>
-    </div>
+      <a href="./pion-bft.html"><span class="lang-zh">Pion BFT 工作台</span><span class="lang-en">Pion BFT</span></a>
+      <a href="https://arxiv.org/abs/2610.40111" target="_blank" rel="noopener noreferrer" aria-label="在 arXiv 查看 Application 论文（新标签页）" data-label-zh="在 arXiv 查看 Application 论文（新标签页）" data-label-en="View Applications paper on arXiv (opens in a new tab)"><span class="lang-zh">arXiv:2610.40111 ↗</span><span class="lang-en">arXiv:2610.40111 ↗</span></a>
+      <button class="language-button" type="button" aria-label="切换语言" data-label-zh="切换语言" data-label-en="Switch language" aria-pressed="false"><span class="lang-zh">EN</span><span class="lang-en">中文</span></button>
+    </nav>
   </header>
 
   <main>
     <section class="lab-section" id="code-lab">
       <div class="lab-inner">
-        <div class="lab-heading">
+        <header class="lab-heading">
           <div>
-            <p class="lab-kicker">RESEARCH SOFTWARE / CHARMONIUM</p>
-            <h1><span class="lang-zh">数值代码与结果</span><span class="lang-en">Code & Numerical Results</span></h1>
+            <p class="lab-kicker">WORKBENCH A · THREE-PARTICLE N+2 INVERSE PROBLEM</p>
+            <h1><span class="lang-zh">三粒子 N+2 谱函数工作台</span><span class="lang-en">Three-Particle N+2 Spectral Workbench</span></h1>
+            <p class="lab-deck">
+              <span class="lang-zh">面向轴矢通道 π、ρ(770) 与 a₁(1260) 的三粒子 N+2 联合反演工作台，支持 7 维物理与正则化参数各 7 档联动调节（7⁷ 组联合状态），并附 OPE 收敛、夸克–强子对偶破缺、稠密 α/QOC 与线性谱权分解分析。</span>
+              <span class="lang-en">Numerical workbench for the axial-vector three-particle N+2 inverse problem (π, ρ(770), a₁(1260)), providing 7 discrete levels across each of the 7 physical and regularization parameters (7⁷ joint states), together with OPE convergence, quark–hadron duality violation, dense α/QOC diagnostics, and linear spectral decomposition.</span>
+            </p>
           </div>
-          <div class="lab-heading-actions">
-            <span class="lab-command lab-readonly-badge"><span class="lang-zh">只读回放</span><span class="lang-en">Read-only replay</span></span>
+          <span class="lab-phase-badge">7 PARAMETERS · 7 LEVELS EACH</span>
+        </header>
+
+        <!-- Plot Style & Baseline Comparison Toolbar -->
+        <div class="sci-toolbar" role="region" aria-label="图样式与基线叠加选项" data-label-zh="图样式与基线叠加选项" data-label-en="Plot style and baseline overlay options">
+          <div class="sci-toolbar-group">
+            <span class="sci-toolbar-label"><span class="lang-zh">图样式：</span><span class="lang-en">Figure Style:</span></span>
+            <div class="sci-segmented" role="group" aria-label="选择图表排版样式">
+              <button type="button" class="sci-seg-btn is-active" data-journal-preset="aps">APS (Serif)</button>
+              <button type="button" class="sci-seg-btn" data-journal-preset="epjc">EPJC (Sans)</button>
+            </div>
           </div>
+          <label class="sci-toggle">
+            <input type="checkbox" id="toggle-baseline-overlay" checked>
+            <span><span class="lang-zh">叠加基线曲线</span><span class="lang-en">Overlay baseline</span></span>
+          </label>
         </div>
 
-        <div class="lab-workspace" aria-busy="true">
-          <div class="lab-toolbar">
-            <label class="lab-field"><span class="lang-zh">研究道</span><span class="lang-en">Channel</span>
-              <select id="lab-project" aria-label="研究道" data-label-zh="研究道" data-label-en="Research channel"><option value="eta-c">ηc · A–A n=0</option><option value="jpsi">J/ψ · n=0</option></select>
-            </label>
-            <label class="lab-field lab-file-field"><span class="lang-zh">源文件</span><span class="lang-en">Source File</span>
-              <select id="lab-file" aria-label="源文件" data-label-zh="源文件" data-label-en="Source file"></select>
-            </label>
-            <span class="lab-origin"><span class="lab-status-dot"></span><span class="lang-zh">归档参考结果</span><span class="lang-en">Archived Reference</span></span>
-          </div>
-
-          <div class="lab-columns">
-            <section class="lab-source" aria-label="源代码" data-label-zh="源代码" data-label-en="Source code">
-              <div class="lab-panel-bar">
-                <div class="lab-file-name"><i data-icon="file-code"></i><span id="lab-file-name">eta_c_inverse.m</span><span class="lab-language" id="lab-language">MATLAB</span></div>
-                <div class="lab-icon-tools">
-                  <label class="lab-wrap-toggle" title="代码自动换行"><input id="lab-wrap" type="checkbox"><span class="lang-zh">换行</span><span class="lang-en">Wrap</span></label>
-                </div>
-              </div>
-              <div class="lab-code-viewport" tabindex="0" aria-label="可滚动的源代码" data-label-zh="可滚动的源代码" data-label-en="Scrollable source code">
-                <pre id="lab-code" aria-label="源代码" data-label-zh="源代码" data-label-en="Source code"><code>正在读取归档文件…</code></pre>
-              </div>
-              <div class="lab-source-foot"><span id="lab-source-path">ηc/eta_c_inverse.m</span><span id="lab-line-count">-- lines</span></div>
-            </section>
-
-            <section class="lab-results" aria-label="结果图与摘要" data-label-zh="结果图与摘要" data-label-en="Result plot and summary">
-              <div class="lab-panel-bar lab-results-bar">
-                <div class="lab-result-tabs" role="tablist" aria-label="结果视图" data-label-zh="结果视图" data-label-en="Result views">
-                  <button type="button" role="tab" id="tab-spectrum" data-lab-view="spectrum" aria-controls="lab-plot-panel" aria-selected="true"><i data-icon="chart"></i><span class="lang-zh">谱函数</span><span class="lang-en">Spectrum</span></button>
-                  <button type="button" role="tab" id="tab-ope" data-lab-view="ope" aria-controls="lab-plot-panel" aria-selected="false" tabindex="-1">OPE</button>
-                  <button type="button" role="tab" id="tab-alpha" data-lab-view="alpha" aria-controls="lab-plot-panel" aria-selected="false" tabindex="-1">α</button>
-                  <button type="button" role="tab" id="tab-summary" data-lab-view="summary" aria-controls="lab-summary-panel" aria-selected="false" tabindex="-1"><span class="lang-zh">摘要</span><span class="lang-en">Summary</span></button>
-                </div>
-                <div class="lab-icon-tools">
-                  <button class="lab-icon-button" id="lab-reset" type="button" title="重置图表视图" data-title-zh="重置图表视图" data-title-en="Reset chart view" aria-label="重置图表视图" data-label-zh="重置图表视图" data-label-en="Reset chart view"><i data-icon="reset"></i></button>
-                </div>
-              </div>
-              <div class="lab-result-settings">
-                <label class="lab-field"><span class="lang-zh">结果来源</span><span class="lang-en">Result Source</span><select id="lab-source-select" aria-label="结果来源" data-label-zh="结果来源" data-label-en="Result source"><option value="matlab">MATLAB · reference_matlab.npz</option><option value="python">Python · result.npz</option></select></label>
-                <div class="lab-model-switch" role="group" aria-label="极点模型" data-label-zh="极点模型" data-label-en="Pole model"><button type="button" data-lab-model="1delta" aria-pressed="true">1δ</button><button type="button" data-lab-model="2delta" aria-pressed="false">2δ</button></div>
-              </div>
-              <div class="lab-geometry"><span class="math-inline" data-math="M^2\in[5,80]\,\mathrm{GeV}^2" data-math-fallback="M² ∈ [5, 80] GeV²">M² ∈ [5, 80] GeV²</span><span class="math-inline" data-math="\Lambda=30\,\mathrm{GeV}^2" data-math-fallback="Λ = 30 GeV²">Λ = 30 GeV²</span><span id="lab-model-label">ηc</span></div>
-              <div id="lab-plot-panel" class="lab-plot-panel" role="tabpanel" aria-labelledby="tab-spectrum">
-                <div id="lab-chart" role="img" aria-label="归档谱函数结果图" data-label-zh="归档谱函数结果图" data-label-en="Archived spectrum result plot"></div>
-                <div id="lab-chart-status" class="lab-chart-status" role="status" aria-live="polite" hidden></div>
-                <p class="lab-plot-caption" id="lab-plot-caption"></p>
-              </div>
-              <div id="lab-summary-panel" class="lab-summary-panel" role="tabpanel" aria-labelledby="tab-summary" hidden></div>
-              <div class="lab-alpha-control" id="lab-alpha-control">
-                <div><label for="lab-alpha-range"><span class="lang-zh">基准 α</span><span class="lang-en">Reference α</span></label><output id="lab-alpha-output" for="lab-alpha-range">--</output><span class="lab-alpha-count">8 <span class="lang-zh">个存储值</span><span class="lang-en">stored values</span></span></div>
-                <input id="lab-alpha-range" type="range" min="0" max="7" step="1" value="4" aria-label="MATLAB 基准 α" data-label-zh="MATLAB 基准 α" data-label-en="MATLAB reference alpha">
-                <div class="lab-range-ends"><span>10⁻²⁰</span><span>10⁰</span></div>
-              </div>
-              <div class="lab-output-strip"><div><span class="math-inline" data-math="f_1\,[\mathrm{GeV}]" data-math-fallback="f₁ [GeV]">f₁ [GeV]</span><strong id="lab-f">--</strong></div><div><span><span class="lang-zh">相对加权残差</span><span class="lang-en">Relative Residual</span></span><strong id="lab-residual">--</strong></div><div><span class="math-inline" data-math="\rho<0" data-math-fallback="ρ &lt; 0">ρ &lt; 0</span> <span class="lang-zh">节点</span><span class="lang-en">nodes</span><strong id="lab-negative">--</strong></div></div>
-              <div class="lab-pole-table" id="lab-poles"></div>
-            </section>
-          </div>
-          <div class="lab-workspace-foot" hidden aria-hidden="true"><span id="lab-result-path"></span><span class="lab-readonly-mark"><span class="lang-zh">归档只读</span><span class="lang-en">ARCHIVED READ ONLY</span></span></div>
+        <!-- Live Quantitative Metrics Strip -->
+        <div class="lab-kpi-grid" aria-label="当前组合实时物理观测量" data-label-zh="当前组合实时物理观测量" data-label-en="Live physical observables for current selection">
+          <article class="lab-kpi">
+            <span class="lab-kpi-label"><span class="lang-zh">π 介子衰变常数 f<sub>π</sub></span><span class="lang-en">Pion decay constant f<sub>π</sub></span></span>
+            <strong class="lab-kpi-val" id="kpi-fpi">--</strong>
+            <span class="lab-kpi-sub" id="kpi-fpi-delta">--</span>
+          </article>
+          <article class="lab-kpi">
+            <span class="lab-kpi-label"><span class="lang-zh">a₁(1260) 衰变常数 f<sub>a₁</sub></span><span class="lang-en">a₁(1260) decay constant f<sub>a₁</sub></span></span>
+            <strong class="lab-kpi-val" id="kpi-fa1">--</strong>
+            <span class="lab-kpi-sub" id="kpi-fa1-delta">--</span>
+          </article>
+          <article class="lab-kpi">
+            <span class="lab-kpi-label"><span class="lang-zh">高能对偶破缺 Δ<sub>QHD</sub></span><span class="lang-en">Duality violation Δ<sub>QHD</sub></span></span>
+            <strong class="lab-kpi-val" id="kpi-qhd">--</strong>
+            <span class="lab-kpi-sub" id="kpi-qhd-sub"><span class="lang-zh">‖ρ − ρ<sup>OPE</sup>‖ / ‖ρ<sup>OPE</sup>‖（[5, Λ]）</span><span class="lang-en">L² relative norm over [5, Λ]</span></span>
+          </article>
+          <article class="lab-kpi">
+            <span class="lab-kpi-label"><span class="lang-zh">连续谱积分权 ∫ ρ<sup>c</sup>(s) ds</span><span class="lang-en">Continuum weight ∫ ρ<sup>c</sup>(s) ds</span></span>
+            <strong class="lab-kpi-val" id="kpi-cont">--</strong>
+            <span class="lab-kpi-sub" id="kpi-bc">--</span>
+          </article>
         </div>
 
-        <div class="lab-provenance" hidden aria-hidden="true">
-          <p id="lab-provenance"></p>
-          <p id="lab-limit-note"></p>
+        <div class="lab-constraint-note" id="lab-constraint-note" role="status" aria-live="polite" hidden></div>
+        <datalist id="n2-ticks-7">
+          <option value="0"></option>
+          <option value="1"></option>
+          <option value="2"></option>
+          <option value="3"></option>
+          <option value="4"></option>
+          <option value="5"></option>
+          <option value="6"></option>
+        </datalist>
+
+        <!-- Primary 3 Particle Modules (ALL 7 SLIDERS PRESERVED!) -->
+        <div class="lab-particle-stack" aria-busy="true">
+
+          <!-- Module 01: Pion -->
+          <article class="lab-particle-module" data-particle="pion" aria-labelledby="pion-view-title">
+            <header class="lab-figure-heading">
+              <div>
+                <p class="lab-figure-index">FIG. 1 · PION CHANNEL (π POLE &amp; CONTINUUM)</p>
+                <h2 id="pion-view-title"><span class="lang-zh">π 介子：极点标记、总谱与连续谱</span><span class="lang-en">π: Pole Marker, Total Spectrum &amp; Continuum</span></h2>
+              </div>
+              <div class="sci-export-bar">
+                <button type="button" class="sci-export-btn" data-export-chart="chart-pion" data-export-fmt="svg" data-export-name="fig1_pion_spectrum">SVG</button>
+                <button type="button" class="sci-export-btn" data-export-chart="chart-pion" data-export-fmt="png" data-export-name="fig1_pion_spectrum">600 DPI PNG</button>
+                <button type="button" class="sci-export-btn" data-export-chart="chart-pion" data-export-fmt="csv" data-export-name="fig1_pion_spectrum">CSV</button>
+              </div>
+            </header>
+            <div class="lab-figure-frame"><div id="chart-pion" class="lab-plot" role="img" aria-label="π 介子 pole 与连续谱" data-label-zh="π 介子 pole 与连续谱" data-label-en="Pion pole and continuum"></div></div>
+            <p class="sci-caption">
+              <span class="lang-zh"><strong>Fig. 1.</strong> 轴矢通道重构谱函数 <em>ρ</em>(<em>s</em>)：总谱（蓝实线）、连续谱 <em>ρ</em><sup>c</sup>(<em>s</em>)（绿长虚线）与微扰参考 <em>ρ</em><sup>OPE</sup>(<em>s</em>)（黑点划线），标出 π 极点 <em>s</em> = <em>m</em><sub>π</sub>² 与三 π 阈值 <em>s</em><sub>th</sub> = (3<em>m</em><sub>π</sub>)²。</span>
+              <span class="lang-en"><strong>Fig. 1.</strong> Reconstructed axial-vector spectral function <em>ρ</em>(<em>s</em>): total spectrum (solid blue), continuum <em>ρ</em><sup>c</sup>(<em>s</em>) (dashed green), and perturbative reference <em>ρ</em><sup>OPE</sup>(<em>s</em>) (dash-dotted black), with pion-pole <em>s</em> = <em>m</em><sub>π</sub>² and 3π-threshold <em>s</em><sub>th</sub> = (3<em>m</em><sub>π</sub>)² markers.</span>
+            </p>
+            <p class="lab-plot-status" id="status-pion" role="status" aria-live="polite"></p>
+            <div class="lab-controls">
+              <div class="lab-parameter" data-parameter="m_pi">
+                <div class="lab-parameter-head"><label for="range-m-pi"><span class="lab-parameter-name"><span class="lang-zh">π 质量</span><span class="lang-en">Pion mass</span></span><span class="lab-parameter-symbol">m<sub>π</sub></span></label><output id="value-m-pi" for="range-m-pi">--</output></div>
+                <input id="range-m-pi" class="lab-range" data-parameter="m_pi" type="range" min="0" max="6" step="1" value="3" list="n2-ticks-7" aria-label="π 质量扫描档位" data-label-zh="π 质量扫描档位" data-label-en="Pion mass scan level">
+                <div class="lab-range-scale"><span id="min-m-pi">--</span><span id="levels-m-pi">--</span><span id="max-m-pi">--</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Module 02: Rho(770) -->
+          <article class="lab-particle-module" data-particle="rho" aria-labelledby="rho-view-title">
+            <header class="lab-figure-heading">
+              <div>
+                <p class="lab-figure-index">FIG. 2 · ρ(770) PHASE-SPACE KERNEL</p>
+                <h2 id="rho-view-title"><span class="lang-zh">ρ(770)：a₁ → ρπ 能量依赖宽度相空间核</span><span class="lang-en">ρ(770): Energy-Dependent a₁ → ρπ Phase-Space Kernel</span></h2>
+              </div>
+              <div class="sci-export-bar">
+                <button type="button" class="sci-export-btn" data-export-chart="chart-rho" data-export-fmt="svg" data-export-name="fig2_rho_pi_kernel">SVG</button>
+                <button type="button" class="sci-export-btn" data-export-chart="chart-rho" data-export-fmt="png" data-export-name="fig2_rho_pi_kernel">600 DPI PNG</button>
+                <button type="button" class="sci-export-btn" data-export-chart="chart-rho" data-export-fmt="csv" data-export-name="fig2_rho_pi_kernel">CSV</button>
+              </div>
+            </header>
+            <div class="lab-figure-frame"><div id="chart-rho" class="lab-plot" role="img" aria-label="ρπ 相空间核" data-label-zh="ρπ 相空间核" data-label-en="rho-pi phase-space kernel"></div></div>
+            <p class="sci-caption">
+              <span class="lang-zh"><strong>Fig. 2.</strong> <em>a</em><sub>1</sub>(1260) 能量依赖宽度 Γ<sub><em>a</em><sub>1</sub></sub>(<em>s</em>) = Γ<sub><em>a</em><sub>1</sub></sub><em>h</em>(<em>s</em>)/<em>h</em>(<em>M</em><sub><em>a</em><sub>1</sub></sub>²) 中的无量纲 <em>ρπ</em> 两体相空间核 <em>h</em><sub><em>ρπ</em></sub>(<em>s</em>)，在阈值 <em>s</em><sub>th</sub> = (3<em>m</em><sub>π</sub>)² 处归零。</span>
+              <span class="lang-en"><strong>Fig. 2.</strong> Dimensionless <em>ρπ</em> phase-space kernel <em>h</em><sub><em>ρπ</em></sub>(<em>s</em>) entering Γ<sub><em>a</em><sub>1</sub></sub>(<em>s</em>) = Γ<sub><em>a</em><sub>1</sub></sub><em>h</em>(<em>s</em>)/<em>h</em>(<em>M</em><sub><em>a</em><sub>1</sub></sub>²), vanishing at <em>s</em><sub>th</sub> = (3<em>m</em><sub>π</sub>)².</span>
+            </p>
+            <p class="lab-plot-status" id="status-rho" role="status" aria-live="polite"></p>
+            <div class="lab-controls lab-control-grid">
+              <div class="lab-parameter" data-parameter="m_rho">
+                <div class="lab-parameter-head"><label for="range-m-rho"><span class="lab-parameter-name"><span class="lang-zh">ρ 质量</span><span class="lang-en">Rho mass</span></span><span class="lab-parameter-symbol">m<sub>ρ</sub></span></label><output id="value-m-rho" for="range-m-rho">--</output></div>
+                <input id="range-m-rho" class="lab-range" data-parameter="m_rho" type="range" min="0" max="6" step="1" value="3" list="n2-ticks-7" aria-label="rho 质量扫描档位" data-label-zh="rho 质量扫描档位" data-label-en="Rho mass scan level">
+                <div class="lab-range-scale"><span id="min-m-rho">--</span><span id="levels-m-rho">--</span><span id="max-m-rho">--</span></div>
+              </div>
+              <div class="lab-parameter" data-parameter="Gamma_rho">
+                <div class="lab-parameter-head"><label for="range-Gamma-rho"><span class="lab-parameter-name"><span class="lang-zh">ρ 宽度</span><span class="lang-en">Rho width</span></span><span class="lab-parameter-symbol">Γ<sub>ρ</sub></span></label><output id="value-Gamma-rho" for="range-Gamma-rho">--</output></div>
+                <input id="range-Gamma-rho" class="lab-range" data-parameter="Gamma_rho" type="range" min="0" max="6" step="1" value="3" list="n2-ticks-7" aria-label="rho 宽度扫描档位" data-label-zh="rho 宽度扫描档位" data-label-en="Rho width scan level">
+                <div class="lab-range-scale"><span id="min-Gamma-rho">--</span><span id="levels-Gamma-rho">--</span><span id="max-Gamma-rho">--</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Module 03: a1(1260) -->
+          <article class="lab-particle-module" data-particle="a1" aria-labelledby="a1-view-title">
+            <header class="lab-figure-heading">
+              <div>
+                <p class="lab-figure-index">FIG. 3 · a₁(1260) RESONANCE DECOMPOSITION</p>
+                <h2 id="a1-view-title"><span class="lang-zh">a₁(1260)：共振贡献、连续谱与总谱分解</span><span class="lang-en">a₁(1260): Resonance, Continuum &amp; Total Spectrum</span></h2>
+              </div>
+              <div class="sci-export-bar">
+                <button type="button" class="sci-export-btn" data-export-chart="chart-a1" data-export-fmt="svg" data-export-name="fig3_a1_resonance_spectrum">SVG</button>
+                <button type="button" class="sci-export-btn" data-export-chart="chart-a1" data-export-fmt="png" data-export-name="fig3_a1_resonance_spectrum">600 DPI PNG</button>
+                <button type="button" class="sci-export-btn" data-export-chart="chart-a1" data-export-fmt="csv" data-export-name="fig3_a1_resonance_spectrum">CSV</button>
+              </div>
+            </header>
+            <div class="lab-figure-frame"><div id="chart-a1" class="lab-plot" role="img" aria-label="a1 共振贡献与总谱" data-label-zh="a1 共振贡献与总谱" data-label-en="a1 resonance and total spectrum"></div></div>
+            <p class="sci-caption">
+              <span class="lang-zh"><strong>Fig. 3.</strong> 总谱函数 <em>ρ</em>(<em>s</em>)（蓝实线）分解为 <em>a</em><sub>1</sub>(1260) 相对论 Breit–Wigner 共振贡献 <em>f</em><sub><em>a</em><sub>1</sub></sub>² 𝔹𝕎(<em>s</em>)（红虚线）与平滑连续谱 <em>ρ</em><sup>c</sup>(<em>s</em>)（绿长虚线），高能端渐近趋近 <em>ρ</em><sup>OPE</sup>(<em>s</em>)。</span>
+              <span class="lang-en"><strong>Fig. 3.</strong> Decomposition of <em>ρ</em>(<em>s</em>) (solid blue) into the relativistic Breit–Wigner resonance <em>f</em><sub><em>a</em><sub>1</sub></sub>² 𝔹𝕎(<em>s</em>) (dashed red) and continuum <em>ρ</em><sup>c</sup>(<em>s</em>) (long-dashed green), approaching <em>ρ</em><sup>OPE</sup>(<em>s</em>) at high <em>s</em>.</span>
+            </p>
+            <p class="lab-plot-status" id="status-a1" role="status" aria-live="polite"></p>
+            <div class="lab-controls lab-control-grid">
+              <div class="lab-parameter" data-parameter="M_a1">
+                <div class="lab-parameter-head"><label for="range-M-a1"><span class="lab-parameter-name"><span class="lang-zh">a₁ 质量</span><span class="lang-en">a₁ mass</span></span><span class="lab-parameter-symbol">M<sub>a₁</sub></span></label><output id="value-M-a1" for="range-M-a1">--</output></div>
+                <input id="range-M-a1" class="lab-range" data-parameter="M_a1" type="range" min="0" max="6" step="1" value="3" list="n2-ticks-7" aria-label="a1 质量扫描档位" data-label-zh="a1 质量扫描档位" data-label-en="a1 mass scan level">
+                <div class="lab-range-scale"><span id="min-M-a1">--</span><span id="levels-M-a1">--</span><span id="max-M-a1">--</span></div>
+              </div>
+              <div class="lab-parameter" data-parameter="Gamma_a1">
+                <div class="lab-parameter-head"><label for="range-Gamma-a1"><span class="lab-parameter-name"><span class="lang-zh">a₁ 宽度</span><span class="lang-en">a₁ width</span></span><span class="lab-parameter-symbol">Γ<sub>a₁</sub></span></label><output id="value-Gamma-a1" for="range-Gamma-a1">--</output></div>
+                <input id="range-Gamma-a1" class="lab-range" data-parameter="Gamma_a1" type="range" min="0" max="6" step="1" value="3" list="n2-ticks-7" aria-label="a1 宽度扫描档位" data-label-zh="a1 宽度扫描档位" data-label-en="a1 width scan level">
+                <div class="lab-range-scale"><span id="min-Gamma-a1">--</span><span id="levels-Gamma-a1">--</span><span id="max-Gamma-a1">--</span></div>
+              </div>
+            </div>
+          </article>
         </div>
-        <div class="lab-error" id="lab-error" role="alert" hidden><span id="lab-error-text"></span><button class="lab-command" id="lab-retry" type="button"><i data-icon="reset"></i><span class="lang-zh">重试</span><span class="lang-en">Retry</span></button></div>
-        <div class="lab-notice" id="lab-notice" role="status" aria-live="polite"></div>
-        <noscript><p>代码工作台需要 JavaScript；当前页面仅提供只读研究成果展示。</p></noscript>
+
+        <!-- Common Inverse-Problem Inputs (Sliders 6 & 7) -->
+        <section class="lab-common-panel" aria-labelledby="common-inputs-title">
+          <header class="lab-figure-heading">
+            <div>
+              <p class="lab-figure-index">REGULARIZATION &amp; MATCHING PARAMETERS</p>
+              <h2 id="common-inputs-title"><span class="lang-zh">公共反演参数</span><span class="lang-en">Common Inverse-Problem Parameters</span></h2>
+            </div>
+            <button class="lab-reset-button" id="reset-parameters" type="button"><span class="lang-zh">恢复默认基线</span><span class="lang-en">Reset defaults</span></button>
+          </header>
+          <div class="lab-controls lab-control-grid">
+            <div class="lab-parameter" data-parameter="alpha">
+              <div class="lab-parameter-head"><label for="range-alpha"><span class="lab-parameter-name"><span class="lang-zh">Tikhonov 正则化</span><span class="lang-en">Tikhonov regularization</span></span><span class="lab-parameter-symbol">α</span></label><output id="value-alpha" for="range-alpha">--</output></div>
+              <input id="range-alpha" class="lab-range" data-parameter="alpha" type="range" min="0" max="6" step="1" value="3" list="n2-ticks-7" aria-label="正则化参数 alpha 扫描档位" data-label-zh="正则化参数 alpha 扫描档位" data-label-en="Regularization alpha scan level">
+              <div class="lab-range-scale"><span id="min-alpha">--</span><span id="levels-alpha">--</span><span id="max-alpha">--</span></div>
+            </div>
+            <div class="lab-parameter" data-parameter="Lambda">
+              <div class="lab-parameter-head"><label for="range-Lambda"><span class="lab-parameter-name"><span class="lang-zh">连续谱分离尺度</span><span class="lang-en">Continuum separation scale</span></span><span class="lab-parameter-symbol">Λ</span></label><output id="value-Lambda" for="range-Lambda">--</output></div>
+              <input id="range-Lambda" class="lab-range" data-parameter="Lambda" type="range" min="0" max="6" step="1" value="3" list="n2-ticks-7" aria-label="分离尺度 Lambda 扫描档位" data-label-zh="分离尺度 Lambda 扫描档位" data-label-en="Separation scale Lambda scan level">
+              <div class="lab-range-scale"><span id="min-Lambda">--</span><span id="levels-Lambda">--</span><span id="max-Lambda">--</span></div>
+            </div>
+          </div>
+          <div class="lab-result-strip" id="lab-result-strip" role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- Extended Diagnostic Analyses Panel -->
+        <section class="lab-ext-section" id="matlab-extensions" aria-labelledby="ext-heading">
+          <header class="lab-figure-heading">
+            <div>
+              <p class="lab-figure-index">EXTENDED DIAGNOSTIC ANALYSES</p>
+              <h2 id="ext-heading"><span class="lang-zh">收敛性、夸克–强子对偶、正则化稳定性与谱权分解</span><span class="lang-en">Convergence, Quark–Hadron Duality, Regularization &amp; Spectral Decomposition</span></h2>
+            </div>
+          </header>
+
+          <div class="sci-tab-shell" data-sci-tabs>
+            <div class="sci-tab-bar" role="tablist" aria-label="拓展分析视图切换" data-label-zh="拓展分析视图切换" data-label-en="Extended analysis view tabs">
+              <button type="button" class="sci-tab-btn is-active" role="tab" aria-selected="true" aria-controls="ext-tab-ope" id="ext-btn-ope"><span class="lang-zh">Fig. 4 · OPE 收敛阶梯</span><span class="lang-en">Fig. 4 · OPE Convergence</span></button>
+              <button type="button" class="sci-tab-btn" role="tab" aria-selected="false" aria-controls="ext-tab-qhd" id="ext-btn-qhd"><span class="lang-zh">Fig. 5 · 夸克–强子对偶破缺</span><span class="lang-en">Fig. 5 · Duality Violation</span></button>
+              <button type="button" class="sci-tab-btn" role="tab" aria-selected="false" aria-controls="ext-tab-alpha" id="ext-btn-alpha"><span class="lang-zh">Fig. 6 · 稠密 α 与 QOC</span><span class="lang-en">Fig. 6 · Dense α &amp; QOC</span></button>
+              <button type="button" class="sci-tab-btn" role="tab" aria-selected="false" aria-controls="ext-tab-decomp" id="ext-btn-decomp"><span class="lang-zh">Table 1 · 线性谱分解与超收敛</span><span class="lang-en">Table 1 · Decomposition</span></button>
+            </div>
+
+            <!-- Ext Tab 1: OPE Convergence Ladder -->
+            <div class="sci-tab-panel is-active" role="tabpanel" id="ext-tab-ope" aria-labelledby="ext-btn-ope">
+              <div class="sci-panel-head">
+                <p class="sci-panel-desc"><span class="lang-zh">在固定基准参数下依次完善 OPE 输入（纯 LO → LO + 凝聚 → 完整 LO + NLO + 凝聚，并附纯 NLO 对照），检验谱函数与衰变常数的单调收敛性。</span><span class="lang-en">Convergence test at baseline parameters as the OPE input progresses from pure LO to LO + condensates and full LO + NLO + condensates (with pure NLO control).</span></p>
+                <div class="sci-export-bar">
+                  <button type="button" class="sci-export-btn" data-export-chart="chart-ext-ope" data-export-fmt="svg" data-export-name="fig4_ope_convergence">SVG</button>
+                  <button type="button" class="sci-export-btn" data-export-chart="chart-ext-ope" data-export-fmt="png" data-export-name="fig4_ope_convergence">600 DPI PNG</button>
+                  <button type="button" class="sci-export-btn" data-export-chart="chart-ext-ope" data-export-fmt="csv" data-export-name="fig4_ope_convergence">CSV</button>
+                </div>
+              </div>
+              <div class="lab-figure-frame"><div id="chart-ext-ope" class="lab-plot"></div></div>
+              <p class="sci-caption"><span class="lang-zh"><strong>Fig. 4.</strong> 不同 OPE 输入阶次下的重构总谱函数 <em>ρ</em>(<em>s</em>)（<em>α</em> = 3.74 × 10⁻¹⁶，Λ = 6 GeV²）。</span><span class="lang-en"><strong>Fig. 4.</strong> Reconstructed total spectral function <em>ρ</em>(<em>s</em>) across four OPE input tiers (<em>α</em> = 3.74 × 10⁻¹⁶, Λ = 6 GeV²).</span></p>
+              <div class="sci-table-wrap" id="table-ext-ope"></div>
+            </div>
+
+            <!-- Ext Tab 2: Quark-Hadron Duality Violation -->
+            <div class="sci-tab-panel" role="tabpanel" id="ext-tab-qhd" aria-labelledby="ext-btn-qhd" hidden>
+              <div class="sci-panel-head">
+                <p class="sci-panel-desc"><span class="lang-zh">在 Λ ∈ [5.5, 10.0] GeV² 上量化高能区（<em>s</em> ≥ 5 GeV²）夸克–强子对偶破缺 Δ<sub>QHD</sub>(Λ) = ‖<em>ρ</em> − <em>ρ</em><sup>OPE</sup>‖<sub><em>L</em>²(5,Λ)</sub> / ‖<em>ρ</em><sup>OPE</sup>‖<sub><em>L</em>²(5,Λ)</sub>，并检验 <em>f</em><sub>π</sub> 与 <em>f</em><sub><em>a</em><sub>1</sub></sub> 对 Λ 的稳定性。</span><span class="lang-en">Scan over Λ ∈ [5.5, 10.0] GeV² quantifying high-energy quark–hadron duality violation Δ<sub>QHD</sub>(Λ) = ‖<em>ρ</em> − <em>ρ</em><sup>OPE</sup>‖<sub><em>L</em>²(5,Λ)</sub> / ‖<em>ρ</em><sup>OPE</sup>‖<sub><em>L</em>²(5,Λ)</sub> together with <em>f</em><sub>π</sub> and <em>f</em><sub><em>a</em><sub>1</sub></sub> stability.</span></p>
+                <div class="sci-export-bar">
+                  <button type="button" class="sci-export-btn" data-export-chart="chart-ext-qhd" data-export-fmt="svg" data-export-name="fig5_duality_violation">SVG</button>
+                  <button type="button" class="sci-export-btn" data-export-chart="chart-ext-qhd" data-export-fmt="png" data-export-name="fig5_duality_violation">600 DPI PNG</button>
+                  <button type="button" class="sci-export-btn" data-export-chart="chart-ext-qhd" data-export-fmt="csv" data-export-name="fig5_duality_violation">CSV</button>
+                </div>
+              </div>
+              <div class="sci-two-col">
+                <div>
+                  <div class="lab-figure-frame"><div id="chart-ext-qhd" class="lab-plot lab-plot--compact"></div></div>
+                  <p class="sci-caption"><span class="lang-zh"><strong>Fig. 5a.</strong> 夸克–强子对偶破缺 Δ<sub>QHD</sub>(Λ) (%) 随分离标度 Λ 的变化（1.4%–5.1%）。</span><span class="lang-en"><strong>Fig. 5a.</strong> Quark–hadron duality violation Δ<sub>QHD</sub>(Λ) (%) across Λ ∈ [5.5, 10] GeV² (1.4%–5.1%).</span></p>
+                </div>
+                <div>
+                  <div class="lab-figure-frame"><div id="chart-ext-qhd-f" class="lab-plot lab-plot--compact"></div></div>
+                  <p class="sci-caption"><span class="lang-zh"><strong>Fig. 5b.</strong> 衰变常数 <em>f</em><sub>π</sub> 与 <em>f</em><sub><em>a</em><sub>1</sub></sub> 随分离标度 Λ 的稳定性平台。</span><span class="lang-en"><strong>Fig. 5b.</strong> Stability plateaus of <em>f</em><sub>π</sub> and <em>f</em><sub><em>a</em><sub>1</sub></sub> versus separation scale Λ.</span></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ext Tab 3: Dense 200-pt Alpha & QOC -->
+            <div class="sci-tab-panel" role="tabpanel" id="ext-tab-alpha" aria-labelledby="ext-btn-alpha" hidden>
+              <div class="sci-panel-head">
+                <p class="sci-panel-desc"><span class="lang-zh">在 <em>α</em> ∈ [10⁻²⁰, 10⁻¹⁰] 上以 200 个对数等距点扫描，给出 <em>f</em><sub>π</sub>(<em>α</em>) 与 <em>f</em><sub><em>a</em><sub>1</sub></sub>(<em>α</em>) 的稳定平台及拟最优准则 <em>Q</em>(<em>α</em>) 极小点 <em>α</em><sub>opt</sub>。</span><span class="lang-en">200-point logarithmic scan over <em>α</em> ∈ [10⁻²⁰, 10⁻¹⁰] showing the stability plateau of <em>f</em><sub>π</sub>, <em>f</em><sub><em>a</em><sub>1</sub></sub> and the quasi-optimality minimum <em>Q</em>(<em>α</em>) at <em>α</em><sub>opt</sub>.</span></p>
+                <div class="sci-export-bar">
+                  <button type="button" class="sci-export-btn" data-export-chart="chart-ext-alpha-f" data-export-fmt="svg" data-export-name="fig6a_alpha_plateau">SVG (6a)</button>
+                  <button type="button" class="sci-export-btn" data-export-chart="chart-ext-alpha-f" data-export-fmt="png" data-export-name="fig6a_alpha_plateau">600 DPI (6a)</button>
+                  <button type="button" class="sci-export-btn" data-export-chart="chart-ext-alpha-qoc" data-export-fmt="svg" data-export-name="fig6b_alpha_qoc">SVG (6b)</button>
+                  <button type="button" class="sci-export-btn" data-export-chart="chart-ext-alpha-qoc" data-export-fmt="csv" data-export-name="fig6b_alpha_qoc">CSV</button>
+                </div>
+              </div>
+              <div class="sci-two-col">
+                <div>
+                  <div class="lab-figure-frame"><div id="chart-ext-alpha-f" class="lab-plot lab-plot--compact"></div></div>
+                  <p class="sci-caption"><span class="lang-zh"><strong>Fig. 6a.</strong> <em>f</em><sub>π</sub> 与 <em>f</em><sub><em>a</em><sub>1</sub></sub> 随正则化参数 <em>α</em> 的稳定平台（竖线为 QOC 最优 <em>α</em><sub>opt</sub>）。</span><span class="lang-en"><strong>Fig. 6a.</strong> Stability plateau of <em>f</em><sub>π</sub> and <em>f</em><sub><em>a</em><sub>1</sub></sub> vs. <em>α</em> (vertical line: QOC optimum <em>α</em><sub>opt</sub>).</span></p>
+                </div>
+                <div>
+                  <div class="lab-figure-frame"><div id="chart-ext-alpha-qoc" class="lab-plot lab-plot--compact"></div></div>
+                  <p class="sci-caption"><span class="lang-zh"><strong>Fig. 6b.</strong> 拟最优判据 <em>Q</em>(<em>α</em>) = ∫(<em>α</em> ∂<em>ρ</em><sup>c</sup>/∂<em>α</em>)² d<em>s</em> 随 <em>α</em> 的双对数曲线。</span><span class="lang-en"><strong>Fig. 6b.</strong> Log–log curve of the quasi-optimality diagnostic <em>Q</em>(<em>α</em>) = ∫(<em>α</em> ∂<em>ρ</em><sup>c</sup>/∂<em>α</em>)² d<em>s</em>.</span></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ext Tab 4: Linear OPE Spectral Decomposition -->
+            <div class="sci-tab-panel" role="tabpanel" id="ext-tab-decomp" aria-labelledby="ext-btn-decomp" hidden>
+              <p class="sci-panel-desc"><span class="lang-zh">利用线性方程组的叠加性，将总谱权 ∫<sub><em>t</em><sub>min</sub></sub><sup>Λ</sup> <em>ρ</em>(<em>s</em>) d<em>s</em> = <em>f</em><sub>π</sub>² + <em>f</em><sub><em>a</em><sub>1</sub></sub>²<em>η</em> + ∫<sub><em>s</em><sub>th</sub></sub><sup>Λ</sup> <em>ρ</em><sup>c</sup>(<em>s</em>) d<em>s</em> 逐项分解至 7 个 OPE 输入分量，验证各非对数凝聚项的超收敛抵消（行和 ~ 10⁻⁶–10⁻⁹ GeV²）。</span><span class="lang-en">Linear decomposition of total spectral weight across all 7 OPE input terms at fixed <em>α</em>, verifying condensate superconvergence (row sums ~ 10⁻⁶–10⁻⁹ GeV²).</span></p>
+              <div class="sci-table-wrap" id="table-ext-decomp"></div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="lab-footer-note">
+          <p><a href="./index.html"><span class="lang-zh">返回研究主页</span><span class="lang-en">Research home</span></a> · <a href="https://arxiv.org/abs/2610.40111" target="_blank" rel="noopener noreferrer">arXiv:2610.40111 ↗</a></p>
+        </footer>
+        <p class="lab-noscript"><noscript>需要启用 JavaScript 才能加载交互式谱函数图。</noscript></p>
       </div>
     </section>
   </main>
 
+  <div class="lab-notice" id="lab-notice" aria-live="polite"></div>
   <script src="./vendor/plotly/plotly-basic.min.js"></script>
-  <script src="./vendor/prism/prism.js"></script>
-  <script src="./vendor/prism/prism-matlab.min.js"></script>
-  <script src="./vendor/prism/prism-python.min.js"></script>
-  <script src="./code/lab-data.js"></script>
-  <script src="./vendor/katex/katex.min.js"></script>
-  <script src="./math-render.js"></script>
-  <script src="./lab.js"></script>
+  <script src="./sci-plot.js?v=sci-v4"></script>
+  <script src="./code/n2-solver.js?v=sci-v4"></script>
+  <script src="./code/data/n2-matlab-extensions.js"></script>
+  <script src="./lab.js?v=sci-v4"></script>
 </body>
 </html>

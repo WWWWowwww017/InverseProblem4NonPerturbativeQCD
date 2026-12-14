@@ -11,6 +11,9 @@
     document.querySelectorAll("[data-label-zh][data-label-en]").forEach(function (node) {
       node.setAttribute("aria-label", language === "en" ? node.dataset.labelEn : node.dataset.labelZh);
     });
+    document.querySelectorAll("[data-title-zh][data-title-en]").forEach(function (node) {
+      node.setAttribute("title", language === "en" ? node.dataset.titleEn : node.dataset.titleZh);
+    });
     if (languageButton) {
       languageButton.setAttribute("aria-pressed", language === "en" ? "true" : "false");
     }
@@ -45,16 +48,6 @@
     });
   });
 
-  document.querySelectorAll(".archive-summary[data-open-pdf]").forEach(function (summary) {
-    summary.addEventListener("dblclick", function (event) {
-      event.preventDefault();
-      const pdfUrl = summary.dataset.openPdf;
-      if (pdfUrl) {
-        window.location.assign(pdfUrl);
-      }
-    });
-  });
-
   const archiveEntries = Array.from(document.querySelectorAll(".archive-entry"));
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   const archiveDuration = 380;
@@ -63,6 +56,7 @@
     content.style.removeProperty("height");
     content.style.removeProperty("opacity");
     content.style.removeProperty("transform");
+    content.style.removeProperty("padding-bottom");
   }
 
   function cancelArchiveAnimation(entry, content) {
@@ -223,6 +217,33 @@
     });
   });
 
+  function revealArchiveTarget(hash) {
+    const target = document.getElementById(hash.slice(1));
+    const entry = target && target.closest(".archive-entry");
+    if (!entry) return;
+    const content = entry.querySelector(".archive-content");
+    cancelArchiveAnimation(entry, content);
+    clearArchiveAnimationStyles(content);
+    entry.removeAttribute("data-animating");
+    entry._archiveTarget = true;
+    entry.open = true;
+    setArchiveExpanded(entry, true);
+    entry.classList.add("is-visible");
+    window.requestAnimationFrame(function () {
+      target.scrollIntoView({ block: "start" });
+    });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener("click", function () {
+      revealArchiveTarget(link.hash);
+    });
+  });
+  window.addEventListener("hashchange", function () {
+    revealArchiveTarget(window.location.hash);
+  });
+  revealArchiveTarget(window.location.hash);
+
   const revealItems = document.querySelectorAll("[data-reveal]");
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const observer = new IntersectionObserver(function (entries, currentObserver) {
@@ -233,7 +254,7 @@
         entry.target.classList.add("is-visible");
         currentObserver.unobserve(entry.target);
       });
-    }, { threshold: 0.14 });
+    }, { threshold: 0.04, rootMargin: "0px 0px -20px 0px" });
 
     revealItems.forEach(function (item) {
       observer.observe(item);
@@ -241,6 +262,98 @@
   } else {
     revealItems.forEach(function (item) {
       item.classList.add("is-visible");
+    });
+  }
+
+  // Accessible tabs for Application deep-dive sections
+  document.querySelectorAll("[data-tabs]").forEach(function (shell) {
+    const tabs = Array.from(shell.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(shell.querySelectorAll('[role="tabpanel"]'));
+
+    function activateTab(tab, focusTab) {
+      const targetId = tab.getAttribute("aria-controls");
+      tabs.forEach(function (btn) {
+        const selected = btn === tab;
+        btn.classList.toggle("is-active", selected);
+        btn.setAttribute("aria-selected", selected ? "true" : "false");
+        btn.tabIndex = selected ? 0 : -1;
+      });
+      panels.forEach(function (panel) {
+        const active = panel.id === targetId;
+        panel.classList.toggle("is-active", active);
+        panel.hidden = !active;
+      });
+      if (focusTab) tab.focus();
+    }
+
+    tabs.forEach(function (tab, index) {
+      tab.tabIndex = tab.classList.contains("is-active") ? 0 : -1;
+      tab.addEventListener("click", function () {
+        activateTab(tab, false);
+      });
+      tab.addEventListener("keydown", function (event) {
+        let nextIndex = null;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = tabs.length - 1;
+        if (nextIndex !== null) {
+          event.preventDefault();
+          activateTab(tabs[nextIndex], true);
+        }
+      });
+    });
+  });
+
+  // Lightweight figure zoom lightbox
+  const lightbox = document.getElementById("figure-lightbox");
+  const lightboxImg = document.getElementById("lightbox-image");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  let lastLightboxTrigger = null;
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.style.removeProperty("overflow");
+    if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === "function") {
+      lastLightboxTrigger.focus();
+    }
+    lastLightboxTrigger = null;
+  }
+
+  function openLightbox(trigger) {
+    if (!lightbox || !lightboxImg) return;
+    const src = trigger.getAttribute("data-lightbox-src");
+    const innerImg = trigger.querySelector("img");
+    const figure = trigger.closest("figure");
+    const figcaption = figure ? figure.querySelector("figcaption") : null;
+    if (!src) return;
+
+    lastLightboxTrigger = trigger;
+    lightboxImg.src = src;
+    lightboxImg.alt = innerImg ? innerImg.alt : "";
+    if (lightboxCaption) {
+      lightboxCaption.innerHTML = figcaption ? figcaption.innerHTML : "";
+    }
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    const closeBtn = lightbox.querySelector(".lightbox-close");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  if (lightbox) {
+    document.querySelectorAll("[data-lightbox-src]").forEach(function (trigger) {
+      trigger.addEventListener("click", function () {
+        openLightbox(trigger);
+      });
+    });
+    lightbox.querySelectorAll("[data-lightbox-close]").forEach(function (node) {
+      node.addEventListener("click", closeLightbox);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !lightbox.hidden) {
+        closeLightbox();
+      }
     });
   }
 })();

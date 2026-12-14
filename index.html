@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="兰州大学核科学与技术学院理论物理研究组的非微扰 QCD 逆问题论文、方法、数值结果与代码资料。">
+  <meta name="description" content="兰州大学核科学与技术学院于福升团队的非微扰 QCD 逆问题方法研究主页：涵盖理论基础（Foundation）、物理应用（Applications）、拓展应用论文与交互数值工作台。">
   <link rel="canonical" href="__SITE_URL__">
-  <meta property="og:title" content="非微扰 QCD 逆问题研究资料">
-  <meta property="og:description" content="论文、方法概览、数值结果与代码工作台。">
+  <meta property="og:title" content="非微扰 QCD 的逆问题方法 | 兰州大学于福升团队">
+  <meta property="og:description" content="基于量子场论色散关系与正则化反演理论的非微扰 QCD 研究框架、物理应用与数值工作台。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="__SITE_URL__">
-  <meta property="og:image" content="__SITE_URL__assets/paper_spectral.png">
+  <meta property="og:image" content="__SITE_URL__assets/figures/application/fig_02_final_result.png">
   <meta property="og:site_name" content="非微扰 QCD 逆问题研究资料">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="非微扰 QCD 逆问题研究资料">
-  <meta name="twitter:description" content="论文、方法概览、数值结果与代码工作台。">
-  <meta name="twitter:image" content="__SITE_URL__assets/paper_spectral.png">
-  <title>非微扰 QCD 逆问题研究资料</title>
+  <meta name="twitter:title" content="非微扰 QCD 的逆问题方法 | 兰州大学于福升团队">
+  <meta name="twitter:description" content="理论基础、物理应用、拓展积分反问题与交互工作台。">
+  <meta name="twitter:image" content="__SITE_URL__assets/figures/application/fig_02_final_result.png">
+  <title>非微扰 QCD 的逆问题方法 | 兰州大学于福升团队</title>
   <link rel="icon" href="./assets/lzu_logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./vendor/katex/katex.min.css">
@@ -26,7 +26,7 @@
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "非微扰 QCD 逆问题研究资料",
+    "name": "非微扰 QCD 的逆问题方法",
     "url": "__SITE_URL__",
     "inLanguage": ["zh-CN", "en"]
   }
@@ -40,9 +40,10 @@
   }
   </script>
 </head>
-<body data-language="zh" data-title-zh="非微扰 QCD 逆问题研究资料" data-title-en="Inverse Problems in Non-perturbative QCD Research Archive">
+<body data-language="zh" data-title-zh="非微扰 QCD 的逆问题方法 | 兰州大学于福升团队" data-title-en="Inverse Problem Approach for Non-Perturbative QCD | Fu-Sheng Yu Group, LZU">
   <a class="skip-link" href="#main"><span class="lang-zh">跳到主要内容</span><span class="lang-en">Skip to content</span></a>
 
+  <!-- ========== HEADER ========== -->
   <header class="site-header" id="top">
     <div class="nav-wrap page-width">
       <div class="brand">
@@ -59,11 +60,12 @@
         </a>
       </div>
       <nav class="main-nav" aria-label="页面导航" data-label-zh="页面导航" data-label-en="Page navigation">
-        <a href="#papers"><span class="lang-zh">工作展示</span><span class="lang-en">Work</span></a>
-        <a href="#method"><span class="lang-zh">方法</span><span class="lang-en">Method</span></a>
-        <a href="#results"><span class="lang-zh">结果</span><span class="lang-en">Results</span></a>
-        <a href="#code-lab"><span class="lang-zh">代码</span><span class="lang-en">Code</span></a>
-        <a href="#notes"><span class="lang-zh">说明</span><span class="lang-en">Notes</span></a>
+        <a href="#overview"><span class="lang-zh">概览</span><span class="lang-en">Overview</span></a>
+        <a href="#foundation"><span class="lang-zh">理论基础</span><span class="lang-en">Foundation</span></a>
+        <a href="#applications"><span class="lang-zh">物理应用</span><span class="lang-en">Applications</span></a>
+        <a href="#broader"><span class="lang-zh">拓展应用</span><span class="lang-en">Broader</span></a>
+        <a href="#workbenches"><span class="lang-zh">工作台</span><span class="lang-en">Workbenches</span></a>
+        <a href="#contact"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a>
       </nav>
       <button class="language-button" type="button" aria-label="切换语言" data-label-zh="切换语言" data-label-en="Switch language" aria-pressed="false">
         <span class="lang-zh">EN</span><span class="lang-en">中文</span>
@@ -72,118 +74,1186 @@
   </header>
 
   <main id="main">
-    <section class="research-header page-section" data-reveal>
-      <div class="page-width hero-content">
-        <h1><span class="lang-zh">非微扰 QCD 的逆问题研究</span><span class="lang-en">Inverse problems in non-perturbative QCD</span></h1>
+
+    <!-- ========== HERO ========== -->
+    <section class="research-header hero-section">
+      <div class="page-width hero-content" data-reveal>
+        <p class="hero-kicker">
+          <span class="lang-zh">一种新的非微扰 QCD 计算方法 · 兰州大学核科学与技术学院</span>
+          <span class="lang-en">A NOVEL NON-PERTURBATIVE QCD METHOD · LANZHOU UNIVERSITY</span>
+        </p>
+        <h1>
+          <span class="lang-zh">非微扰 QCD 的逆问题方法</span>
+          <span class="lang-en">Inverse Problem Approach for Non-Perturbative QCD</span>
+        </h1>
+        <p class="hero-subtitle">
+          <span class="lang-zh">基于量子场论色散关系与数学正则化理论，以高能微扰计算为输入，系统求解低能非微扰强子物理量，并自然推广至更广泛的物理积分反演问题。</span>
+          <span class="lang-en">Grounded in QFT dispersion relations and mathematical regularization theory, this framework extracts low-energy non-perturbative hadronic quantities from high-energy perturbative inputs and generalizes to broader physical integral inverse problems.</span>
+        </p>
         <p class="project-byline">
           <span class="lang-zh">兰州大学 · 于福升团队</span>
           <span class="lang-en">Lanzhou University · Fu-Sheng Yu Group</span>
         </p>
+        <div class="hero-actions">
+          <a class="hero-pill hero-pill--primary" href="#foundation">
+            <span class="lang-zh">理论基础</span><span class="lang-en">Theoretical Foundation</span>
+          </a>
+          <a class="hero-pill hero-pill--primary" href="#applications">
+            <span class="lang-zh">物理应用</span><span class="lang-en">Physical Applications</span>
+          </a>
+          <a class="hero-pill" href="#broader">
+            <span class="lang-zh">拓展应用</span><span class="lang-en">Broader Applications</span>
+          </a>
+          <a class="hero-pill" href="#workbenches">
+            <span class="lang-zh">交互数值工作台</span><span class="lang-en">Interactive Workbenches</span>
+          </a>
+        </div>
       </div>
     </section>
 
-    <section class="section section-muted page-section" id="method">
+    <!-- ========== SECTION 01: OVERVIEW & CORE LOGIC ========== -->
+    <section class="section content-section" id="overview">
       <div class="page-width">
-        <div class="section-heading section-heading--solo" data-reveal>
-          <div><p class="section-number">01</p><h2><span class="lang-zh">方法概览</span><span class="lang-en">Method</span></h2></div>
+        <div class="section-heading" data-reveal>
+          <div>
+            <p class="section-number">01</p>
+            <h2><span class="lang-zh">方法总览与核心逻辑</span><span class="lang-en">Overview &amp; Core Logic</span></h2>
+          </div>
+          <p class="section-lead">
+            <span class="lang-zh">高能区耦合常数较小、微扰 QCD 可靠；低能区耦合增强、微扰失效。量子场论的解析性通过色散关系将高能微扰区与低能非微扰区严格连接，从而把非微扰计算转化为可严格正则化求解的逆问题。</span>
+            <span class="lang-en">Perturbative QCD is reliable at high energies where the coupling is small, whereas low-energy hadron dynamics are non-perturbative. Analyticity of QFT bridges the two regimes via dispersion relations, casting non-perturbative calculations as rigorously regularizable inverse problems.</span>
+          </p>
         </div>
 
-        <ol class="method-list">
-          <li class="method-row" data-reveal>
-            <span class="method-number">01</span>
-            <div class="method-copy"><h3><span class="lang-zh">关联函数与色散关系</span><span class="lang-en">Correlator and dispersion relation</span></h3><p><span class="lang-zh">由关联函数的解析性得到色散关系。</span><span class="lang-en">Analyticity of the correlator gives a dispersion relation.</span></p></div>
-            <div class="method-equation">
-              <div class="math-display" data-math="\Pi(q^2)=\frac{1}{\pi}\int_{t_{\min}}^{\infty}\frac{\operatorname{Im}\Pi(s)}{s-q^2}\,\mathrm{d}s" data-math-fallback="Π(q²) = 1/π ∫[tmin,∞] Im Π(s)/(s − q²) ds" aria-label="Π(q²) 等于一除以 π 乘以从 t min 到无穷的 Im Π(s) 除以 s 减 q² 的积分">Π(q²) = 1/π ∫ Im Π(s)/(s − q²) ds</div>
+        <div class="split-showcase" data-reveal>
+          <div class="split-copy">
+            <p class="sub-kicker"><span class="lang-zh">从关联函数到色散逆问题</span><span class="lang-en">FROM CORRELATOR TO DISPERSION INVERSE PROBLEM</span></p>
+            <p>
+              <span class="lang-zh">从量子场论两点时序关联函数出发，由因果性与解析性（柯西积分定理）建立色散关系：</span>
+              <span class="lang-en">Starting from a vacuum two-point time-ordered correlation function, causality and analyticity (Cauchy's integral formula) yield the dispersion relation:</span>
+            </p>
+            <div class="formula-box">
+              <div class="math-display" data-math="\Pi(q^2) = i\int \mathrm{d}^4 x\, e^{iqx}\langle\Omega|T\{\mathcal{O}_1(x)\mathcal{O}_2(0)\}|\Omega\rangle \;\Longrightarrow\; \Pi(q^2) = \frac{1}{\pi}\int_{t_{\min}}^{\infty}\mathrm{d}s\,\frac{\operatorname{Im}\Pi(s)}{s - q^2}" data-math-fallback="Π(q²) = (1/π) ∫[tmin, ∞] ds Im Π(s)/(s − q²)">Π(q²) = (1/π) ∫[tmin, ∞] ds Im Π(s)/(s − q²)</div>
+            </div>
+            <p>
+              <span class="lang-zh">在深欧氏区 <span class="math-inline" data-math="q^2 \ll 0">q² ≪ 0</span>，关联函数 <span class="math-inline" data-math="\Pi(q^2)">Π(q²)</span> 与高能尾部（<span class="math-inline" data-math="s &gt; \Lambda">s &gt; Λ</span>）均可由微扰 QCD / OPE 可靠计算。以分离标度 <span class="math-inline" data-math="\Lambda">Λ</span> 拆分积分并将微扰已知项移至右侧，便构成求解低能非微扰谱函数 <span class="math-inline" data-math="\operatorname{Im}\Pi(s)">Im Π(s)</span> 的第一类积分方程：</span>
+              <span class="lang-en">In the deep Euclidean region <span class="math-inline" data-math="q^2 \ll 0">q² ≪ 0</span>, both <span class="math-inline" data-math="\Pi(q^2)">Π(q²)</span> and the high-energy tail (<span class="math-inline" data-math="s &gt; \Lambda">s &gt; Λ</span>) are calculable via perturbative QCD / OPE. Splitting the integral at <span class="math-inline" data-math="\Lambda">Λ</span> and moving known perturbative pieces to the right forms an inverse problem for the low-energy non-perturbative spectral function <span class="math-inline" data-math="\operatorname{Im}\Pi(s)">Im Π(s)</span>:</span>
+            </p>
+            <div class="formula-box formula-box--accent">
+              <div class="math-display" data-math="\int_{t_{\min}}^{\Lambda}\mathrm{d}s\,\frac{\operatorname{Im}\Pi(s)}{s - q^2} = \pi\,\Pi(q^2) - \int_{\Lambda}^{\infty}\mathrm{d}s\,\frac{\operatorname{Im}\Pi(s)}{s - q^2}, \qquad q^2 \ll 0" data-math-fallback="∫[tmin, Λ] ds Im Π(s)/(s − q²) = π Π(q²) − ∫[Λ, ∞] ds Im Π(s)/(s − q²)">∫[tmin, Λ] ds Im Π(s)/(s − q²) = π Π(q²) − ∫[Λ, ∞] ds Im Π(s)/(s − q²)</div>
+              <p class="formula-note">
+                <span class="lang-zh">左侧：待求的低能非微扰谱函数（<span class="math-inline" data-math="t_{\min} &lt; s &lt; \Lambda">tmin &lt; s &lt; Λ</span>）；右侧：已知的高能微扰与 OPE 输入。任意色散关系均可按此统一思路处理。</span>
+                <span class="lang-en">Left-hand side: unknown low-energy non-perturbative objective (<span class="math-inline" data-math="t_{\min} &lt; s &lt; \Lambda">tmin &lt; s &lt; Λ</span>). Right-hand side: known perturbative &amp; OPE inputs. Any dispersion relation can be studied similarly.</span>
+              </p>
+            </div>
+          </div>
+
+          <figure class="sci-figure">
+            <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/foundation/fig_complex_plane.png" aria-label="放大查看复 s 平面围道与能区划分示意图" data-label-zh="放大查看复 s 平面围道与能区划分示意图" data-label-en="Zoom complex s-plane contour diagram">
+              <img src="./assets/figures/foundation/fig_complex_plane.png" alt="复 s 平面围道与微扰/非微扰能区划分 Λ 示意图" width="1450" height="1262">
+              <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">点击放大</span><span class="lang-en">Zoom</span></span>
+            </button>
+            <figcaption>
+              <span class="lang-zh"><strong>图 1 · 复 <span class="math-inline" data-math="s">s</span> 平面积分围道与能区划分。</strong>尺度 <span class="math-inline" data-math="\Lambda">Λ</span> 划分低能非微扰区（绿色，待反演的 <span class="math-inline" data-math="\operatorname{Im}\Pi(s)">Im Π(s)</span>）与高能微扰区（紫色，含深欧氏输入 <span class="math-inline" data-math="\Pi(q^2)">Π(q²)</span> 及高能切口）。</span>
+              <span class="lang-en"><strong>Fig. 1 · Complex <span class="math-inline" data-math="s">s</span>-plane contour and scale separation.</strong> The scale <span class="math-inline" data-math="\Lambda">Λ</span> separates the low-energy non-perturbative region (green, unknown <span class="math-inline" data-math="\operatorname{Im}\Pi(s)">Im Π(s)</span>) from the high-energy perturbative region (purple, deep Euclidean <span class="math-inline" data-math="\Pi(q^2)">Π(q²)</span> and high-<span class="math-inline" data-math="s">s</span> cut).</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- 4-step logical framework -->
+        <div class="sub-block" data-reveal>
+          <p class="sub-kicker"><span class="lang-zh">四步方法逻辑</span><span class="lang-en">FOUR-STEP FRAMEWORK</span></p>
+          <div class="logic-grid">
+            <article class="logic-card">
+              <p class="logic-index">i) <span class="lang-zh">基本思想 · 逆问题</span><span class="lang-en">Basic Idea: Inverse Problem</span></p>
+              <div class="math-display" data-math="\int_{t_{\min}}^{\Lambda}\mathrm{d}s\,\frac{\operatorname{Im}\Pi(s)}{s-q^2} = \pi\Pi(q^2) - \int_{\Lambda}^{\infty}\mathrm{d}s\,\frac{\operatorname{Im}\Pi(s)}{s-q^2}">∫ ds Im Π(s)/(s−q²) = g(q²)</div>
+              <p>
+                <span class="lang-zh">已知积分结果与高能微扰输入，反求被积函数中的低能非微扰谱信息。</span>
+                <span class="lang-en">Reconstruct the unknown non-perturbative integrand directly from known high-energy perturbative inputs.</span>
+              </p>
+            </article>
+
+            <article class="logic-card">
+              <p class="logic-index">ii) <span class="lang-zh">数学挑战 · 病态性</span><span class="lang-en">Challenge: Ill-posedness</span></p>
+              <div class="math-display" data-math="\int_a^b \frac{f(x)}{x-y}\,\mathrm{d}x = g(y) \;\Longrightarrow\; Kf = g">Kf = g</div>
+              <ul class="status-checks">
+                <li><span class="check-ok">✓</span> <span class="lang-zh">存在性（物理支持；完整数学存在性开放）</span><span class="lang-en">Existence (physically motivated; full proof open)</span></li>
+                <li><span class="check-ok">✓</span> <span class="lang-zh">唯一性（已严格证明）</span><span class="lang-en">Uniqueness (rigorously proved)</span></li>
+                <li><span class="check-no">✗</span> <span class="lang-zh">稳定性（紧算子逆无界，微小误差剧烈放大）</span><span class="lang-en">Stability (unbounded inverse; noise amplified)</span></li>
+              </ul>
+            </article>
+
+            <article class="logic-card">
+              <p class="logic-index">iii) <span class="lang-zh">求解策略 · 正则化</span><span class="lang-en">Strategy: Regularization</span></p>
+              <div class="math-display" data-math="R_\alpha = (K^*K + \alpha I)^{-1}K^*, \qquad f_\alpha^\delta = R_\alpha g^\delta">Rα = (K*K + αI)⁻¹K*</div>
+              <p>
+                <span class="lang-zh">以一族邻近适定有界算子 <span class="math-inline" data-math="R_\alpha \sim K^{-1}">Rα ~ K⁻¹</span>（Tikhonov 正则化）压制高频噪声放大，获得唯一稳定的近似解。</span>
+                <span class="lang-en">Replace the unstable inverse with bounded well-posed approximations <span class="math-inline" data-math="R_\alpha \sim K^{-1}">Rα ~ K⁻¹</span> (Tikhonov regularization) to suppress spurious oscillations.</span>
+              </p>
+            </article>
+
+            <article class="logic-card">
+              <p class="logic-index">iv) <span class="lang-zh">数学严谨性 · 误差与收敛</span><span class="lang-en">Rigor: Error &amp; Convergence</span></p>
+              <div class="math-display" data-math="\|f_\alpha^\delta - f\| \leqslant \delta\|R_\alpha\| + \|R_\alpha Kf - f\|">‖fδα − f‖ ≤ δ‖Rα‖ + ‖RαKf − f‖</div>
+              <p>
+                <span class="lang-zh">误差严格分解为“输入诱导误差”与“方法内禀误差”；在源条件与适格选参下 <span class="math-inline" data-math="f_\alpha^\delta \to f\ (\delta\to 0)">fδα → f (δ → 0)</span>，精度可系统提升。</span>
+                <span class="lang-en">Total error separates into input-induced and method-intrinsic parts, with proven convergence <span class="math-inline" data-math="f_\alpha^\delta \to f">fδα → f</span> as <span class="math-inline" data-math="\delta \to 0">δ → 0</span>, enabling systematic precision improvement.</span>
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- 5 Advantages -->
+        <div class="sub-block" data-reveal>
+          <p class="sub-kicker"><span class="lang-zh">五大核心优势</span><span class="lang-en">FIVE KEY ADVANTAGES</span></p>
+          <ol class="advantages-grid">
+            <li>
+              <span class="adv-num">01</span>
+              <div>
+                <h3><span class="lang-zh">基于严格的数学原理</span><span class="lang-en">Rigorous mathematical foundation</span></h3>
+                <p><span class="lang-zh">严格证明色散关系逆问题解唯一但不稳定；Tikhonov 正则化保证近似解随输入误差减小而收敛于真解。</span><span class="lang-en">Proves uniqueness and instability of dispersion inversion, with Tikhonov regularization guaranteeing convergence to the true solution as input errors decrease.</span></p>
+              </div>
+            </li>
+            <li>
+              <span class="adv-num">02</span>
+              <div>
+                <h3><span class="lang-zh">可量化不确定度并系统提升精度</span><span class="lang-en">Quantifiable uncertainties &amp; improvable precision</span></h3>
+                <p><span class="lang-zh">可显式分析输入误差与方法内禀误差；通过提升输入精度、完善先验信息与优化正则化策略实现精度系统改进。</span><span class="lang-en">Separately quantifies input-induced and method-intrinsic uncertainties; precision improves systematically with better inputs, priors, and regularization.</span></p>
+              </div>
+            </li>
+            <li>
+              <span class="adv-num">03</span>
+              <div>
+                <h3><span class="lang-zh">同时求解整个非微扰能区</span><span class="lang-en">Entire non-perturbative region solved simultaneously</span></h3>
+                <p><span class="lang-zh">在统一框架内同时解出基态、激发态与连续谱，尤其有利于激发态和完整连续谱函数的研究。</span><span class="lang-en">Determines ground states, excited states, and the continuum spectrum simultaneously within one unified framework.</span></p>
+              </div>
+            </li>
+            <li>
+              <span class="adv-num">04</span>
+              <div>
+                <h3><span class="lang-zh">高能自然涌现夸克–强子对偶</span><span class="lang-en">Natural high-energy quark–hadron duality</span></h3>
+                <p><span class="lang-zh">无需 QCD 求和规则中的低能对偶假设（自由阈值参数 <span class="math-inline" data-math="s_0">s₀</span>）与 Borel 变换，消除其引入的系统误差与人为偏差。</span><span class="lang-en">Avoids low-energy duality assumptions (channel-dependent <span class="math-inline" data-math="s_0">s₀</span>) and Borel transformations, eliminating their associated uncertainties.</span></p>
+              </div>
+            </li>
+            <li>
+              <span class="adv-num">05</span>
+              <div>
+                <h3><span class="lang-zh">计算资源需求极低</span><span class="lang-en">Modest computational resources</span></h3>
+                <p><span class="lang-zh">只要微扰或格点输入已知，普通计算设备即可在数秒至数分钟内高效完成反演求解与误差评估。</span><span class="lang-en">Once perturbative or lattice inputs are available, numerical inversion and uncertainty analysis run efficiently on a standard laptop.</span></p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Historical context -->
+        <aside class="context-strip" data-reveal>
+          <p>
+            <strong><span class="lang-zh">发展脉络：</span><span class="lang-en">Development Context:</span></strong>
+            <span class="lang-zh">反解色散关系的思路最早于 2020 年在研究 <span class="math-inline" data-math="D^0 - \bar{D}^0">D⁰−D̄⁰</span> 混合时提出（H.-n. Li, H. Umeeda, F. Xu, F.-S. Yu, <a href="https://arxiv.org/abs/2001.04079" target="_blank" rel="noopener noreferrer">arXiv:2001.04079</a>, <em>Phys. Lett. B</em> 811, 135802）；随后李湘楠（H.-n. Li）等用多项式展开与逆矩阵法开展了广泛物理探索。本团队在此基础上建立了基于 Tikhonov 正则化的严格数学理论框架（<strong>Foundation</strong>, <a href="#foundation">arXiv:2211.13753</a>）与首个真实强子谱应用（<strong>Applications</strong>, <a href="#applications">arXiv:2610.40111</a>），并将其拓展至格点傅里叶反演、夸克禁闭力与飞米学源函数等问题。</span>
+            <span class="lang-en">Inversely solving dispersion relations was first proposed in 2020 for <span class="math-inline" data-math="D^0 - \bar{D}^0">D⁰−D̄⁰</span> mixing (H.-n. Li, H. Umeeda, F. Xu, F.-S. Yu, <a href="https://arxiv.org/abs/2001.04079" target="_blank" rel="noopener noreferrer">arXiv:2001.04079</a>, <em>Phys. Lett. B</em> 811, 135802), followed by broad phenomenological applications using polynomial expansion and inverse-matrix methods by H.-n. Li et al. Our group established the rigorous mathematical framework via Tikhonov regularization (<strong>Foundation</strong>, <a href="#foundation">arXiv:2211.13753</a>), completed its first realistic hadronic application (<strong>Applications</strong>, <a href="#applications">arXiv:2610.40111</a>), and extended the framework to LaMET Fourier inversion, quark confinement force, and femtoscopic source functions.</span>
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 02: CORE WORK I — FOUNDATION ========== -->
+    <section class="section section-muted content-section" id="foundation">
+      <div class="page-width">
+        <div class="paper-header-bar" data-reveal>
+          <div class="paper-header-meta">
+            <p class="section-number">02 · <span class="lang-zh">核心工作一 · 理论基础</span><span class="lang-en">CORE WORK I · THEORETICAL FOUNDATION</span></p>
+            <h2>Inverse Problem Approach for Non-Perturbative QCD: Theoretical Foundation</h2>
+            <p class="paper-authors">Ao-Sheng Xiong · Fu-Sheng Yu · Yong Zheng · Ting Wei</p>
+            <div class="paper-badges">
+              <span class="badge badge--id">arXiv:2211.13753</span>
+              <span class="badge"><span class="lang-zh">数学框架 · 正则化 · 模型检验</span><span class="lang-en">Mathematical Framework · Regularization · Benchmark Tests</span></span>
+            </div>
+          </div>
+          <div class="paper-actions">
+            <a class="action-btn action-btn--primary" href="https://arxiv.org/abs/2211.13753" target="_blank" rel="noopener noreferrer">
+              <span class="lang-zh">arXiv 页面 ↗</span><span class="lang-en">arXiv Page ↗</span>
+            </a>
+            <a class="action-btn" href="./docs/Foundation.pdf" target="_blank" rel="noopener noreferrer">
+              <span class="lang-zh">阅读本地 PDF ↗</span><span class="lang-en">Local PDF ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <ol class="pillar-list">
+          <!-- F-01: Ill-posedness -->
+          <li class="pillar-step" id="foundation-illposedness" data-reveal>
+            <div class="pillar-step-head">
+              <span class="pillar-num">01</span>
+              <div>
+                <h3><span class="lang-zh">数学性质与挑战：病态性（唯一但不稳定）</span><span class="lang-en">Mathematical Property &amp; Challenge: Ill-Posedness (Unique but Unstable)</span></h3>
+              </div>
+            </div>
+            <div class="pillar-body">
+              <p>
+                <span class="lang-zh">将分离能区后的色散关系写作第一类 Fredholm 积分方程 <span class="math-inline" data-math="\int_{t_{\min}}^{\Lambda}\frac{f(x)}{x-y}\,\mathrm{d}x = g(y)">∫ f(x)/(x−y) dx = g(y)</span>（<span class="math-inline" data-math="y\in[q_{\mathrm{low}}^2,q_{\mathrm{up}}^2]">y ∈ [q²low, q²up]</span>），即算子方程 <span class="math-inline" data-math="Kf = g">Kf = g</span>，其中 <span class="math-inline" data-math="F = L^2(t_{\min},\Lambda)">F = L²(tmin, Λ)</span>、<span class="math-inline" data-math="G = L^2(q_{\mathrm{low}}^2,q_{\mathrm{up}}^2)">G = L²(q²low, q²up)</span>（引入平滑先验时取 <span class="math-inline" data-math="F = H^1">F = H¹</span>）。</span>
+                <span class="lang-en">The scale-separated dispersion relation becomes a Fredholm integral equation of the first kind, <span class="math-inline" data-math="\int_{t_{\min}}^{\Lambda}\frac{f(x)}{x-y}\,\mathrm{d}x = g(y)">∫ f(x)/(x−y) dx = g(y)</span> for <span class="math-inline" data-math="y\in[q_{\mathrm{low}}^2,q_{\mathrm{up}}^2]">y ∈ [q²low, q²up]</span>, or <span class="math-inline" data-math="Kf = g">Kf = g</span> between <span class="math-inline" data-math="F = L^2(t_{\min},\Lambda)">F = L²(tmin, Λ)</span> and <span class="math-inline" data-math="G = L^2(q_{\mathrm{low}}^2,q_{\mathrm{up}}^2)">G = L²(q²low, q²up)</span> (with <span class="math-inline" data-math="F = H^1">F = H¹</span> when a smoothness prior is enforced).</span>
+              </p>
+              <ul class="bullet-notes">
+                <li><strong><span class="lang-zh">存在性与唯一性：</span><span class="lang-en">Existence &amp; Uniqueness:</span></strong> <span class="lang-zh">非微扰物理量在物理上客观存在（严格数学存在性尚属开放问题）；结合矩展开、多项式稠密性与解析延拓，可严格证明在精确输入下解几乎处处唯一。</span><span class="lang-en">Physical existence motivates solvability (a full mathematical existence proof remains open), while moments, polynomial density, and analyticity rigorously prove almost-everywhere uniqueness for exact inputs.</span></li>
+                <li><strong><span class="lang-zh">不稳定性：</span><span class="lang-en">Instability:</span></strong> <span class="lang-zh">在分离区间上 <span class="math-inline" data-math="K">K</span> 是紧算子，在无穷维空间中不存在有界逆；离散化后行列式急剧趋零（如 <span class="math-inline" data-math="n=10">n = 10</span> 时 <span class="math-inline" data-math="\det(K)\sim 10^{-88}">det(K) ~ 10⁻⁸⁸</span>，<span class="math-inline" data-math="n=20">n = 20</span> 时 <span class="math-inline" data-math="\det(K)\sim 10^{-244}">det(K) ~ 10⁻²⁴⁴</span>）。输入 <span class="math-inline" data-math="g^\delta">gδ</span> 中的微小误差会被放大为发散的高频振荡。</span><span class="lang-en">Because <span class="math-inline" data-math="K">K</span> is a compact operator on separated intervals, it has no bounded inverse; upon discretization <span class="math-inline" data-math="\det(K)\to 0">det(K) → 0</span> rapidly (<span class="math-inline" data-math="10^{-88}">10⁻⁸⁸</span> for <span class="math-inline" data-math="n=10">n = 10</span>; <span class="math-inline" data-math="10^{-244}">10⁻²⁴⁴</span> for <span class="math-inline" data-math="n=20">n = 20</span>), causing tiny input errors to trigger divergent oscillations.</span></li>
+              </ul>
+
+              <div class="figure-pair">
+                <figure class="sci-figure">
+                  <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/foundation/fig_instability_fx.png" aria-label="放大查看不稳定反例 f(x) 与 fn(x)" data-label-zh="放大查看不稳定反例 f(x) 与 fn(x)" data-label-en="Zoom instability example f(x) vs fn(x)">
+                    <img src="./assets/figures/foundation/fig_instability_fx.png" alt="f(x)=x 与高频振荡解 fn(x)=x+√5 cos(5πx) 对比" loading="lazy" width="1500" height="788">
+                    <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">点击放大</span><span class="lang-en">Zoom</span></span>
+                  </button>
+                  <figcaption>
+                    <span class="lang-zh"><strong>(a) 解空间差异巨大：</strong><span class="math-inline" data-math="f(x)=x">f(x) = x</span>（红实线）与振荡扰动 <span class="math-inline" data-math="f_n(x)=x+\sqrt{5}\cos(5\pi x)">fn(x) = x + √5 cos(5πx)</span>（蓝虚线）。</span>
+                    <span class="lang-en"><strong>(a) Large discrepancy in solution space:</strong> <span class="math-inline" data-math="f(x)=x">f(x) = x</span> (red) vs oscillatory <span class="math-inline" data-math="f_n(x)=x+\sqrt{5}\cos(5\pi x)">fn(x) = x + √5 cos(5πx)</span> (blue dashed).</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="sci-figure">
+                  <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/foundation/fig_instability_gy.png" aria-label="放大查看不稳定反例 g(y) 与 gn(y)" data-label-zh="放大查看不稳定反例 g(y) 与 gn(y)" data-label-en="Zoom instability example g(y) vs gn(y)">
+                    <img src="./assets/figures/foundation/fig_instability_gy.png" alt="对应色散积分输入 g(y) 与 gn(y) 几乎完全重合" loading="lazy" width="1500" height="776">
+                    <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">点击放大</span><span class="lang-en">Zoom</span></span>
+                  </button>
+                  <figcaption>
+                    <span class="lang-zh"><strong>(b) 输入空间几乎重合：</strong>积分平滑效应抹平了高频振荡，使 <span class="math-inline" data-math="g(y)">g(y)</span> 与 <span class="math-inline" data-math="g_n(y)">gn(y)</span> 极其接近——仅凭正向回代拟合良好不足以保证反演可靠。</span>
+                    <span class="lang-en"><strong>(b) Nearly indistinguishable inputs:</strong> integration smooths away rapid oscillations, making <span class="math-inline" data-math="g(y)">g(y)</span> and <span class="math-inline" data-math="g_n(y)">gn(y)</span> almost identical—good forward agreement alone does not guarantee stable inversion.</span>
+                  </figcaption>
+                </figure>
+              </div>
             </div>
           </li>
-          <li class="method-row" data-reveal>
-            <span class="method-number">02</span>
-            <div class="method-copy"><h3><span class="lang-zh">能标分离</span><span class="lang-en">Scale separation</span></h3><p><span class="lang-zh">在 Λ 处分开低能未知谱函数与高能 OPE 输入。</span><span class="lang-en">The unknown low-energy spectrum is separated from the high-energy OPE input at Λ.</span></p></div>
-            <div class="method-equation">
-              <div class="math-display" data-math="\int_{t_{\min}}^{\Lambda}\frac{\operatorname{Im}\Pi(s)}{s-q^2}\,\mathrm{d}s=\pi\Pi(q^2)-\int_{\Lambda}^{\infty}\frac{\operatorname{Im}\Pi(s)}{s-q^2}\,\mathrm{d}s" data-math-fallback="∫[tmin,Λ] Im Π(s)/(s − q²) ds = πΠ(q²) − ∫[Λ,∞] Im Π(s)/(s − q²) ds" aria-label="能标分离后的修正色散关系">∫ Im Π(s)/(s − q²) ds = πΠ(q²) − ∫ Im Π(s)/(s − q²) ds</div>
+
+          <!-- F-02: Tikhonov Regularization (Three Equivalent Views) -->
+          <li class="pillar-step" id="foundation-tikhonov" data-reveal>
+            <div class="pillar-step-head">
+              <span class="pillar-num">02</span>
+              <div>
+                <h3><span class="lang-zh">求解策略：Tikhonov 正则化的三种等价理解</span><span class="lang-en">Strategy: Three Equivalent Views of Tikhonov Regularization</span></h3>
+              </div>
+            </div>
+            <div class="pillar-body">
+              <p>
+                <span class="lang-zh">正则化的基本思想是用一族依赖参数 <span class="math-inline" data-math="\alpha &gt; 0">α &gt; 0</span> 的有界线性算子 <span class="math-inline" data-math="R_\alpha: G\to F">Rα : G → F</span>（满足 <span class="math-inline" data-math="\lim_{\alpha\to 0} R_\alpha K f = f">lim(α→0) RαKf = f</span>）逼近无界逆算子 <span class="math-inline" data-math="K^{-1}">K⁻¹</span>，把病态逆问题转化为邻近适定问题。</span>
+                <span class="lang-en">Regularization approximates the ill-posed inverse <span class="math-inline" data-math="K^{-1}">K⁻¹</span> by a family of bounded linear operators <span class="math-inline" data-math="R_\alpha: G\to F">Rα : G → F</span> satisfying <span class="math-inline" data-math="\lim_{\alpha\to 0} R_\alpha K f = f">lim(α→0) RαKf = f</span>, converting the ill-posed problem into a nearby well-posed one.</span>
+              </p>
+
+              <div class="trio-grid">
+                <article class="trio-card">
+                  <p class="trio-label">1. <span class="lang-zh">算子形式</span><span class="lang-en">Operator Form</span></p>
+                  <div class="math-display" data-math="R_\alpha = (K^*K + \alpha I)^{-1}K^*" data-math-fallback="Rα = (K*K + αI)⁻¹K*">Rα = (K*K + αI)⁻¹K*</div>
+                  <p><span class="lang-zh">对含噪数据 <span class="math-inline" data-math="g^\delta">gδ</span> 直接给出唯一稳定近似解 <span class="math-inline" data-math="f_\alpha^\delta = R_\alpha g^\delta">fδα = Rαgδ</span>；加入 <span class="math-inline" data-math="\alpha I">αI</span> 使正半定算子 <span class="math-inline" data-math="K^*K">K*K</span> 的特征值严格远离零点。</span><span class="lang-en">Directly maps noisy input <span class="math-inline" data-math="g^\delta">gδ</span> to a stable solution <span class="math-inline" data-math="f_\alpha^\delta = R_\alpha g^\delta">fδα = Rαgδ</span> by shifting the eigenvalues of <span class="math-inline" data-math="K^*K">K*K</span> away from zero.</span></p>
+                </article>
+
+                <article class="trio-card">
+                  <p class="trio-label">2. <span class="lang-zh">泛函最小化（变分视角）</span><span class="lang-en">Functional Minimization</span></p>
+                  <div class="math-display" data-math="J_\alpha(f) := \|Kf - g^\delta\|_G^2 + \alpha\|f\|_F^2" data-math-fallback="Jα(f) := ‖Kf − gδ‖G² + α‖f‖F²">Jα(f) := ‖Kf − gδ‖G² + α‖f‖F²</div>
+                  <p><span class="lang-zh">第一项为数据残差（类似 <span class="math-inline" data-math="\chi^2">χ²</span> 拟合），第二项为惩罚项以压制高频振荡。<span class="math-inline" data-math="F=L^2">F = L²</span> 约束幅值，<span class="math-inline" data-math="F=H^1">F = H¹</span> 引入一阶导数显式编码平滑先验。</span><span class="lang-en">Balances data fidelity (residual, akin to a <span class="math-inline" data-math="\chi^2">χ²</span> fit) against a penalty norm suppressing high-frequency oscillations (<span class="math-inline" data-math="L^2">L²</span> bounds size; <span class="math-inline" data-math="H^1">H¹</span> enforces smoothness).</span></p>
+                </article>
+
+                <article class="trio-card">
+                  <p class="trio-label">3. <span class="lang-zh">奇异值分解（谱滤波视角）</span><span class="lang-en">SVD Spectral Filtering</span></p>
+                  <div class="math-display" data-math="f_\alpha = \sum_j \frac{\mu_j}{\mu_j^2 + \alpha}(g, g_j)\,f_j" data-math-fallback="fα = Σ [μj / (μj² + α)] (g, gj) fj">fα = Σ [μj/(μj²+α)] (g, gj) fj</div>
+                  <p><span class="lang-zh">相对于无正则化的 <span class="math-inline" data-math="1/\mu_j">1/μj</span>（在 <span class="math-inline" data-math="\mu_j\to 0">μj → 0</span> 时发散），滤波因子保留 <span class="math-inline" data-math="\mu_j^2 \gg \alpha">μj² ≫ α</span> 的物理主模，压制 <span class="math-inline" data-math="\mu_j^2 \ll \alpha">μj² ≪ α</span> 的噪声放大模。</span><span class="lang-en">Replaces the divergent <span class="math-inline" data-math="1/\mu_j">1/μj</span> weight with <span class="math-inline" data-math="\mu_j/(\mu_j^2+\alpha)">μj/(μj²+α)</span>, retaining dominant signal modes (<span class="math-inline" data-math="\mu_j^2 \gg \alpha">μj² ≫ α</span>) while damping noise-amplified modes (<span class="math-inline" data-math="\mu_j^2 \ll \alpha">μj² ≪ α</span>).</span></p>
+                </article>
+              </div>
             </div>
           </li>
-          <li class="method-row" data-reveal>
-            <span class="method-number">03</span>
-            <div class="method-copy"><h3><span class="lang-zh">第一类 Fredholm 方程</span><span class="lang-en">First-kind Fredholm equation</span></h3><p><span class="lang-zh">将谱函数重构写为算子方程 Kf = g。</span><span class="lang-en">The reconstruction is written as the operator equation Kf = g.</span></p></div>
-            <div class="method-equation">
-              <div class="math-display" data-math="Kf=g,\qquad f\in F,\qquad g\in G" data-math-fallback="Kf = g, f ∈ F, g ∈ G" aria-label="Kf 等于 g，f 属于 F，g 属于 G">Kf = g, f ∈ F, g ∈ G</div>
+
+          <!-- F-03: Rigor, Error, Convergence, Parameter Choice & FEM -->
+          <li class="pillar-step" id="foundation-convergence" data-reveal>
+            <div class="pillar-step-head">
+              <span class="pillar-num">03</span>
+              <div>
+                <h3><span class="lang-zh">误差上界、收敛证明、参数选择与有限元实现</span><span class="lang-en">Error Bound, Convergence, Parameter Choice &amp; Finite-Element Implementation</span></h3>
+              </div>
+            </div>
+            <div class="pillar-body">
+              <div class="split-showcase split-showcase--compact">
+                <div class="split-copy">
+                  <p>
+                    <span class="lang-zh">给定输入误差界 <span class="math-inline" data-math="\|g^\delta - g\| \leqslant \delta">‖gδ − g‖ ≤ δ</span>，正则化解的总误差满足两项分解：</span>
+                    <span class="lang-en">For input noise <span class="math-inline" data-math="\|g^\delta - g\| \leqslant \delta">‖gδ − g‖ ≤ δ</span>, the reconstruction error splits cleanly into two competing terms:</span>
+                  </p>
+                  <div class="formula-box">
+                    <div class="math-display" data-math="\|f_\alpha^\delta - f\| \leqslant \underbrace{\delta\|R_\alpha\|}_{\text{input-induced}} + \underbrace{\|R_\alpha K f - f\|}_{\text{method-intrinsic}}" data-math-fallback="‖fδα − f‖ ≤ δ‖Rα‖ + ‖RαKf − f‖">‖fδα − f‖ ≤ δ‖Rα‖ + ‖RαKf − f‖</div>
+                  </div>
+                  <p>
+                    <span class="lang-zh">对 Tikhonov 正则化有 <span class="math-inline" data-math="\|R_\alpha\| \leqslant \frac{1}{2\sqrt{\alpha}}">‖Rα‖ ≤ 1/(2√α)</span>；在先验源条件 <span class="math-inline" data-math="f = K^*Kz \in K^*K(F),\ \|z\|_F \leqslant E">f = K*Kz, ‖z‖ ≤ E</span> 下有 <span class="math-inline" data-math="\|R_\alpha Kf - f\| \leqslant \alpha E">‖RαKf − f‖ ≤ αE</span>。取 <span class="math-inline" data-math="\alpha = (\delta/E)^{2/3}">α = (δ/E)^(2/3)</span> 得收敛上界：</span>
+                    <span class="lang-en">For Tikhonov regularization, <span class="math-inline" data-math="\|R_\alpha\| \leqslant \frac{1}{2\sqrt{\alpha}}">‖Rα‖ ≤ 1/(2√α)</span>; under the source condition <span class="math-inline" data-math="f = K^*Kz">f = K*Kz</span> with <span class="math-inline" data-math="\|z\|_F \leqslant E">‖z‖ ≤ E</span>, <span class="math-inline" data-math="\|R_\alpha Kf - f\| \leqslant \alpha E">‖RαKf − f‖ ≤ αE</span>. Choosing <span class="math-inline" data-math="\alpha = (\delta/E)^{2/3}">α = (δ/E)^(2/3)</span> establishes convergence:</span>
+                  </p>
+                  <div class="formula-box formula-box--accent">
+                    <div class="math-display" data-math="\|f_\alpha^\delta - f\| \leqslant \frac{\delta}{2\sqrt{\alpha}} + \alpha E \;\xrightarrow{\;\alpha=(\delta/E)^{2/3}\;}\; \frac{3}{2}\,\delta^{2/3}E^{1/3} \to 0 \quad (\delta \to 0)" data-math-fallback="‖fδα − f‖ ≤ (3/2) δ^(2/3) E^(1/3) → 0 (δ → 0)">‖fδα − f‖ ≤ (3/2) δ^(2/3) E^(1/3) → 0</div>
+                  </div>
+                </div>
+
+                <figure class="sci-figure">
+                  <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/foundation/fig_error_tradeoff.png" aria-label="放大查看误差分解与正则化参数权衡曲线" data-label-zh="放大查看误差分解与正则化参数权衡曲线" data-label-en="Zoom error decomposition trade-off curve">
+                    <img src="./assets/figures/foundation/fig_error_tradeoff.png" alt="输入诱导误差 δ‖Rα‖ 与方法内禀偏差 ‖RαKf−f‖ 随 α 的权衡曲线" loading="lazy" width="1500" height="819">
+                    <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">点击放大</span><span class="lang-en">Zoom</span></span>
+                  </button>
+                  <figcaption>
+                    <span class="lang-zh"><strong>图 2 · 总误差的权衡机制。</strong><span class="math-inline" data-math="\alpha">α</span> 过小导致噪声放大项 <span class="math-inline" data-math="\delta\|R_\alpha\|">δ‖Rα‖</span> 发散，过大导致正则化偏差 <span class="math-inline" data-math="\|R_\alpha Kf-f\|">‖RαKf−f‖</span> 上升；合理 <span class="math-inline" data-math="\alpha">α</span> 位于两者平衡的稳定平台区。</span>
+                    <span class="lang-en"><strong>Fig. 2 · Error trade-off vs. <span class="math-inline" data-math="\alpha">α</span>.</strong> Too small an <span class="math-inline" data-math="\alpha">α</span> amplifies data error <span class="math-inline" data-math="\delta\|R_\alpha\|">δ‖Rα‖</span>, whereas too large an <span class="math-inline" data-math="\alpha">α</span> increases regularization bias <span class="math-inline" data-math="\|R_\alpha Kf-f\|">‖RαKf−f‖</span>.</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="dual-boxes">
+                <div class="info-box">
+                  <h4><span class="lang-zh">实际选参：双判据（数学准则 + 物理稳定平台）</span><span class="lang-en">Parameter Selection: Dual Criterion (Math Rule + Stability Plateau)</span></h4>
+                  <ul>
+                    <li><strong><span class="lang-zh">偏差原则（Discrepancy Principle）：</span><span class="lang-en">Discrepancy Principle:</span></strong> <span class="math-inline" data-math="\|Kf_\alpha^\delta - g^\delta\| = \delta">‖Kfδα − gδ‖ = δ</span><span class="lang-zh">（类比 <span class="math-inline" data-math="\chi^2/\mathrm{d.o.f}=1">χ²/d.o.f = 1</span>，具有严格收敛性保证，适用于已知精确噪声界 <span class="math-inline" data-math="\delta">δ</span> 的情形）。</span><span class="lang-en"> (analogous to <span class="math-inline" data-math="\chi^2/\mathrm{d.o.f}=1">χ²/d.o.f = 1</span>; provably convergent when <span class="math-inline" data-math="\delta">δ</span> is accurately known).</span></li>
+                    <li><strong><span class="lang-zh">拟最优准则（Quasi-Optimality Criterion）：</span><span class="lang-en">Quasi-Optimality Criterion:</span></strong> <span class="math-inline" data-math="\alpha_{\mathrm{opt}} = \arg\min_{\alpha&gt;0}\|\alpha\,\mathrm{d}f_\alpha^\delta/\mathrm{d}\alpha\|">αopt = arg min ‖α dfδα/dα‖</span><span class="lang-zh">（无需精确已知 <span class="math-inline" data-math="\delta">δ</span>，直接定位对 <span class="math-inline" data-math="\alpha">α</span> 不敏感的稳定平台）。</span><span class="lang-en"> (requires no exact <span class="math-inline" data-math="\delta">δ</span>; locates the stability plateau insensitive to <span class="math-inline" data-math="\alpha">α</span>).</span></li>
+                  </ul>
+                </div>
+
+                <div class="info-box">
+                  <h4><span class="lang-zh">数值实现：分段线性有限元离散化</span><span class="lang-en">Numerical Implementation: Piecewise-Linear Finite Elements</span></h4>
+                  <p><span class="lang-zh">用均匀网格上的分段线性“帽函数” <span class="math-inline" data-math="\varphi_i(x)">φi(x)</span> 展开 <span class="math-inline" data-math="f_{\alpha,n}^\delta(x) = \sum_{i=0}^{n} c_i\varphi_i(x)">f(x) = Σ ci φi(x)</span>，在有限维子空间 <span class="math-inline" data-math="X_n">Xn</span> 上最小化泛函，化为良态线性方程组：</span><span class="lang-en">Expanding <span class="math-inline" data-math="f_{\alpha,n}^\delta(x) = \sum_{i=0}^{n} c_i\varphi_i(x)">f(x) = Σ ci φi(x)</span> in piecewise-linear hat functions on a uniform mesh reduces functional minimization to a well-conditioned linear system:</span></p>
+                  <div class="math-display" data-math="(A + \alpha B)C = D, \quad A_{ij}=(K\varphi_i,K\varphi_j)_G,\; B_{ij}=(\varphi_i,\varphi_j)_F,\; D_i=(K\varphi_i,g^\delta)_G">(A + αB)C = D</div>
+                  <p class="small-note"><span class="lang-zh">固定 <span class="math-inline" data-math="\delta,\alpha&gt;0">δ, α &gt; 0</span> 时，网格加密保证离散解收敛至连续正则化解（<span class="math-inline" data-math="\|f_{\alpha,n}^\delta - f_\alpha^\delta\|_F \to 0,\ n\to\infty">‖fδα,n − fδα‖ → 0</span>）。</span><span class="lang-en">For fixed <span class="math-inline" data-math="\delta,\alpha&gt;0">δ, α &gt; 0</span>, mesh refinement guarantees convergence to the continuous regularized solution (<span class="math-inline" data-math="\|f_{\alpha,n}^\delta - f_\alpha^\delta\|_F \to 0,\ n\to\infty">‖fδα,n − fδα‖ → 0</span>).</span></p>
+                </div>
+              </div>
             </div>
           </li>
-          <li class="method-row" data-reveal>
-            <span class="method-number">04</span>
-            <div class="method-copy"><h3><span class="lang-zh">Tikhonov 正则化</span><span class="lang-en">Tikhonov regularization</span></h3><p><span class="lang-zh">在数据拟合和解的稳定性之间选择正则化参数 α。</span><span class="lang-en">The regularization parameter α balances data fit and stability.</span></p></div>
-            <div class="method-equation">
-              <div class="math-display" data-math="J_{\alpha}(f):=\lVert Kf-g^{\delta}\rVert_G^2+\alpha\lVert f\rVert_F^2,\qquad f\in F" data-math-fallback="Jα(f) := ‖Kf − gδ‖G² + α‖f‖F², f ∈ F" aria-label="Tikhonov 泛函 J alpha of f 等于 Kf 减 g delta 的 G 范数平方加 alpha 乘以 f 的 F 范数平方，f 属于 F">Jα(f) := ‖Kf − gδ‖G² + α‖f‖F², f ∈ F</div>
+
+          <!-- F-04: Three Toy Models -->
+          <li class="pillar-step" id="foundation-toymodels" data-reveal>
+            <div class="pillar-step-head">
+              <span class="pillar-num">04</span>
+              <div>
+                <h3><span class="lang-zh">玩具模型检验：已知真解下的稳定性、误差与分辨率测试</span><span class="lang-en">Toy-Model Verification: Stability, Uncertainty &amp; Resolution Tests</span></h3>
+              </div>
+            </div>
+            <div class="pillar-body">
+              <div class="trio-grid trio-grid--compact">
+                <div class="trio-card">
+                  <p class="trio-label"><span class="lang-zh">模型 1 · 单调型</span><span class="lang-en">Model 1 · Monotonic</span></p>
+                  <div class="math-display" data-math="f(x) = 2a_1\log(x+0.5) + \frac{a_2}{x+3}">f(x) = 2a₁ log(x+0.5) + a₂/(x+3)</div>
+                </div>
+                <div class="trio-card">
+                  <p class="trio-label"><span class="lang-zh">模型 2 · 简单非单调型</span><span class="lang-en">Model 2 · Non-Monotonic</span></p>
+                  <div class="math-display" data-math="f(x) = 4a_1 x\,\mathrm{e}^{-a_2 x}">f(x) = 4a₁ x exp(−a₂x)</div>
+                </div>
+                <div class="trio-card">
+                  <p class="trio-label"><span class="lang-zh">模型 3 · 共振峰型</span><span class="lang-en">Model 3 · Resonance</span></p>
+                  <div class="math-display" data-math="f(x) = \frac{1}{\pi}\frac{a_1 m\Gamma}{(x-m^2)^2+(a_1 m\Gamma)^2} + \frac{a_2 x}{5}">f(x) = (1/π) a₁mΓ/[(x−m²)²+(a₁mΓ)²] + a₂x/5</div>
+                </div>
+              </div>
+
+              <div class="split-showcase split-showcase--compact">
+                <div class="split-copy">
+                  <p>
+                    <span class="lang-zh">以基准参数 <span class="math-inline" data-math="a_1=a_2=1,\ m=0.8,\ \Gamma=0.5">a₁ = a₂ = 1, m = 0.8, Γ = 0.5</span>（<span class="math-inline" data-math="x\in[0,2],\ y\in[-100,-5]">x ∈ [0,2], y ∈ [−100,−5]</span>）在 30%、10%、1% 三档输入参数误差下测试：</span>
+                    <span class="lang-en">Tested with <span class="math-inline" data-math="a_1=a_2=1,\ m=0.8,\ \Gamma=0.5">a₁ = a₂ = 1, m = 0.8, Γ = 0.5</span> (<span class="math-inline" data-math="x\in[0,2],\ y\in[-100,-5]">x ∈ [0,2], y ∈ [−100,−5]</span>) under 30%, 10%, and 1% input parameter errors:</span>
+                  </p>
+                  <ul class="bullet-notes">
+                    <li><span class="lang-zh"><strong>平滑解高度收敛：</strong>输入误差从 30% 降至 1% 时，模型 1 与模型 2 的误差带系统收窄且几乎完全重合真解（黑虚线），其中 <span class="math-inline" data-math="H^1">H¹</span> 空间较 <span class="math-inline" data-math="L^2">L²</span> 有效消除端点振荡并显著展宽 <span class="math-inline" data-math="\alpha">α</span> 稳定平台。</span><span class="lang-en"><strong>Clear convergence for smooth profiles:</strong> as input errors drop from 30% to 1%, Models 1 and 2 narrow systematically onto the exact curves (black dashed), with <span class="math-inline" data-math="H^1">H¹</span> removing endpoint oscillations seen in <span class="math-inline" data-math="L^2">L²</span>.</span></li>
+                    <li><span class="lang-zh"><strong>方法边界与启示：</strong>模型 3（Breit–Wigner 峰）在 1% 输入误差下仍有可见平滑偏差，说明纯 <span class="math-inline" data-math="L^2/H^1">L²/H¹</span> 惩罚对尖锐共振峰分辨率有限——在真实物理应用中引入已知共振先验（或探索稀疏/迭代正则化）是提升分辨能力的关键路线。</span><span class="lang-en"><strong>Clear boundary &amp; guidance:</strong> Model 3 (Breit–Wigner peak) retains visible oversmoothing bias at 1% error, showing that resolving sharp resonances benefits from incorporating reliable physical priors or alternative regularizers—directly motivating the Applications strategy below.</span></li>
+                  </ul>
+                </div>
+
+                <figure class="sci-figure">
+                  <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/foundation/fig_toymodel_uncertainty.png" aria-label="放大查看三档输入误差下的玩具模型精度提升图" data-label-zh="放大查看三档输入误差下的玩具模型精度提升图" data-label-en="Zoom toy-model precision improvement figure">
+                    <img src="./assets/figures/foundation/fig_toymodel_uncertainty.png" alt="三个玩具模型在 30%、10%、1% 输入误差下的统计（紫带）与系统（红带）不确定度对比" loading="lazy" width="1500" height="1068">
+                    <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">点击放大</span><span class="lang-en">Zoom</span></span>
+                  </button>
+                  <figcaption>
+                    <span class="lang-zh"><strong>图 3 · 输入误差从 30% → 10% → 1% 降低时的精度系统提升。</strong>蓝实线为中心解，黑虚线为真解，紫带为统计不确定度，外侧红带为系统不确定度。</span>
+                    <span class="lang-en"><strong>Fig. 3 · Systematic precision improvement from 30% → 10% → 1% input error.</strong> Blue solid: central solution; black dashed: exact solution; purple band: statistical uncertainty; outer red band: systematic uncertainty.</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <!-- Collapsible extra toy model figures -->
+              <details class="detail-drawer">
+                <summary class="detail-drawer-summary">
+                  <span>
+                    <span class="lang-zh">展开查看玩具模型完整检验图组（未正则化崩溃、<span class="math-inline" data-math="H^1">H¹</span> 空间扫描、三参数稳定平台）</span>
+                    <span class="lang-en">Expand full toy-model test gallery (unregularized instability, <span class="math-inline" data-math="H^1">H¹</span> scans, parameter stability plateaus)</span>
+                  </span>
+                  <span class="drawer-icon" aria-hidden="true">+</span>
+                </summary>
+                <div class="detail-drawer-body">
+                  <div class="figure-grid-2">
+                    <figure class="sci-figure">
+                      <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/foundation/fig_toymodel_no_reg.png" aria-label="放大查看未正则化结果" data-label-zh="放大查看未正则化结果" data-label-en="Zoom unregularized toy-model solutions">
+                        <img src="./assets/figures/foundation/fig_toymodel_no_reg.png" alt="三个玩具模型未正则化时的高频振荡发散解" loading="lazy" width="1366" height="604">
+                        <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">点击放大</span><span class="lang-en">Zoom</span></span>
+                      </button>
+                      <figcaption><span class="lang-zh"><strong>无正则化：</strong>蓝线剧烈振荡，完全偏离黑色真解。</span><span class="lang-en"><strong>Without regularization:</strong> uncontrolled oscillations completely obscure the exact solutions.</span></figcaption>
+                    </figure>
+
+                    <figure class="sci-figure">
+                      <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/foundation/fig_toymodel_plateau.png" aria-label="放大查看玩具模型稳定平台" data-label-zh="放大查看玩具模型稳定平台" data-label-en="Zoom toy-model stability plateaus">
+                        <img src="./assets/figures/foundation/fig_toymodel_plateau.png" alt="三个玩具模型对 α、Λ 与 q_up² 的稳定平台" loading="lazy" width="1500" height="1313">
+                        <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">点击放大</span><span class="lang-en">Zoom</span></span>
+                      </button>
+                      <figcaption><span class="lang-zh"><strong>参数稳定平台：</strong><span class="math-inline" data-math="\alpha">α</span>、<span class="math-inline" data-math="\Lambda">Λ</span>、<span class="math-inline" data-math="q_{\mathrm{up}}^2">q²up</span> 均呈现宽广稳定平台（模型 3 平台较窄）。</span><span class="lang-en"><strong>Stability plateaus:</strong> broad insensitivity windows across <span class="math-inline" data-math="\alpha">α</span>, <span class="math-inline" data-math="\Lambda">Λ</span>, and <span class="math-inline" data-math="q_{\mathrm{up}}^2">q²up</span> (narrower for Model 3).</span></figcaption>
+                    </figure>
+                  </div>
+
+                  <div class="figure-grid-3">
+                    <figure class="sci-figure">
+                      <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/foundation/fig_toymodel_H1_m1.png" aria-label="放大查看模型 1 H1 正则化结果" data-label-zh="放大查看模型 1 H1 正则化结果" data-label-en="Zoom Model 1 H1 regularization results">
+                        <img src="./assets/figures/foundation/fig_toymodel_H1_m1.png" alt="模型 1 在 H1 空间不同 α 下的 Tikhonov 正则化解" loading="lazy" width="1500" height="654">
+                        <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">点击放大</span><span class="lang-en">Zoom</span></span>
+                      </button>
+                      <figcaption><span class="lang-zh">模型 1（<span class="math-inline" data-math="H^1">H¹</span> 空间，10% 误差）</span><span class="lang-en">Model 1 (<span class="math-inline" data-math="H^1">H¹</span> space, 10% error)</span></figcaption>
+                    </figure>
+                    <figure class="sci-figure">
+                      <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/foundation/fig_toymodel_H1_m2.png" aria-label="放大查看模型 2 H1 正则化结果" data-label-zh="放大查看模型 2 H1 正则化结果" data-label-en="Zoom Model 2 H1 regularization results">
+                        <img src="./assets/figures/foundation/fig_toymodel_H1_m2.png" alt="模型 2 在 H1 空间不同 α 下的 Tikhonov 正则化解" loading="lazy" width="1500" height="654">
+                        <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">点击放大</span><span class="lang-en">Zoom</span></span>
+                      </button>
+                      <figcaption><span class="lang-zh">模型 2（<span class="math-inline" data-math="H^1">H¹</span> 空间，10% 误差）</span><span class="lang-en">Model 2 (<span class="math-inline" data-math="H^1">H¹</span> space, 10% error)</span></figcaption>
+                    </figure>
+                    <figure class="sci-figure">
+                      <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/foundation/fig_toymodel_H1_m3.png" aria-label="放大查看模型 3 H1 正则化结果" data-label-zh="放大查看模型 3 H1 正则化结果" data-label-en="Zoom Model 3 H1 regularization results">
+                        <img src="./assets/figures/foundation/fig_toymodel_H1_m3.png" alt="模型 3 在 H1 空间不同 α 下的 Tikhonov 正则化解" loading="lazy" width="1500" height="654">
+                        <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">点击放大</span><span class="lang-en">Zoom</span></span>
+                      </button>
+                      <figcaption><span class="lang-zh">模型 3（<span class="math-inline" data-math="H^1">H¹</span> 空间，10% 误差）</span><span class="lang-en">Model 3 (<span class="math-inline" data-math="H^1">H¹</span> space, 10% error)</span></figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </details>
             </div>
           </li>
         </ol>
       </div>
     </section>
 
-    <section class="section page-section work-display-section" id="papers">
+    <!-- ========== SECTION 03: CORE WORK II — APPLICATIONS ========== -->
+    <section class="section content-section" id="applications">
       <div class="page-width">
-        <span id="results" class="section-anchor" aria-hidden="true"></span>
-        <div class="section-heading" data-reveal>
-          <div><p class="section-number">02</p><h2><span class="lang-zh">工作展示</span><span class="lang-en">Work Display</span></h2></div>
-        </div>
-
-        <div class="archive-list">
-          <details class="archive-entry" data-reveal>
-            <summary class="archive-summary" data-open-pdf="./docs/Foundation.pdf" aria-expanded="false">
-              <span class="archive-index">01</span>
-              <span class="archive-title">Foundation</span>
-              <time datetime="2026-05-05">2026-05-05</time>
-              <span class="archive-toggle" aria-hidden="true">+</span>
-            </summary>
-            <div class="archive-content">
-              <div class="paper-main">
-                <p class="archive-type"><span class="lang-zh">理论基础</span><span class="lang-en">Theoretical foundation</span></p>
-                <h3>Inverse Problem Approach for Non-Perturbative QCD: Theoretical Foundation</h3>
-                <p class="paper-authors">Ao-Sheng Xiong · Fu-Sheng Yu · Yong Zheng · Ting Wei</p>
-                <p><span class="lang-zh">建立色散关系逆问题的数学框架，讨论唯一性、不稳定性、Tikhonov 正则化、参数选择、有限元离散化和收敛性。</span><span class="lang-en">Develops the mathematical framework for the dispersion-relation inverse problem, including uniqueness, instability, Tikhonov regularization, parameter choice, finite-element discretization, and convergence.</span></p>
-              </div>
-              <a class="paper-link" href="./docs/Foundation.pdf" target="_blank" rel="noopener noreferrer"><span class="lang-zh">阅读 PDF</span><span class="lang-en">Read PDF</span><span aria-hidden="true">↗</span></a>
+        <div class="paper-header-bar" data-reveal>
+          <div class="paper-header-meta">
+            <p class="section-number">03 · <span class="lang-zh">核心工作二 · 物理应用</span><span class="lang-en">CORE WORK II · PHYSICAL APPLICATIONS</span></p>
+            <h2>Inverse Problem Approach for Non-Perturbative QCD: Applications</h2>
+            <p class="paper-authors">Yong Zheng · Ao-Sheng Xiong · Fu-Sheng Yu · Ting Wei</p>
+            <div class="paper-badges">
+              <span class="badge badge--id">arXiv:2610.40111</span>
+              <span class="badge"><span class="lang-zh"><span class="math-inline" data-math="f_\pi">fπ</span> · <span class="math-inline" data-math="f_{a_1(1260)}">fa₁(1260)</span> · 连续谱函数</span><span class="lang-en"><span class="math-inline" data-math="f_\pi">fπ</span> · <span class="math-inline" data-math="f_{a_1(1260)}">fa₁(1260)</span> · Continuum Spectrum</span></span>
             </div>
-          </details>
+          </div>
+          <div class="paper-actions">
+            <a class="action-btn action-btn--primary" href="https://arxiv.org/abs/2610.40111" target="_blank" rel="noopener noreferrer">
+              <span class="lang-zh">arXiv 页面 ↗</span><span class="lang-en">arXiv Page ↗</span>
+            </a>
+            <a class="action-btn" href="./docs/Application.pdf" target="_blank" rel="noopener noreferrer">
+              <span class="lang-zh">阅读本地 PDF ↗</span><span class="lang-en">Local PDF ↗</span>
+            </a>
+          </div>
+        </div>
 
-          <details class="archive-entry" data-reveal>
-            <summary class="archive-summary" data-open-pdf="./docs/Application.pdf" aria-expanded="false">
-              <span class="archive-index">02</span>
-              <span class="archive-title">Application</span>
-              <time datetime="2026-08-15">2026-08-15</time>
-              <span class="archive-toggle" aria-hidden="true">+</span>
-            </summary>
-            <div class="archive-content">
-              <div class="paper-main">
-                <p class="archive-type"><span class="lang-zh">数值应用</span><span class="lang-en">Numerical application</span></p>
-                <h3>Inverse Problem Approach for Non-Perturbative QCD: Applications</h3>
-                <p class="paper-authors">Yong Zheng · Ao-Sheng Xiong · Fu-Sheng Yu · Ting Wei</p>
-                <p><span class="lang-zh">将方法应用于轴矢流关联函数，重构 π 与 a₁(1260) 的谱信息和衰变常数，并分析输入误差、收敛性与夸克–强子对偶。</span><span class="lang-en">Applies the method to axial-vector correlators, reconstructs the spectral information and decay constants of π and a₁(1260), and studies input errors, convergence, and quark–hadron duality.</span></p>
-              </div>
-              <a class="paper-link" href="./docs/Application.pdf" target="_blank" rel="noopener noreferrer"><span class="lang-zh">阅读 PDF</span><span class="lang-en">Read PDF</span><span aria-hidden="true">↗</span></a>
+        <!-- A-01: Equations & OPE Input -->
+        <div class="app-block" id="app-equations" data-reveal>
+          <div class="pillar-step-head">
+            <span class="pillar-num">01</span>
+            <div>
+              <h3><span class="lang-zh">物理问题设定：轴矢流减除色散方程、OPE 输入与先验分解</span><span class="lang-en">Setup: Subtracted Axial-Vector Dispersion Equation, OPE Input &amp; Prior Structure</span></h3>
             </div>
-          </details>
-        </div>
-      </div>
-    </section>
+          </div>
+          <p class="block-lead">
+            <span class="lang-zh">考虑轴矢流 <span class="math-inline" data-math="j_{\mu 5} = \bar{u}\gamma_\mu\gamma_5 d">jμ5 = ūγμγ5d</span> 的两点关联函数不变振幅 <span class="math-inline" data-math="\Pi_q(q^2)">Πq(q²)</span>（同时耦合 <span class="math-inline" data-math="\pi">π</span>、<span class="math-inline" data-math="a_1">a₁</span> 与多介子连续态）。因 <span class="math-inline" data-math="\Pi_q(s)\sim\ln(-s)">Πq(s) ~ ln(−s)</span>，在深欧氏点 <span class="math-inline" data-math="\sigma_0">σ₀</span> 作一次减除消除大圆贡献，进而同时求解 <span class="math-inline" data-math="f_\pi">fπ</span>、<span class="math-inline" data-math="f_{a_1(1260)}">fa₁(1260)</span> 与连续谱 <span class="math-inline" data-math="\rho^c(s)">ρc(s)</span>：</span>
+            <span class="lang-en">Using the invariant amplitude <span class="math-inline" data-math="\Pi_q(q^2)">Πq(q²)</span> of the axial-vector correlator (<span class="math-inline" data-math="j_{\mu 5} = \bar{u}\gamma_\mu\gamma_5 d">jμ5 = ūγμγ5d</span>), a single subtraction at deep-Euclidean <span class="math-inline" data-math="\sigma_0">σ₀</span> eliminates the large-circle divergence and enables simultaneous reconstruction of <span class="math-inline" data-math="f_\pi">fπ</span>, <span class="math-inline" data-math="f_{a_1(1260)}">fa₁(1260)</span>, and the continuum <span class="math-inline" data-math="\rho^c(s)">ρc(s)</span>:</span>
+          </p>
 
-    <section class="section section-muted page-section" id="code-lab">
-      <div class="page-width">
-        <div class="section-heading section-heading--solo" data-reveal>
-          <div><p class="section-number">03</p><h2><span class="lang-zh">代码与结果</span><span class="lang-en">Code and results</span></h2></div>
+          <div class="equation-stack">
+            <div class="formula-box formula-box--accent">
+              <p class="formula-tag"><span class="lang-zh">积分方程（减除色散逆问题）</span><span class="lang-en">Integral Equation (Subtracted Dispersion Inverse Problem)</span></p>
+              <div class="math-display" data-math="\frac{f_\pi^2}{(m_\pi^2-\sigma_0)(m_\pi^2-q^2)} + \int_{s_{\mathrm{th}}}^{\Lambda}\mathrm{d}s\,\frac{\rho^c(s)}{(s-\sigma_0)(s-q^2)} = \frac{\Pi_q(q^2)-\Pi_q(\sigma_0)}{q^2-\sigma_0} - \int_{\Lambda}^{\infty}\mathrm{d}s\,\frac{\rho^{\mathrm{OPE}}(s)}{(s-\sigma_0)(s-q^2)}" data-math-fallback="fπ²/[(mπ²−σ₀)(mπ²−q²)] + ∫[sth,Λ] ds ρc(s)/[(s−σ₀)(s−q²)] = [Πq(q²)−Πq(σ₀)]/(q²−σ₀) − ∫[Λ,∞] ds ρOPE(s)/[(s−σ₀)(s−q²)]">fπ²/[(mπ²−σ₀)(mπ²−q²)] + ∫ ρc(s)/[(s−σ₀)(s−q²)] ds = g(q²)</div>
+            </div>
+
+            <div class="formula-box">
+              <p class="formula-tag"><span class="lang-zh">OPE 输入（至 NLO 与 6 维真空凝聚）</span><span class="lang-en">OPE Input (up to NLO &amp; Dim-6 Condensates)</span></p>
+              <div class="math-display" data-math="\Pi_q(q^2) = -\frac{1}{4\pi^2}\left(1 + \frac{\alpha_s(\mu)}{\pi}\right)\ln\!\left(\frac{-q^2}{\mu^2}\right) + \frac{(m_u+m_d)\langle\bar{q}q\rangle}{(q^2)^2} + \frac{1}{12\pi}\frac{\langle\alpha_s G^2\rangle}{(q^2)^2} - \frac{352\pi}{81}\frac{\alpha_s(\mu)\langle\bar{q}q\rangle^2}{(q^2)^3}" data-math-fallback="Πq(q²) = −(1/4π²)(1+αs/π) ln(−q²/μ²) + (mu+md)⟨q̄q⟩/(q²)² + (1/12π)⟨αsG²⟩/(q²)² − (352π/81) αs⟨q̄q⟩²/(q²)³">Πq(q²) = −(1/4π²)(1+αs/π) ln(−q²/μ²) + condensates</div>
+            </div>
+
+            <div class="formula-box">
+              <p class="formula-tag"><span class="lang-zh">先验谱分解（仅输入实验已知的 <span class="math-inline" data-math="m_\pi, m_{a_1}, \Gamma_{a_1}">mπ, ma₁, Γa₁</span>，衰变常数与连续谱全部由反演求得）</span><span class="lang-en">Prior Spectral Structure (only PDG <span class="math-inline" data-math="m_\pi, m_{a_1}, \Gamma_{a_1}">mπ, ma₁, Γa₁</span> given; decay constants &amp; continuum solved by inversion)</span></p>
+              <div class="math-display" data-math="\rho(s) = f_\pi^2\,\delta(s - m_\pi^2) + f_{a_1(1260)}^2\,\mathbb{BW}\!\left(s, m_{a_1(1260)}, \Gamma_{a_1(1260)}\right) + \rho^c(s)" data-math-fallback="ρ(s) = fπ² δ(s − mπ²) + fa₁² BW(s, ma₁, Γa₁) + ρc(s)">ρ(s) = fπ² δ(s−mπ²) + fa₁² BW(s, ma₁, Γa₁) + ρc(s)</div>
+            </div>
+          </div>
         </div>
-        <a class="workbench-entry" href="./code-lab.html" data-reveal>
-          <strong><span class="lang-zh">打开 MATLAB / Python 代码与数值结果</span><span class="lang-en">Open MATLAB / Python code and numerical results</span></strong>
+
+        <!-- A-02: Final Result & Method Comparison -->
+        <div class="app-block" id="app-final-result" data-reveal>
+          <div class="pillar-step-head">
+            <span class="pillar-num">02</span>
+            <div>
+              <h3><span class="lang-zh">最终数值结果：谱函数与 ALEPH 实验数据及跨方法对比</span><span class="lang-en">Final Result: Reconstructed Spectrum vs. ALEPH Data &amp; Cross-Method Comparison</span></h3>
+            </div>
+          </div>
+
+          <div class="result-hero-grid">
+            <figure class="sci-figure sci-figure--featured">
+              <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/application/fig_02_final_result.png" aria-label="放大查看最终谱函数重构结果与 ALEPH 实验对比图" data-label-zh="放大查看最终谱函数重构结果与 ALEPH 实验对比图" data-label-en="Zoom final reconstructed spectral function vs ALEPH data">
+                <img src="./assets/figures/application/fig_02_final_result.png" alt="逆问题方法重构的轴矢流谱函数 ρ(s)、总误差带、fπ 与 fa1(1260) 衰变常数，以及 ALEPH τ 衰变实验数据对比" loading="lazy" width="1500" height="1036">
+                <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">点击放大</span><span class="lang-en">Zoom</span></span>
+              </button>
+              <figcaption>
+                <span class="lang-zh"><strong>图 4 · 最终重构谱函数与误差带。</strong>蓝实线及浅蓝阴影为总谱函数 <span class="math-inline" data-math="\rho(s)">ρ(s)</span> 与总不确定度，红虚线为 <span class="math-inline" data-math="a_1(1260)">a₁(1260)</span> 共振贡献，红实线为连续谱 <span class="math-inline" data-math="\rho^c(s)">ρc(s)</span>，黑点为 ALEPH <span class="math-inline" data-math="\tau">τ</span> 衰变轴矢通道实验数据。自阈值至 <span class="math-inline" data-math="s\simeq 3.16\ \mathrm{GeV}^2">s ≃ 3.16 GeV²</span> 与实验高度吻合，并在 <span class="math-inline" data-math="s\gtrsim 4\ \mathrm{GeV}^2">s ≳ 4 GeV²</span> 平顺汇入 OPE 曲线。</span>
+                <span class="lang-en"><strong>Fig. 4 · Final reconstructed spectral density and uncertainty band.</strong> Blue curve/band: total <span class="math-inline" data-math="\rho(s)">ρ(s)</span>; red dashed: <span class="math-inline" data-math="a_1(1260)">a₁(1260)</span> resonance; red solid: continuum <span class="math-inline" data-math="\rho^c(s)">ρc(s)</span>; black dots: ALEPH <span class="math-inline" data-math="\tau">τ</span>-decay axial-vector data. The reconstruction reproduces experiment from threshold up to <span class="math-inline" data-math="s\simeq 3.16\ \mathrm{GeV}^2">s ≃ 3.16 GeV²</span> and merges smoothly with <span class="math-inline" data-math="\rho^{\mathrm{OPE}}(s)">ρOPE(s)</span> for <span class="math-inline" data-math="s\gtrsim 4\ \mathrm{GeV}^2">s ≳ 4 GeV²</span>.</span>
+              </figcaption>
+            </figure>
+
+            <div class="result-side">
+              <div class="metric-cards">
+                <div class="metric-card">
+                  <span class="metric-label"><span class="lang-zh"><span class="math-inline" data-math="\pi">π</span> 介子衰变常数</span><span class="lang-en">Pion decay constant</span></span>
+                  <strong class="metric-val">130.8 ± 8.1 MeV</strong>
+                  <span class="metric-sub"><span class="lang-zh">实验值 130.57 ± 0.14 MeV</span><span class="lang-en">Exp: 130.57 ± 0.14 MeV</span></span>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label"><span class="lang-zh"><span class="math-inline" data-math="a_1(1260)">a₁(1260)</span> 衰变常数</span><span class="lang-en"><span class="math-inline" data-math="a_1(1260)">a₁(1260)</span> decay constant</span></span>
+                  <strong class="metric-val">274.9 ± 13.7 MeV</strong>
+                  <span class="metric-sub"><span class="lang-zh">由 <span class="math-inline" data-math="\tau">τ</span> 衰变峰高独立验证</span><span class="lang-en">Validated by <span class="math-inline" data-math="\tau">τ</span>-decay peak</span></span>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="sci-table">
+                  <caption>
+                    <span class="lang-zh">表 1 · <span class="math-inline" data-math="f_\pi">fπ</span> 与 <span class="math-inline" data-math="f_{a_1(1260)}">fa₁(1260)</span> 跨方法对比</span>
+                    <span class="lang-en">Table 1 · Comparison of <span class="math-inline" data-math="f_\pi">fπ</span> and <span class="math-inline" data-math="f_{a_1(1260)}">fa₁(1260)</span> across methods</span>
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th><span class="lang-zh">方法</span><span class="lang-en">Method</span></th>
+                      <th class="num-col"><span class="math-inline" data-math="f_\pi">fπ</span> (MeV)</th>
+                      <th class="num-col"><span class="math-inline" data-math="f_{a_1(1260)}">fa₁(1260)</span> (MeV)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="row-highlight">
+                      <td><strong><span class="lang-zh">本工作（逆问题）</span><span class="lang-en">This work (Inverse Problem)</span></strong></td>
+                      <td class="num-col"><strong>130.8 ± 8.1</strong></td>
+                      <td class="num-col"><strong>274.9 ± 13.7</strong></td>
+                    </tr>
+                    <tr>
+                      <td><span class="lang-zh">实验值 (PDG)</span><span class="lang-en">Experiment (PDG)</span></td>
+                      <td class="num-col">130.57 ± 0.14</td>
+                      <td class="num-col">—</td>
+                    </tr>
+                    <tr>
+                      <td><span class="lang-zh">格点 QCD</span><span class="lang-en">Lattice QCD</span></td>
+                      <td class="num-col">130.20 ± 0.80</td>
+                      <td class="num-col">240.0 ± 28.5</td>
+                    </tr>
+                    <tr>
+                      <td>QCDSR (<span class="math-inline" data-math="\Pi_q">Πq</span>)</td>
+                      <td class="num-col">127 ± 15, 135 ± 1</td>
+                      <td class="num-col">151 ± 20</td>
+                    </tr>
+                    <tr>
+                      <td>QCDSR (<span class="math-inline" data-math="\Pi_g">Πg</span>)</td>
+                      <td class="num-col">—</td>
+                      <td class="num-col">238 ± 10</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- A-03: Error Budget -->
+        <div class="app-block" id="app-error-budget" data-reveal>
+          <div class="pillar-step-head">
+            <span class="pillar-num">03</span>
+            <div>
+              <h3><span class="lang-zh">系统误差预算：输入诱导误差与方法内禀误差</span><span class="lang-en">Uncertainty Budget: Input-Induced vs. Method-Intrinsic Errors</span></h3>
+            </div>
+          </div>
+
+          <p class="block-lead">
+            <span class="lang-zh">依据误差分解上界 <span class="math-inline" data-math="\|f_\alpha^\delta - f\| \leqslant \delta\|R_\alpha\| + \|R_\alpha Kf - f\|">‖fδα − f‖ ≤ δ‖Rα‖ + ‖RαKf − f‖</span>，不确定度按来源清晰划分为外部<strong>输入误差</strong>与反演框架本身的<strong>方法误差</strong>。方法内禀误差（<span class="math-inline" data-math="2.45 / 4.11\ \mathrm{MeV}">2.45 / 4.11 MeV</span>，其中有限 <span class="math-inline" data-math="\alpha">α</span> 引起的正则化近似偏差仅 <span class="math-inline" data-math="0.34 / 0.40\ \mathrm{MeV}">0.34 / 0.40 MeV</span>）远小于输入诱导误差（<span class="math-inline" data-math="7.69 / 13.12\ \mathrm{MeV}">7.69 / 13.12 MeV</span>），表明方法本身安全可控、无显著系统偏差。</span>
+            <span class="lang-en">Guided by <span class="math-inline" data-math="\|f_\alpha^\delta - f\| \leqslant \delta\|R_\alpha\| + \|R_\alpha Kf - f\|">‖fδα − f‖ ≤ δ‖Rα‖ + ‖RαKf − f‖</span>, uncertainties are classified by origin into external <strong>input-induced</strong> errors and framework-level <strong>method-intrinsic</strong> errors. Method errors (<span class="math-inline" data-math="2.45 / 4.11\ \mathrm{MeV}">2.45 / 4.11 MeV</span>, with regularization bias <span class="math-inline" data-math="\|R_\alpha Kf - f\|">‖RαKf − f‖</span> at only <span class="math-inline" data-math="0.34 / 0.40\ \mathrm{MeV}">0.34 / 0.40 MeV</span>) lie well below input errors (<span class="math-inline" data-math="7.69 / 13.12\ \mathrm{MeV}">7.69 / 13.12 MeV</span>).</span>
+          </p>
+
+          <div class="table-wrap">
+            <table class="sci-table sci-table--budget">
+              <thead>
+                <tr>
+                  <th><span class="lang-zh">分类</span><span class="lang-en">Category</span></th>
+                  <th><span class="lang-zh">误差来源</span><span class="lang-en">Source</span></th>
+                  <th><span class="lang-zh">取值与评估方案</span><span class="lang-en">Prescription</span></th>
+                  <th class="num-col"><span class="math-inline" data-math="\Delta f_\pi">Δfπ</span> (MeV)</th>
+                  <th class="num-col"><span class="math-inline" data-math="\Delta f_{a_1}">Δfa₁</span> (MeV)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cat-cell" rowspan="8"><span class="lang-zh">输入误差</span><span class="lang-en">Input Errors</span><br><span class="cat-formula"><span class="math-inline" data-math="\delta\|R_\alpha\|">δ‖Rα‖</span></span></td>
+                  <td><span class="math-inline" data-math="m_{u(d)}">mu(d)</span></td>
+                  <td><span class="math-inline" data-math="2.16 \pm 0.04\ (4.70 \pm 0.04)\ \mathrm{MeV}">2.16 ± 0.04 (4.70 ± 0.04) MeV</span></td>
+                  <td class="num-col">0.01</td>
+                  <td class="num-col">0.01</td>
+                </tr>
+                <tr>
+                  <td><span class="math-inline" data-math="\langle\bar{q}q\rangle">⟨q̄q⟩</span></td>
+                  <td><span class="math-inline" data-math="-(0.272 \pm 0.005)^3\ \mathrm{GeV}^3">−(0.272 ± 0.005)³ GeV³</span></td>
+                  <td class="num-col">0.57</td>
+                  <td class="num-col">1.03</td>
+                </tr>
+                <tr>
+                  <td><span class="math-inline" data-math="\langle\alpha_s GG\rangle">⟨αsGG⟩</span></td>
+                  <td><span class="math-inline" data-math="0.07 \pm 0.02\ \mathrm{GeV}^4">0.07 ± 0.02 GeV⁴</span></td>
+                  <td class="num-col">3.51</td>
+                  <td class="num-col">4.57</td>
+                </tr>
+                <tr>
+                  <td><span class="math-inline" data-math="M_{a_1(1260)}">Ma₁(1260)</span></td>
+                  <td><span class="math-inline" data-math="1202 \pm 15\ \mathrm{MeV}">1202 ± 15 MeV</span></td>
+                  <td class="num-col">0.78</td>
+                  <td class="num-col">3.52</td>
+                </tr>
+                <tr>
+                  <td><span class="math-inline" data-math="\Gamma_{a_1(1260)}">Γa₁(1260)</span></td>
+                  <td><span class="math-inline" data-math="422 \pm 12\ \mathrm{MeV}">422 ± 12 MeV</span></td>
+                  <td class="num-col">0.08</td>
+                  <td class="num-col">2.05</td>
+                </tr>
+                <tr>
+                  <td><span class="math-inline" data-math="\mu">μ</span></td>
+                  <td><span class="math-inline" data-math="[1, 3]\ \mathrm{GeV}">[1, 3] GeV</span></td>
+                  <td class="num-col">0.77</td>
+                  <td class="num-col">2.41</td>
+                </tr>
+                <tr>
+                  <td><span class="lang-zh">OPE 截断</span><span class="lang-en">OPE truncation</span></td>
+                  <td><span class="lang-zh">6 维算符贡献估计</span><span class="lang-en">dim-6 operators</span></td>
+                  <td class="num-col">6.73</td>
+                  <td class="num-col">11.30</td>
+                </tr>
+                <tr class="row-subtotal">
+                  <td colspan="2"><strong><span class="lang-zh">总输入诱导误差</span><span class="lang-en">Total input-induced uncertainty</span></strong></td>
+                  <td class="num-col"><strong>7.69</strong></td>
+                  <td class="num-col"><strong>13.12</strong></td>
+                </tr>
+
+                <tr>
+                  <td class="cat-cell" rowspan="6"><span class="lang-zh">方法误差</span><span class="lang-en">Method Errors</span><br><span class="cat-formula"><span class="math-inline" data-math="\|R_\alpha Kf-f\|">‖RαKf−f‖</span></span></td>
+                  <td><span class="math-inline" data-math="\alpha">α</span></td>
+                  <td><span class="math-inline" data-math="4\times 10^{-16}">4 × 10⁻¹⁶</span><span class="lang-zh">（正则化近似偏差）</span><span class="lang-en"> (regularization bias)</span></td>
+                  <td class="num-col">0.34</td>
+                  <td class="num-col">0.40</td>
+                </tr>
+                <tr>
+                  <td><span class="math-inline" data-math="\Lambda">Λ</span></td>
+                  <td><span class="math-inline" data-math="[5, 10]\ \mathrm{GeV}^2">[5, 10] GeV²</span></td>
+                  <td class="num-col">2.11</td>
+                  <td class="num-col">3.77</td>
+                </tr>
+                <tr>
+                  <td><span class="math-inline" data-math="q_{\mathrm{up}}^2">q²up</span></td>
+                  <td><span class="math-inline" data-math="[-20, -6]\ \mathrm{GeV}^2">[−20, −6] GeV²</span></td>
+                  <td class="num-col">1.19</td>
+                  <td class="num-col">1.49</td>
+                </tr>
+                <tr>
+                  <td><span class="math-inline" data-math="q_{\mathrm{low}}^2">q²low</span></td>
+                  <td><span class="math-inline" data-math="[-300, -100]\ \mathrm{GeV}^2">[−300, −100] GeV²</span></td>
+                  <td class="num-col">0.08</td>
+                  <td class="num-col">0.10</td>
+                </tr>
+                <tr>
+                  <td><span class="math-inline" data-math="\sigma_0">σ₀</span></td>
+                  <td><span class="math-inline" data-math="[-1000, -400]\ \mathrm{GeV}^2">[−1000, −400] GeV²</span></td>
+                  <td class="num-col">0.02</td>
+                  <td class="num-col">0.03</td>
+                </tr>
+                <tr class="row-subtotal">
+                  <td colspan="2"><strong><span class="lang-zh">总方法内禀误差</span><span class="lang-en">Total method-intrinsic uncertainty</span></strong></td>
+                  <td class="num-col"><strong>2.45</strong></td>
+                  <td class="num-col"><strong>4.11</strong></td>
+                </tr>
+
+                <tr class="row-total">
+                  <td colspan="3"><strong><span class="lang-zh">总不确定度（方和根）</span><span class="lang-en">Total uncertainty (in quadrature)</span></strong></td>
+                  <td class="num-col"><strong>8.07</strong></td>
+                  <td class="num-col"><strong>13.74</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- A-04: Tabbed Discussions -->
+        <div class="app-block" id="app-discussions" data-reveal>
+          <div class="pillar-step-head">
+            <span class="pillar-num">04</span>
+            <div>
+              <h3><span class="lang-zh">渐进重构、参数稳定平台与物理深度讨论</span><span class="lang-en">Progressive Reconstruction, Stability Plateaus &amp; Physical Discussions</span></h3>
+            </div>
+          </div>
+
+          <div class="tab-shell" data-tabs>
+            <div class="tab-bar" role="tablist" aria-label="Application 详细分析切换" data-label-zh="Application 详细分析切换" data-label-en="Application detailed analysis tabs">
+              <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="tab-evolution" id="btn-evolution">
+                <span class="lang-zh">6 步渐进重构</span><span class="lang-en">6-Step Evolution</span>
+              </button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-plateaus" id="btn-plateaus">
+                <span class="lang-zh">五参数稳定平台</span><span class="lang-en">Stability Plateaus</span>
+              </button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-convergence" id="btn-convergence">
+                <span class="lang-zh">解的收敛性</span><span class="lang-en">Convergence</span>
+              </button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-duality-borel" id="btn-duality-borel">
+                <span class="lang-zh">夸克–强子对偶与 Borel 变换</span><span class="lang-en">Duality &amp; Borel</span>
+              </button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-decomposition" id="btn-decomposition">
+                <span class="lang-zh">谱分解与凝聚超收敛</span><span class="lang-en">Spectral Decomposition</span>
+              </button>
+            </div>
+
+            <!-- Tab 1: 6-step evolution -->
+            <div class="tab-panel is-active" role="tabpanel" id="tab-evolution" aria-labelledby="btn-evolution">
+              <p class="tab-intro">
+                <span class="lang-zh">逐步引入正则化、边界条件与物理先验的 6 步重构过程。判据要求解在所有方法参数上存在稳定平台且在 <span class="math-inline" data-math="s\simeq\Lambda">s ≃ Λ</span> 附近平顺贴合 OPE：<strong>(e) 加入 <span class="math-inline" data-math="\pi">π</span> 与 <span class="math-inline" data-math="a_1(1260)">a₁(1260)</span> 满足全部判据并被最终采纳</strong>；(f) 再引入 <span class="math-inline" data-math="a_1(1640)">a₁(1640)</span> 后高能端 <span class="math-inline" data-math="s\in[4,6]\ \mathrm{GeV}^2">s ∈ [4,6] GeV²</span> 出现振荡偏离 OPE，因而被排除。</span>
+                <span class="lang-en">Six-step progression incorporating regularization, boundary conditions, and physical priors. Reliable solutions must exhibit stability plateaus and match <span class="math-inline" data-math="\rho^{\mathrm{OPE}}(s)">ρOPE(s)</span> smoothly near <span class="math-inline" data-math="s\simeq\Lambda">s ≃ Λ</span>: <strong>(e) <span class="math-inline" data-math="\pi + a_1(1260)">π + a₁(1260)</span> passes both criteria and is adopted</strong>, whereas (f) adding <span class="math-inline" data-math="a_1(1640)">a₁(1640)</span> induces high-<span class="math-inline" data-math="s">s</span> oscillations and is excluded at current input precision.</span>
+              </p>
+              <div class="figure-grid-3">
+                <figure class="sci-figure">
+                  <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/application/fig_01a_no_reg.png" aria-label="放大查看 (a) 无正则化" data-label-zh="放大查看 (a) 无正则化" data-label-en="Zoom (a) Without regularization">
+                    <img src="./assets/figures/application/fig_01a_no_reg.png" alt="(a) 无正则化 α=0 剧烈振荡" loading="lazy" width="1500" height="1112">
+                    <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">放大</span><span class="lang-en">Zoom</span></span>
+                  </button>
+                  <figcaption><strong>(a)</strong> <span class="lang-zh">无正则化（<span class="math-inline" data-math="\alpha=0">α = 0</span>）：剧烈振荡</span><span class="lang-en">Without regularization (<span class="math-inline" data-math="\alpha=0">α = 0</span>)</span></figcaption>
+                </figure>
+                <figure class="sci-figure">
+                  <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/application/fig_01b_under_reg.png" aria-label="放大查看 (b) 正则化基准" data-label-zh="放大查看 (b) 正则化基准" data-label-en="Zoom (b) Under regularization">
+                    <img src="./assets/figures/application/fig_01b_under_reg.png" alt="(b) 施加 Tikhonov 正则化" loading="lazy" width="1500" height="1081">
+                    <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">放大</span><span class="lang-en">Zoom</span></span>
+                  </button>
+                  <figcaption><strong>(b)</strong> <span class="lang-zh">Tikhonov 正则化（无先验）</span><span class="lang-en">Under Tikhonov regularization</span></figcaption>
+                </figure>
+                <figure class="sci-figure">
+                  <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/application/fig_01c_bc.png" aria-label="放大查看 (c) 加入边界条件" data-label-zh="放大查看 (c) 加入边界条件" data-label-en="Zoom (c) Plus boundary conditions">
+                    <img src="./assets/figures/application/fig_01c_bc.png" alt="(c) 加入边界条件后涌现低能鼓包" loading="lazy" width="1500" height="1078">
+                    <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">放大</span><span class="lang-en">Zoom</span></span>
+                  </button>
+                  <figcaption><strong>(c)</strong> <span class="lang-zh">+ 边界条件：涌现共振鼓包</span><span class="lang-en">+ Boundary conditions: broad bump emerges</span></figcaption>
+                </figure>
+                <figure class="sci-figure">
+                  <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/application/fig_01d_pion_pole.png" aria-label="放大查看 (d) 加入 pion 极点" data-label-zh="放大查看 (d) 加入 pion 极点" data-label-en="Zoom (d) Plus pion pole">
+                    <img src="./assets/figures/application/fig_01d_pion_pole.png" alt="(d) 加入 pion 极点先验，fπ=122.3 MeV" loading="lazy" width="1500" height="1078">
+                    <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">放大</span><span class="lang-en">Zoom</span></span>
+                  </button>
+                  <figcaption><strong>(d)</strong> <span class="lang-zh">+ <span class="math-inline" data-math="\pi">π</span> 极点：<span class="math-inline" data-math="f_\pi=122.3\ \mathrm{MeV}">fπ = 122.3 MeV</span></span><span class="lang-en">+ Pion pole: <span class="math-inline" data-math="f_\pi=122.3\ \mathrm{MeV}">fπ = 122.3 MeV</span></span></figcaption>
+                </figure>
+                <figure class="sci-figure sci-figure--ok">
+                  <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/application/fig_01e_a1_1260.png" aria-label="放大查看 (e) 加入 a1(1260) 入选方案" data-label-zh="放大查看 (e) 加入 a1(1260) 入选方案" data-label-en="Zoom (e) Plus a1(1260) adopted">
+                    <img src="./assets/figures/application/fig_01e_a1_1260.png" alt="(e) 加入 a1(1260) 共振，高能贴合 OPE，最终采纳" loading="lazy" width="1500" height="1078">
+                    <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">放大</span><span class="lang-en">Zoom</span></span>
+                  </button>
+                  <figcaption><strong>(e) ✓</strong> <span class="lang-zh">+ <span class="math-inline" data-math="a_1(1260)">a₁(1260)</span>：高能贴合 OPE（<strong>采纳</strong>）</span><span class="lang-en">+ <span class="math-inline" data-math="a_1(1260)">a₁(1260)</span>: matches OPE (<strong>adopted</strong>)</span></figcaption>
+                </figure>
+                <figure class="sci-figure sci-figure--warn">
+                  <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/application/fig_01f_a1_1640.png" aria-label="放大查看 (f) 加入 a1(1640) 排除方案" data-label-zh="放大查看 (f) 加入 a1(1640) 排除方案" data-label-en="Zoom (f) Plus a1(1640) rejected">
+                    <img src="./assets/figures/application/fig_01f_a1_1640.png" alt="(f) 加入 a1(1640) 共振后高能端振荡偏离 OPE" loading="lazy" width="1500" height="1078">
+                    <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">放大</span><span class="lang-en">Zoom</span></span>
+                  </button>
+                  <figcaption><strong>(f) ✗</strong> <span class="lang-zh">+ <span class="math-inline" data-math="a_1(1640)">a₁(1640)</span>：高能端振荡偏离 OPE（排除）</span><span class="lang-en">+ <span class="math-inline" data-math="a_1(1640)">a₁(1640)</span>: high-<span class="math-inline" data-math="s">s</span> deviation (excluded)</span></figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- Tab 2: Stability Plateaus -->
+            <div class="tab-panel" role="tabpanel" id="tab-plateaus" aria-labelledby="btn-plateaus" hidden>
+              <p class="tab-intro">
+                <span class="lang-zh">物理观测量应对方法参数不敏感。重构的 <span class="math-inline" data-math="f_\pi">fπ</span>（黑）、<span class="math-inline" data-math="f_{a_1}">fa₁</span>（紫）及连续谱范数（蓝）在五个参数上均表现出宽广平坦的稳定平台：<span class="math-inline" data-math="\alpha\in[10^{-18},10^{-15}]">α ∈ [10⁻¹⁸, 10⁻¹⁵]</span>（跨越 3 个量级）、<span class="math-inline" data-math="\Lambda\in[5,10]\ \mathrm{GeV}^2">Λ ∈ [5, 10] GeV²</span>、<span class="math-inline" data-math="q_{\mathrm{up}}^2\in[-20,-6]\ \mathrm{GeV}^2">q²up ∈ [−20, −6] GeV²</span>、<span class="math-inline" data-math="q_{\mathrm{low}}^2\in[-300,-100]\ \mathrm{GeV}^2">q²low ∈ [−300, −100] GeV²</span> 与 <span class="math-inline" data-math="\sigma_0\in[-1000,-400]\ \mathrm{GeV}^2">σ₀ ∈ [−1000, −400] GeV²</span>。</span>
+                <span class="lang-en">Physical observables exhibit broad stability plateaus across all five method parameters: <span class="math-inline" data-math="\alpha\in[10^{-18},10^{-15}]">α ∈ [10⁻¹⁸, 10⁻¹⁵]</span> (spanning three orders of magnitude), <span class="math-inline" data-math="\Lambda\in[5,10]\ \mathrm{GeV}^2">Λ ∈ [5, 10] GeV²</span>, <span class="math-inline" data-math="q_{\mathrm{up}}^2\in[-20,-6]\ \mathrm{GeV}^2">q²up ∈ [−20, −6] GeV²</span>, <span class="math-inline" data-math="q_{\mathrm{low}}^2\in[-300,-100]\ \mathrm{GeV}^2">q²low ∈ [−300, −100] GeV²</span>, and <span class="math-inline" data-math="\sigma_0\in[-1000,-400]\ \mathrm{GeV}^2">σ₀ ∈ [−1000, −400] GeV²</span>.</span>
+              </p>
+              <div class="figure-grid-3">
+                <figure class="sci-figure">
+                  <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/application/fig_03a_plateau_alpha.png" aria-label="放大查看 α 稳定平台" data-label-zh="放大查看 α 稳定平台" data-label-en="Zoom α plateau">
+                    <img src="./assets/figures/application/fig_03a_plateau_alpha.png" alt="α 依赖性稳定平台" loading="lazy" width="1500" height="1139">
+                    <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">放大</span><span class="lang-en">Zoom</span></span>
+                  </button>
+                  <figcaption><strong>(a)</strong> <span class="math-inline" data-math="\alpha">α</span>-<span class="lang-zh">依赖性</span><span class="lang-en">dependence</span></figcaption>
+                </figure>
+                <figure class="sci-figure">
+                  <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/application/fig_03b_plateau_lambda.png" aria-label="放大查看 Λ 稳定平台" data-label-zh="放大查看 Λ 稳定平台" data-label-en="Zoom Λ plateau">
+                    <img src="./assets/figures/application/fig_03b_plateau_lambda.png" alt="Λ 依赖性稳定平台" loading="lazy" width="1500" height="1169">
+                    <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">放大</span><span class="lang-en">Zoom</span></span>
+                  </button>
+                  <figcaption><strong>(b)</strong> <span class="math-inline" data-math="\Lambda">Λ</span>-<span class="lang-zh">依赖性</span><span class="lang-en">dependence</span></figcaption>
+                </figure>
+                <figure class="sci-figure">
+                  <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/application/fig_03c_plateau_q2up.png" aria-label="放大查看 q_up² 稳定平台" data-label-zh="放大查看 q_up² 稳定平台" data-label-en="Zoom q_up² plateau">
+                    <img src="./assets/figures/application/fig_03c_plateau_q2up.png" alt="q_up² 依赖性稳定平台" loading="lazy" width="1500" height="1162">
+                    <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">放大</span><span class="lang-en">Zoom</span></span>
+                  </button>
+                  <figcaption><strong>(c)</strong> <span class="math-inline" data-math="q_{\mathrm{up}}^2">q²up</span>-<span class="lang-zh">依赖性</span><span class="lang-en">dependence</span></figcaption>
+                </figure>
+                <figure class="sci-figure">
+                  <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/application/fig_03d_plateau_q2low.png" aria-label="放大查看 q_low² 稳定平台" data-label-zh="放大查看 q_low² 稳定平台" data-label-en="Zoom q_low² plateau">
+                    <img src="./assets/figures/application/fig_03d_plateau_q2low.png" alt="q_low² 依赖性稳定平台" loading="lazy" width="1500" height="1135">
+                    <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">放大</span><span class="lang-en">Zoom</span></span>
+                  </button>
+                  <figcaption><strong>(d)</strong> <span class="math-inline" data-math="q_{\mathrm{low}}^2">q²low</span>-<span class="lang-zh">依赖性</span><span class="lang-en">dependence</span></figcaption>
+                </figure>
+                <figure class="sci-figure">
+                  <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/application/fig_03e_plateau_sigma0.png" aria-label="放大查看 σ0 稳定平台" data-label-zh="放大查看 σ0 稳定平台" data-label-en="Zoom σ0 plateau">
+                    <img src="./assets/figures/application/fig_03e_plateau_sigma0.png" alt="σ0 依赖性稳定平台" loading="lazy" width="1500" height="1143">
+                    <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">放大</span><span class="lang-en">Zoom</span></span>
+                  </button>
+                  <figcaption><strong>(e)</strong> <span class="math-inline" data-math="\sigma_0">σ₀</span>-<span class="lang-zh">依赖性</span><span class="lang-en">dependence</span></figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- Tab 3: Convergence of solutions -->
+            <div class="tab-panel" role="tabpanel" id="tab-convergence" aria-labelledby="btn-convergence" hidden>
+              <p class="tab-intro">
+                <span class="lang-zh">在真实物理问题中直接验证解的收敛性：随着输入从<strong>纯 LO</strong>（<span class="math-inline" data-math="f_\pi = 106.9\ \mathrm{MeV}">fπ = 106.9 MeV</span>）逐步升级为 <strong>LO + 凝聚</strong>（<span class="math-inline" data-math="126.5\ \mathrm{MeV}">126.5 MeV</span>）直至 <strong>LO + NLO + 凝聚</strong>（<span class="math-inline" data-math="130.8\ \mathrm{MeV}">130.8 MeV</span>），衰变常数单调逼近实验值（<span class="math-inline" data-math="130.57\ \mathrm{MeV}">130.57 MeV</span>），谱函数与 ALEPH 数据及高能 OPE 吻合度同步提升。作为对照，仅输入次要的纯 NLO 项（约占 10% 动力学）给出 <span class="math-inline" data-math="f_\pi = 33.0\ \mathrm{MeV}">fπ = 33.0 MeV</span>，亦直观印证解的唯一性。</span>
+                <span class="lang-en">Direct physical demonstration of convergence: upgrading the input from <strong>pure LO</strong> (<span class="math-inline" data-math="f_\pi=106.9\ \mathrm{MeV}">106.9 MeV</span>) to <strong>LO + condensates</strong> (<span class="math-inline" data-math="126.5\ \mathrm{MeV}">126.5 MeV</span>) and <strong>full LO + NLO + condensates</strong> (<span class="math-inline" data-math="130.8\ \mathrm{MeV}">130.8 MeV</span>) systematically drives <span class="math-inline" data-math="f_\pi">fπ</span> toward experiment (<span class="math-inline" data-math="130.57\ \mathrm{MeV}">130.57 MeV</span>) and sharpens agreement with ALEPH data. Pure NLO alone (~10% of input) yields <span class="math-inline" data-math="33.0\ \mathrm{MeV}">33.0 MeV</span>, illustrating uniqueness as well.</span>
+              </p>
+              <div class="figure-grid-2">
+                <figure class="sci-figure">
+                  <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/application/fig_04a_conv_LO.png" aria-label="放大查看 (a) 纯 LO 输入" data-label-zh="放大查看 (a) 纯 LO 输入" data-label-en="Zoom (a) pure LO">
+                    <img src="./assets/figures/application/fig_04a_conv_LO.png" alt="(a) 纯 LO 输入：fπ = 106.9 MeV" loading="lazy" width="1500" height="1078">
+                    <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">放大</span><span class="lang-en">Zoom</span></span>
+                  </button>
+                  <figcaption><strong>(a)</strong> <span class="lang-zh">纯 LO：<span class="math-inline" data-math="f_\pi=106.9\ \mathrm{MeV},\ f_{a_1}=286.9\ \mathrm{MeV}">fπ = 106.9 MeV, fa₁ = 286.9 MeV</span></span><span class="lang-en">Pure LO: <span class="math-inline" data-math="f_\pi=106.9\ \mathrm{MeV},\ f_{a_1}=286.9\ \mathrm{MeV}">fπ = 106.9 MeV, fa₁ = 286.9 MeV</span></span></figcaption>
+                </figure>
+                <figure class="sci-figure">
+                  <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/application/fig_04b_conv_LO_cond.png" aria-label="放大查看 (b) LO+凝聚输入" data-label-zh="放大查看 (b) LO+凝聚输入" data-label-en="Zoom (b) LO + condensates">
+                    <img src="./assets/figures/application/fig_04b_conv_LO_cond.png" alt="(b) LO+凝聚输入：fπ = 126.5 MeV" loading="lazy" width="1500" height="1078">
+                    <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">放大</span><span class="lang-en">Zoom</span></span>
+                  </button>
+                  <figcaption><strong>(b)</strong> <span class="lang-zh">LO + 凝聚：<span class="math-inline" data-math="f_\pi=126.5\ \mathrm{MeV},\ f_{a_1}=260.4\ \mathrm{MeV}">fπ = 126.5 MeV, fa₁ = 260.4 MeV</span></span><span class="lang-en">LO + Condensates: <span class="math-inline" data-math="f_\pi=126.5\ \mathrm{MeV},\ f_{a_1}=260.4\ \mathrm{MeV}">fπ = 126.5 MeV, fa₁ = 260.4 MeV</span></span></figcaption>
+                </figure>
+                <figure class="sci-figure sci-figure--ok">
+                  <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/application/fig_04c_conv_full.png" aria-label="放大查看 (c) 完整输入" data-label-zh="放大查看 (c) 完整输入" data-label-en="Zoom (c) Full LO+NLO+Condensates">
+                    <img src="./assets/figures/application/fig_04c_conv_full.png" alt="(c) LO + NLO + 凝聚完整输入：fπ = 130.8 MeV" loading="lazy" width="1500" height="1078">
+                    <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">放大</span><span class="lang-en">Zoom</span></span>
+                  </button>
+                  <figcaption><strong>(c)</strong> <span class="lang-zh">LO + NLO + 凝聚：<span class="math-inline" data-math="f_\pi=130.8\ \mathrm{MeV},\ f_{a_1}=274.9\ \mathrm{MeV}">fπ = 130.8 MeV, fa₁ = 274.9 MeV</span></span><span class="lang-en">LO + NLO + Condensates: <span class="math-inline" data-math="f_\pi=130.8\ \mathrm{MeV},\ f_{a_1}=274.9\ \mathrm{MeV}">fπ = 130.8 MeV, fa₁ = 274.9 MeV</span></span></figcaption>
+                </figure>
+                <figure class="sci-figure">
+                  <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/application/fig_04d_conv_NLO.png" aria-label="放大查看 (d) 纯 NLO 对照" data-label-zh="放大查看 (d) 纯 NLO 对照" data-label-en="Zoom (d) pure NLO control">
+                    <img src="./assets/figures/application/fig_04d_conv_NLO.png" alt="(d) 纯 NLO 对照输入：fπ = 33.0 MeV" loading="lazy" width="1500" height="1078">
+                    <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">放大</span><span class="lang-en">Zoom</span></span>
+                  </button>
+                  <figcaption><strong>(d)</strong> <span class="lang-zh">纯 NLO 对照：<span class="math-inline" data-math="f_\pi=33.0\ \mathrm{MeV},\ f_{a_1}=88.5\ \mathrm{MeV}">fπ = 33.0 MeV, fa₁ = 88.5 MeV</span></span><span class="lang-en">Pure NLO control: <span class="math-inline" data-math="f_\pi=33.0\ \mathrm{MeV},\ f_{a_1}=88.5\ \mathrm{MeV}">fπ = 33.0 MeV, fa₁ = 88.5 MeV</span></span></figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- Tab 4: Quark-Hadron Duality & Borel Transformation -->
+            <div class="tab-panel" role="tabpanel" id="tab-duality-borel" aria-labelledby="btn-duality-borel" hidden>
+              <div class="figure-grid-2">
+                <div class="discussion-card">
+                  <h4><span class="lang-zh">夸克–强子对偶在高能自动涌现</span><span class="lang-en">Quark–Hadron Duality Emerges Naturally</span></h4>
+                  <p>
+                    <span class="lang-zh">反问题仅在微扰可靠的 <span class="math-inline" data-math="s \geqslant \Lambda">s ≥ Λ</span> 处使用对偶输入，但反演结果在 <span class="math-inline" data-math="s \gtrsim 5\ \mathrm{GeV}^2">s ≳ 5 GeV²</span> 自动贴合 OPE，对偶破缺 <span class="math-inline" data-math="\|\rho-\rho^{\mathrm{OPE}}\|_{L^2(5,\Lambda)}/\|\rho^{\mathrm{OPE}}\|_{L^2(5,\Lambda)}">‖ρ − ρOPE‖/‖ρOPE‖</span> 仅为 <strong>(1–4)%</strong>。相比之下，QCD 求和规则在低能区强加整体对偶，需引入强通道依赖的自由阈值参数 <span class="math-inline" data-math="s_0^\pi\simeq 0.7\ \mathrm{GeV}^2">s₀π ≃ 0.7 GeV²</span>、<span class="math-inline" data-math="s_0^{a_1}\simeq(1.3\text{--}1.7)\ \mathrm{GeV}^2">s₀a₁ ≃ (1.3–1.7) GeV²</span>。</span>
+                    <span class="lang-en">Duality is assumed only for <span class="math-inline" data-math="s \geqslant \Lambda">s ≥ Λ</span>, yet the reconstructed spectrum matches OPE automatically for <span class="math-inline" data-math="s \gtrsim 5\ \mathrm{GeV}^2">s ≳ 5 GeV²</span> with only <strong>(1–4)%</strong> duality violation—eliminating QCD sum rules' low-energy duality ansatz and channel-dependent <span class="math-inline" data-math="s_0">s₀</span>.</span>
+                  </p>
+                  <figure class="sci-figure">
+                    <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/application/fig_05_duality_violation.png" aria-label="放大查看夸克-强子对偶破缺定量图" data-label-zh="放大查看夸克-强子对偶破缺定量图" data-label-en="Zoom quark-hadron duality violation plot">
+                      <img src="./assets/figures/application/fig_05_duality_violation.png" alt="s≥5 GeV² 区间夸克-强子对偶破缺定量估计（1-4%）" loading="lazy" width="1500" height="1217">
+                      <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">放大</span><span class="lang-en">Zoom</span></span>
+                    </button>
+                    <figcaption><span class="lang-zh">在 <span class="math-inline" data-math="\Lambda\in[5.5,10]\ \mathrm{GeV}^2">Λ ∈ [5.5, 10] GeV²</span> 内对偶破缺维持在 1%–4%。</span><span class="lang-en">Duality violation remains within 1%–4% for <span class="math-inline" data-math="\Lambda\in[5.5,10]\ \mathrm{GeV}^2">Λ ∈ [5.5, 10] GeV²</span>.</span></figcaption>
+                  </figure>
+                </div>
+
+                <div class="discussion-card">
+                  <h4><span class="lang-zh">无需 Borel 变换，结果高度等价</span><span class="lang-en">No Borel Transformation Needed</span></h4>
+                  <p>
+                    <span class="lang-zh">将色散核换为 Borel 核 <span class="math-inline" data-math="e^{-s/M^2}">exp(−s/M²)</span>（<span class="math-inline" data-math="M^2\in[5,100]\ \mathrm{GeV}^2">M² ∈ [5, 100] GeV²</span>）求解逆问题，得到 <span class="math-inline" data-math="f_\pi^{\mathrm{Borel}}=128.8\ \mathrm{MeV}">128.8 MeV</span>、<span class="math-inline" data-math="f_{a_1}^{\mathrm{Borel}}=277.1\ \mathrm{MeV}">277.1 MeV</span>，与无 Borel 变换结果（<span class="math-inline" data-math="130.8 / 274.9\ \mathrm{MeV}">130.8 / 274.9 MeV</span>）相差不超过 <span class="math-inline" data-math="2\ \mathrm{MeV}">2 MeV</span> 且谱曲线几乎完全重叠——彻底避免了 QCD 求和规则中 Borel 窗口选取的任意性。</span>
+                    <span class="lang-en">Solving the Borel-transformed inverse equation yields <span class="math-inline" data-math="f_\pi^{\mathrm{Borel}}=128.8\ \mathrm{MeV}">128.8 MeV</span> and <span class="math-inline" data-math="f_{a_1}^{\mathrm{Borel}}=277.1\ \mathrm{MeV}">277.1 MeV</span>—matching the un-Borelized spectrum within ~2 MeV and eliminating arbitrary Borel-window prescriptions.</span>
+                  </p>
+                  <figure class="sci-figure">
+                    <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/application/fig_06_borel_vs_noborel.png" aria-label="放大查看有无 Borel 变换对比图" data-label-zh="放大查看有无 Borel 变换对比图" data-label-en="Zoom Borel vs no-Borel comparison">
+                      <img src="./assets/figures/application/fig_06_borel_vs_noborel.png" alt="有无 Borel 变换重构谱函数与衰变常数几乎完全重合" loading="lazy" width="1500" height="1031">
+                      <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">放大</span><span class="lang-en">Zoom</span></span>
+                    </button>
+                    <figcaption><span class="lang-zh">有无 Borel 变换重构的谱函数高度重合。</span><span class="lang-en">Reconstructed spectra with and without Borel transformation practically coincide.</span></figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 5: Spectral Decomposition & Superconvergence -->
+            <div class="tab-panel" role="tabpanel" id="tab-decomposition" aria-labelledby="btn-decomposition" hidden>
+              <p class="tab-intro">
+                <span class="lang-zh">利用逆问题的线性性，可将总谱权 <span class="math-inline" data-math="\int_{t_{\min}}^{\Lambda}\mathrm{d}s\,\rho(s) = f_\pi^2 + f_{a_1}^2\eta + \int_{s_{\mathrm{th}}}^{\Lambda}\mathrm{d}s\,\rho^c(s)">∫ ρ(s) ds = fπ² + fa₁²η + ∫ ρc(s) ds</span>（其中 <span class="math-inline" data-math="\eta \equiv \int_{s_{\mathrm{th}}}^{\Lambda}\mathrm{d}s\,\mathbb{BW}(s,M_{a_1},\Gamma_{a_1}) = 0.80">η = 0.80</span>）逐项分解到 OPE 各输入分量。表中显式揭示两点物理洞察：(1) 真空凝聚不仅贡献基态，还显著贡献激发态与连续谱；(2) 每个凝聚项在三列中的数值之和严格抵消为零，验证了超收敛关系 <span class="math-inline" data-math="\int_0^\infty \mathrm{d}s\,\rho_i(s) = 0">∫ ρi(s) ds = 0</span>。</span>
+                <span class="lang-en">By linearity, the total spectral weight <span class="math-inline" data-math="\int_{t_{\min}}^{\Lambda}\mathrm{d}s\,\rho(s) = f_\pi^2 + f_{a_1}^2\eta + \int_{s_{\mathrm{th}}}^{\Lambda}\mathrm{d}s\,\rho^c(s)">∫ ρ(s) ds = fπ² + fa₁²η + ∫ ρc(s) ds</span> (<span class="math-inline" data-math="\eta = 0.80">η = 0.80</span>) decomposes across individual OPE terms. Condensates contribute to ground state, excited state, and continuum alike, and each condensate row sums to zero within numerical accuracy—explicitly verifying condensate superconvergence <span class="math-inline" data-math="\int_0^\infty \mathrm{d}s\,\rho_i(s) = 0">∫ ρi(s) ds = 0</span>.</span>
+              </p>
+              <div class="table-wrap">
+                <table class="sci-table">
+                  <caption>
+                    <span class="lang-zh">表 2 · OPE 各项对 <span class="math-inline" data-math="\pi">π</span>、<span class="math-inline" data-math="a_1(1260)">a₁(1260)</span> 与连续谱权重的线性分解（单位：<span class="math-inline" data-math="\mathrm{GeV}^2">GeV²</span>，括号内为占比）</span>
+                    <span class="lang-en">Table 2 · Linear decomposition of OPE inputs into <span class="math-inline" data-math="\pi">π</span>, <span class="math-inline" data-math="a_1(1260)">a₁(1260)</span>, and continuum weights (in <span class="math-inline" data-math="\mathrm{GeV}^2">GeV²</span>)</span>
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th><span class="lang-zh">OPE 输入项</span><span class="lang-en">OPE Term</span></th>
+                      <th class="num-col"><span class="math-inline" data-math="f_\pi^2">fπ²</span></th>
+                      <th class="num-col"><span class="math-inline" data-math="f_{a_1(1260)}^2 \eta">fa₁(1260)² η</span></th>
+                      <th class="num-col"><span class="math-inline" data-math="\int_{s_{\mathrm{th}}}^{\Lambda}\mathrm{d}s\,\rho_i^c(s)">∫ ρic(s) ds</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>pure LO</td>
+                      <td class="num-col">0.011 (66.6%)</td>
+                      <td class="num-col">0.065 (108.6%)</td>
+                      <td class="num-col">0.075 (84.3%)</td>
+                    </tr>
+                    <tr>
+                      <td>pure NLO</td>
+                      <td class="num-col">0.001 (6.3%)</td>
+                      <td class="num-col">0.006 (10.3%)</td>
+                      <td class="num-col">0.007 (8.0%)</td>
+                    </tr>
+                    <tr>
+                      <td><span class="math-inline" data-math="m_q\langle\bar{q}q\rangle">mq⟨q̄q⟩</span></td>
+                      <td class="num-col">−0.0002 (−1.3%)</td>
+                      <td class="num-col">0.0005 (0.8%)</td>
+                      <td class="num-col">−0.0003 (−0.3%)</td>
+                    </tr>
+                    <tr>
+                      <td><span class="math-inline" data-math="\langle\alpha_s G^2\rangle">⟨αsG²⟩</span></td>
+                      <td class="num-col">0.003 (18.2%)</td>
+                      <td class="num-col">−0.007 (−11.5%)</td>
+                      <td class="num-col">0.004 (4.2%)</td>
+                    </tr>
+                    <tr>
+                      <td><span class="math-inline" data-math="\langle\bar{q}q\bar{q}q\rangle">⟨q̄qq̄q⟩</span></td>
+                      <td class="num-col">0.002 (9.9%)</td>
+                      <td class="num-col">−0.005 (−8.3%)</td>
+                      <td class="num-col">0.003 (3.7%)</td>
+                    </tr>
+                    <tr class="row-total">
+                      <td><strong>Sum</strong></td>
+                      <td class="num-col"><strong>0.017 (100.0%)</strong></td>
+                      <td class="num-col"><strong>0.060 (100.0%)</strong></td>
+                      <td class="num-col"><strong>0.089 (100.0%)</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a class="workbench-entry workbench-entry--full" href="./code-lab.html" data-reveal aria-label="打开三粒子 N+2 交互数值工作台" data-label-zh="打开三粒子 N+2 交互数值工作台" data-label-en="Open Three-particle N+2 numerical workbench">
+          <span>
+            <strong><span class="lang-zh">交互式三粒子 N+2 谱函数工作台</span><span class="lang-en">Interactive Three-Particle N+2 Spectral Workbench</span></strong>
+            <span class="workbench-description"><span class="lang-zh">调节 π、ρ(770) 与 a₁(1260) 参数组合，实时查看谱函数、衰变常数与对偶破缺结果</span><span class="lang-en">Explore π, ρ(770), and a₁(1260) parameter combinations, spectral densities, decay constants, and duality diagnostics</span></span>
+          </span>
           <span class="workbench-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
     </section>
 
-    <section class="section page-section team-section" id="team">
+    <!-- ========== SECTION 04: BROADER APPLICATIONS (3 ARXIV / PUBLISHED PAPERS) ========== -->
+    <section class="section section-muted content-section" id="broader">
+      <div class="page-width">
+        <div class="section-heading" data-reveal>
+          <div>
+            <p class="section-number">04</p>
+            <h2><span class="lang-zh">拓展应用：更广泛的物理积分反问题</span><span class="lang-en">Broader Applications: Beyond Dispersion Integrals</span></h2>
+          </div>
+          <p class="section-lead">
+            <span class="lang-zh">反问题方法并不局限于色散积分——凡属“已知积分结果、反求被积函数”的第一类积分方程，均可在统一的正则化框架下稳健求解。以下简述另外三篇已发表或已有 arXiv 编号的代表工作。</span>
+            <span class="lang-en">The inverse problem framework is not limited to dispersion integrals: any first-kind integral equation seeking an unknown integrand from known integral data can be treated uniformly. Below are three additional published or arXiv-numbered applications.</span>
+          </p>
+        </div>
+
+        <div class="general-eq-banner" data-reveal>
+          <span class="general-eq-label"><span class="lang-zh">一般积分反问题</span><span class="lang-en">General Integral Inverse Problem</span></span>
+          <div class="math-display" data-math="\int_a^b K(x, y)\, f(x)\,\mathrm{d}x = g(y)" data-math-fallback="∫[a,b] K(x, y) f(x) dx = g(y)">∫ K(x, y) f(x) dx = g(y)</div>
+        </div>
+
+        <div class="broader-grid">
+          <!-- Paper 3: 2506.16689 (LaMET Fourier Inversion, EPJC 2025) -->
+          <article class="broader-card" data-reveal>
+            <div class="broader-card-top">
+              <span class="broader-num">01</span>
+              <span class="badge badge--pub">Eur. Phys. J. C 85, 1409 (2025)</span>
+              <span class="badge badge--id">arXiv:2506.16689</span>
+            </div>
+            <h3>
+              <span class="lang-zh">LaMET 有限离散傅里叶反演</span>
+              <span class="lang-en">Limited Discrete Fourier Inversion in LaMET</span>
+            </h3>
+            <p class="broader-paper-title">Ill-Posedness in Limited Discrete Fourier Inversion and Regularization for Quasi Distributions in LaMET</p>
+            <p class="broader-authors">A.-S. Xiong, J. Hua, Y.-F. Ling, T. Wei, F.-S. Yu, Q.-A. Zhang, Y. Zheng</p>
+            <p class="broader-desc">
+              <span class="lang-zh">证明大动量有效理论（LaMET）中有限截断离散傅里叶反演唯一但不稳定（条件数 <span class="math-inline" data-math="\kappa\sim 10^{17}">κ ~ 10¹⁷</span>），以 L-曲线 Tikhonov 正则化无参数化重构格点 <span class="math-inline" data-math="\pi">π</span> 介子准分布振幅，与 <span class="math-inline" data-math="\lambda">λ</span>-外推结果高度一致。</span>
+              <span class="lang-en">Proves uniqueness and instability (<span class="math-inline" data-math="\kappa\sim 10^{17}">κ ~ 10¹⁷</span>) of limited discrete Fourier inversion in LaMET and reconstructs lattice pion quasi-DAs via L-curve Tikhonov regularization without ansatz assumptions, agreeing closely with <span class="math-inline" data-math="\lambda">λ</span>-extrapolation.</span>
+            </p>
+            <div class="broader-formula">
+              <div class="math-display" data-math="g(\lambda) = \int \mathrm{d}x\, e^{i x \lambda} f(x)" data-math-fallback="g(λ) = ∫ dx exp(i x λ) f(x)">g(λ) = ∫ dx exp(i x λ) f(x)</div>
+            </div>
+            <figure class="sci-figure">
+              <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/broader/2506.16689_fourier_pion_quasiDA_compare.png" aria-label="放大查看 LaMET 傅里叶反演数值结果图" data-label-zh="放大查看 LaMET 傅里叶反演数值结果图" data-label-en="Zoom LaMET Fourier inversion result">
+                <img src="./assets/figures/broader/2506.16689_fourier_pion_quasiDA_compare.png" alt="格点 π 介子准分布振幅：Tikhonov 正则化（蓝带）与 λ-外推（橙带）对比" loading="lazy" width="1382" height="820">
+                <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">放大</span><span class="lang-en">Zoom</span></span>
+              </button>
+              <figcaption>
+                <span class="lang-zh">格点 <span class="math-inline" data-math="\pi">π</span> 介子准分布振幅：Tikhonov 正则化（蓝带）vs <span class="math-inline" data-math="\lambda">λ</span>-外推（橙带）。</span>
+                <span class="lang-en">Lattice pion quasi-DA: Tikhonov regularization (blue) vs. <span class="math-inline" data-math="\lambda">λ</span>-extrapolation (orange).</span>
+              </figcaption>
+            </figure>
+            <div class="broader-footer">
+              <a class="paper-link" href="https://arxiv.org/abs/2506.16689" target="_blank" rel="noopener noreferrer"><span class="lang-zh">查看 arXiv ↗</span><span class="lang-en">arXiv ↗</span></a>
+              <a class="paper-link" href="https://doi.org/10.1140/epjc/s10052-025-15130-9" target="_blank" rel="noopener noreferrer">DOI ↗</a>
+            </div>
+          </article>
+
+          <!-- Paper 4: 2607.21952 (Quark Confinement Force, PRD accepted) -->
+          <article class="broader-card" data-reveal>
+            <div class="broader-card-top">
+              <span class="broader-num">02</span>
+              <span class="badge badge--pub"><span class="lang-zh">Phys. Rev. D 已接收</span><span class="lang-en">Accepted by Phys. Rev. D</span></span>
+              <span class="badge badge--id">arXiv:2607.21952</span>
+            </div>
+            <h3>
+              <span class="lang-zh">质子内夸克禁闭力重构</span>
+              <span class="lang-en">Quark Confinement Force in the Proton</span>
+            </h3>
+            <p class="broader-paper-title">Revisiting Quark Confinement in the Proton through the Force on Quarks</p>
+            <p class="broader-authors">J.-X. Yu, A.-S. Xiong, J. Xu, F.-S. Yu, Y. Zheng</p>
+            <p class="broader-desc">
+              <span class="lang-zh">结合低 <span class="math-inline" data-math="|q^2|">|q²|</span> 全局提取（GUMP+BEG）与大 <span class="math-inline" data-math="|q^2|">|q²|</span> 光锥求和规则（LCSR）输入，将横向色洛伦兹力密度重构转化为 Hankel 变换正则化逆问题，减少参数化依赖并显著压低 <span class="math-inline" data-math="0.5\text{--}1.0\ \mathrm{fm}">0.5–1.0 fm</span> 误差（平均吸引力约 <span class="math-inline" data-math="-0.3\ \mathrm{GeV/fm}">−0.3 GeV/fm</span>）。</span>
+              <span class="lang-en">Supplements low-<span class="math-inline" data-math="|q^2|">|q²|</span> GUMP+BEG data with large-<span class="math-inline" data-math="|q^2|">|q²|</span> LCSR inputs and solves the Hankel-transform inverse problem via Tikhonov regularization, confirming an attractive confining force (<span class="math-inline" data-math="\approx -0.3\ \mathrm{GeV/fm}">≈ −0.3 GeV/fm</span>) with reduced uncertainties at <span class="math-inline" data-math="0.5\text{--}1.0\ \mathrm{fm}">0.5–1.0 fm</span>.</span>
+            </p>
+            <div class="broader-formula">
+              <div class="math-display" data-math="\begin{aligned}G_{s,q}(q^2) &amp;= -\frac{8\pi}{M q_\perp}\int_0^\infty \mathrm{d}r_\perp\, r_\perp J_1(q_\perp r_\perp)\,\mathcal{F}_q(\vec{r}_\perp), \\ F_q(r_\perp) &amp;= \frac{\mathcal{F}_q(\vec{r}_\perp)}{\rho_q(\vec{r}_\perp)}\end{aligned}" data-math-fallback="Gs,q(q²) = −(8π / M q⊥) ∫ dr⊥ r⊥ J1(q⊥ r⊥) Fq(r⊥); Fq(r⊥) = Fq(r⊥)/ρq(r⊥)">Gs,q(q²) = −(8π/Mq⊥) ∫ dr⊥ r⊥ J₁(q⊥r⊥) 𝓕q(r⊥)</div>
+            </div>
+            <figure class="sci-figure">
+              <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/broader/2607.21952_quark_force_panel_a.png" aria-label="放大查看质子内夸克禁闭力数值结果图" data-label-zh="放大查看质子内夸克禁闭力数值结果图" data-label-en="Zoom quark confinement force result">
+                <img src="./assets/figures/broader/2607.21952_quark_force_panel_a.png" alt="质子内夸克横向禁闭力 Fq(r⊥)：本工作（红带）与 GUMP+BEG 参数化结果（灰带）对比" loading="lazy" width="1500" height="1013">
+                <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">放大</span><span class="lang-en">Zoom</span></span>
+              </button>
+              <figcaption>
+                <span class="lang-zh">质子内夸克横向禁闭力 <span class="math-inline" data-math="F_q^r(r_\perp)">Fqr(r⊥)</span>：本工作（红线/红带）vs GUMP+BEG（灰带）。</span>
+                <span class="lang-en">Transverse confining force <span class="math-inline" data-math="F_q^r(r_\perp)">Fqr(r⊥)</span> on quarks: this work (red) vs. GUMP+BEG (gray).</span>
+              </figcaption>
+            </figure>
+            <div class="broader-footer">
+              <a class="paper-link" href="https://arxiv.org/abs/2607.21952" target="_blank" rel="noopener noreferrer"><span class="lang-zh">查看 arXiv ↗</span><span class="lang-en">arXiv ↗</span></a>
+            </div>
+          </article>
+
+          <!-- Paper 5: 2612.03280 (Proton-Proton Source Function) -->
+          <article class="broader-card" data-reveal>
+            <div class="broader-card-top">
+              <span class="broader-num">03</span>
+              <span class="badge badge--id">arXiv:2612.03280</span>
+            </div>
+            <h3>
+              <span class="lang-zh">飞米学质子–质子源函数反演</span>
+              <span class="lang-en">Proton–Proton Source Function in Femtoscopy</span>
+            </h3>
+            <p class="broader-paper-title">Model-Independent Reconstruction of the Proton-Proton Source Function via Regularized Inversion</p>
+            <p class="broader-authors">A.-S. Xiong, Q.-W. Yuan, D.-L. Ge, M.-Z. Liu, F.-S. Yu, Z.-W. Liu, L.-S. Geng</p>
+            <p class="broader-desc">
+              <span class="lang-zh">直接反演飞米学 Koonin–Pratt 积分方程，采用加权 Tikhonov 正则化与拟最优准则，无需预设高斯形状即可从 ALICE 实验 <span class="math-inline" data-math="pp">pp</span> 与 Pb–Pb 关联函数重构有效 <span class="math-inline" data-math="p\text{--}p">p–p</span> 发射源，揭示显著的非高斯长尾与核–晕结构演化。</span>
+              <span class="lang-en">Inverts the Koonin–Pratt integral equation via weighted Tikhonov regularization and quasi-optimality directly from ALICE <span class="math-inline" data-math="pp">pp</span> and Pb–Pb correlation data without a Gaussian ansatz, revealing non-Gaussian resonance-fed tails and core–corona evolution.</span>
+            </p>
+            <div class="broader-formula">
+              <div class="math-display" data-math="C(k) = \int_0^\infty \mathrm{d}r\,\mathcal{S}(r)\left|\Psi^{(-)}(r, k)\right|^2" data-math-fallback="C(k) = ∫ dr S(r) |Ψ(−)(r, k)|²">C(k) = ∫ dr S(r) |Ψ(r, k)|²</div>
+            </div>
+            <figure class="sci-figure">
+              <button type="button" class="figure-trigger" data-lightbox-src="./assets/figures/broader/2612.03280_source_pp13TeV.png" aria-label="放大查看 pp 13 TeV 源函数重构结果图" data-label-zh="放大查看 pp 13 TeV 源函数重构结果图" data-label-en="Zoom pp 13 TeV source function reconstruction">
+                <img src="./assets/figures/broader/2612.03280_source_pp13TeV.png" alt="pp 碰撞 √s=13 TeV 有效质子-质子发射源函数 S(r)：Tikhonov 反演（红线/带）与高斯参考（黑线）对比" loading="lazy" width="1500" height="1521">
+                <span class="zoom-badge" aria-hidden="true"><span class="lang-zh">放大</span><span class="lang-en">Zoom</span></span>
+              </button>
+              <figcaption>
+                <span class="lang-zh"><span class="math-inline" data-math="pp,\ \sqrt{s}=13\ \mathrm{TeV}">pp, √s = 13 TeV</span> 有效源函数 <span class="math-inline" data-math="\mathcal{S}(r)">S(r)</span>：Tikhonov 反演（红线/误差带，AV18 蓝虚线）vs 高斯参考（黑线）。</span>
+                <span class="lang-en">Effective <span class="math-inline" data-math="p\text{--}p">p–p</span> source <span class="math-inline" data-math="\mathcal{S}(r)">S(r)</span> in <span class="math-inline" data-math="pp">pp</span> at <span class="math-inline" data-math="\sqrt{s}=13\ \mathrm{TeV}">√s = 13 TeV</span>: Tikhonov inversion (red/bands) vs. Gaussian reference (black).</span>
+              </figcaption>
+            </figure>
+            <div class="broader-footer">
+              <a class="paper-link" href="https://arxiv.org/abs/2612.03280" target="_blank" rel="noopener noreferrer"><span class="lang-zh">查看 arXiv ↗</span><span class="lang-en">arXiv ↗</span></a>
+            </div>
+          </article>
+        </div>
+
+        <p class="ongoing-note" data-reveal>
+          <strong><span class="lang-zh">进一步拓展：</span><span class="lang-en">Further Extensions:</span></strong>
+          <span class="lang-zh">由矩反演重构强子部分子分布函数（PDF）与光锥分布振幅（LCDA）：<span class="math-inline" data-math="\int_0^1 x^n\varphi(x)\,\mathrm{d}x = \langle x^n\rangle">∫ xⁿ φ(x) dx = ⟨xⁿ⟩</span>、<span class="math-inline" data-math="\int_0^1 (2u-1)^n\varphi(u)\,\mathrm{d}u = \langle \xi^n\rangle">∫ (2u−1)ⁿ φ(u) du = ⟨ξⁿ⟩</span>。</span>
+          <span class="lang-en">Moment inversion for parton distribution functions (PDFs) and light-cone distribution amplitudes (LCDAs): <span class="math-inline" data-math="\int_0^1 x^n\varphi(x)\,\mathrm{d}x = \langle x^n\rangle">∫ xⁿ φ(x) dx = ⟨xⁿ⟩</span>, <span class="math-inline" data-math="\int_0^1 (2u-1)^n\varphi(u)\,\mathrm{d}u = \langle \xi^n\rangle">∫ (2u−1)ⁿ φ(u) du = ⟨ξⁿ⟩</span>.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 05: RESEARCH WORKBENCHES ========== -->
+    <section class="section content-section workbench-section" id="workbenches">
+      <div class="page-width">
+        <div class="section-heading" data-reveal>
+          <div>
+            <p class="section-number">05</p>
+            <h2><span class="lang-zh">交互数值工作台</span><span class="lang-en">Research Workbenches</span></h2>
+          </div>
+          <p class="section-lead">
+            <span class="lang-zh">两个独立的数值反演工作台，分别对应三粒子 N+2 联合参数模型与 Pion BFT 参数扫描数据集，彼此参数与求解体系独立。</span>
+            <span class="lang-en">Two independent numerical workbenches corresponding to the three-particle N+2 joint model and the Pion BFT parameter-scan dataset, with separate parameter sets and solver pipelines.</span>
+          </p>
+        </div>
+
+        <div class="workbench-grid">
+          <a class="research-workbench" href="./code-lab.html" data-reveal aria-label="打开 Three-particle N+2 Workbench" data-label-zh="打开 Three-particle N+2 Workbench" data-label-en="Open Three-particle N+2 Workbench">
+            <div class="workbench-topline">
+              <span class="workbench-index">A</span>
+              <span class="workbench-status workbench-status--active"><span class="lang-zh">联合参数扫描</span><span class="lang-en">Joint Parameter Scan</span></span>
+            </div>
+            <h3>Three-particle N+2 Workbench</h3>
+            <p class="workbench-scope">
+              <span class="lang-zh">轴矢通道 π、ρ(770) 与 a₁(1260) 的三粒子 N+2 联合反演工作台，支持 7 维参数各 7 档联动调节（7⁷ 组联合状态）及 OPE 收敛、对偶破缺、α/QOC 与谱权分解分析。</span>
+              <span class="lang-en">Axial-vector three-particle N+2 inverse workbench (π, ρ(770), a₁(1260)) offering 7 discrete levels across each of the 7 parameters (7⁷ joint states), with OPE convergence, duality violation, α/QOC, and spectral decomposition analyses.</span>
+            </p>
+            <ul class="workbench-facts">
+              <li><strong>7 parameters · 7 levels</strong><span class="lang-zh">7⁷ 组联合参数状态</span><span class="lang-en">7⁷ joint parameter states</span></li>
+              <li><strong>π · ρ(770) · a₁(1260)</strong><span class="lang-zh">谱函数与相空间核</span><span class="lang-en">spectra &amp; phase-space kernel</span></li>
+              <li><strong>OPE · QHD · QOC</strong><span class="lang-zh">收敛与线性谱权分解</span><span class="lang-en">convergence &amp; decomposition</span></li>
+            </ul>
+            <span class="workbench-footer"><span class="lang-zh">进入三粒子 N+2 工作台</span><span class="lang-en">Open N+2 workbench</span><span aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="research-workbench" href="./pion-bft.html" data-reveal aria-label="打开 Pion BFT Workbench" data-label-zh="打开 Pion BFT Workbench" data-label-en="Open Pion BFT Workbench">
+            <div class="workbench-topline">
+              <span class="workbench-index">B</span>
+              <span class="workbench-status workbench-status--active"><span class="lang-zh">16 参数扫描与二维响应面</span><span class="lang-en">16-Parameter Scan &amp; 2D Surfaces</span></span>
+            </div>
+            <h3>Pion BFT Workbench</h3>
+            <p class="workbench-scope">
+              <span class="lang-zh">Pion BFT 轴矢流反演工作台，支持 16 项物理与数值参数离散扫描（108 档预计算解）、谱函数与正则化诊断、全局参数敏感度分析及 3 组二维联合响应面。</span>
+              <span class="lang-en">Pion BFT axial-vector inverse workbench providing 16 discrete parameter scans (108 precomputed levels), spectral and regularization diagnostics, global sensitivity analysis, and 3 two-dimensional response surfaces.</span>
+            </p>
+            <ul class="workbench-facts">
+              <li><strong>16 parameters</strong><span class="lang-zh">108 档预计算扫描</span><span class="lang-en">108 precomputed levels</span></li>
+              <li><strong>Spectral &amp; QOC</strong><span class="lang-zh">谱函数、BW 线型与残差诊断</span><span class="lang-en">spectrum, BW &amp; residual plots</span></li>
+              <li><strong>2D response surfaces</strong><span class="lang-zh">Λ×α · Mₐ₁×Γₐ₁ · Λ×⟨αₛG²⟩</span><span class="lang-en">Λ×α · Mₐ₁×Γₐ₁ · Λ×⟨αₛG²⟩</span></li>
+            </ul>
+            <div class="workbench-validation" aria-label="Pion BFT validation status">
+              <span>Numerical validation: PASS</span>
+              <span>Physical validation: PENDING</span>
+            </div>
+            <span class="workbench-footer"><span class="lang-zh">进入 Pion BFT 工作台</span><span class="lang-en">Open Pion BFT workbench</span><span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 06: TEAM ========== -->
+    <section class="section section-muted content-section team-section" id="team">
       <div class="page-width team-inner">
         <div class="section-heading section-heading--solo" data-reveal>
-          <div><p class="section-number">04</p><h2><span class="lang-zh">团队介绍</span><span class="lang-en">Team</span></h2></div>
+          <div>
+            <p class="section-number">06</p>
+            <h2><span class="lang-zh">团队介绍</span><span class="lang-en">Team</span></h2>
+          </div>
         </div>
         <div class="team-placeholder" data-reveal>
           <span class="team-placeholder-mark" aria-hidden="true">—</span>
@@ -192,32 +1262,40 @@
       </div>
     </section>
 
-    <section class="section section-muted page-section contact-section" id="contact">
-      <div class="page-width">
-        <span id="notes" class="section-anchor" aria-hidden="true"></span>
-        <div class="section-heading section-heading--solo" data-reveal>
-          <div><p class="section-number">05</p><h2><span class="lang-zh">联系我们</span><span class="lang-en">Contact</span></h2></div>
-        </div>
-        <div class="contact-block" data-reveal>
-          <div class="contact-links">
-            <a class="contact-link" href="https://snst.lzu.edu.cn/shiziduiwu/jiaoshou/2024/1015/277664.html" target="_blank" rel="noopener noreferrer"><span class="lang-zh">兰州大学核科学与技术学院【官网】</span><span class="lang-en">Lanzhou University School of Nuclear Science and Technology · Official site</span></a>
-            <a class="contact-link" href="mailto:yufsh@lzu.edu.cn"><span class="lang-zh">发送邮件</span><span class="lang-en">Send email</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
+  <!-- ========== FOOTER ========== -->
   <footer class="site-footer">
     <div class="page-width footer-inner" data-reveal>
-      <div class="footer-brand"><strong>兰州大学 · 核科学与技术学院</strong><span>非微扰 QCD 的逆问题研究</span><span>兰州大学 · 于福升团队</span></div>
+      <div class="footer-brand">
+        <strong><span class="lang-zh">兰州大学 · 核科学与技术学院</span><span class="lang-en">Lanzhou University · School of Nuclear Science and Technology</span></strong>
+        <span><span class="lang-zh">非微扰 QCD 的逆问题方法</span><span class="lang-en">Inverse problem approach for non-perturbative QCD</span></span>
+        <span><span class="lang-zh">兰州大学 · 于福升团队</span><span class="lang-en">Lanzhou University · Fu-Sheng Yu Group</span></span>
+      </div>
+      <section class="footer-contact" id="contact" aria-labelledby="notes">
+        <h2 id="notes"><span class="lang-zh">联系我们</span><span class="lang-en">Contact</span></h2>
+        <div class="contact-links">
+          <a class="contact-link" href="https://snst.lzu.edu.cn/shiziduiwu/jiaoshou/2024/1015/277664.html" target="_blank" rel="noopener noreferrer" aria-label="兰州大学核科学与技术学院官网（新标签页）" data-label-zh="兰州大学核科学与技术学院官网（新标签页）" data-label-en="Lanzhou University School of Nuclear Science and Technology official site (opens in a new tab)"><span class="lang-zh">兰州大学核科学与技术学院【官网】</span><span class="lang-en">School of Nuclear Science and Technology · Official site</span><span aria-hidden="true"> ↗</span></a>
+          <a class="contact-link" href="mailto:yufsh@lzu.edu.cn"><span class="lang-zh">发送邮件 (yufsh@lzu.edu.cn)</span><span class="lang-en">Send email (yufsh@lzu.edu.cn)</span></a>
+        </div>
+      </section>
       <nav class="footer-links" aria-label="页脚链接" data-label-zh="页脚链接" data-label-en="Footer links">
-        <a href="https://snst.lzu.edu.cn/shiziduiwu/jiaoshou/2024/1015/277664.html" target="_blank" rel="noopener noreferrer"><span class="lang-zh">官网</span><span class="lang-en">Official site</span></a>
-        <a href="mailto:yufsh@lzu.edu.cn"><span class="lang-zh">发送邮件</span><span class="lang-en">Send email</span></a>
         <a href="#top"><span class="lang-zh">回到顶部 ↑</span><span class="lang-en">Back to top ↑</span></a>
       </nav>
     </div>
   </footer>
+
+  <!-- ========== LIGHTWEIGHT FIGURE LIGHTBOX ========== -->
+  <div class="lightbox" id="figure-lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <button class="lightbox-close" type="button" data-lightbox-close aria-label="关闭放大预览" data-label-zh="关闭放大预览" data-label-en="Close image preview">×</button>
+      <div class="lightbox-stage">
+        <img class="lightbox-image" id="lightbox-image" src="" alt="">
+      </div>
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
 
   <script src="./vendor/katex/katex.min.js"></script>
   <script src="./math-render.js"></script>

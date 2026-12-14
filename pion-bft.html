@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Pion BFT 轴矢流逆问题研究工作台：16 项物理与数值参数扫描、谱函数与正则化诊断、全局敏感度分析与二维联合响应面。">
+  <title>Pion BFT 研究工作台 | Inverse Problem Approach</title>
+  <link rel="icon" href="./assets/lzu_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./pion-bft.css?v=sci-v2">
+</head>
+<body data-language="zh" data-title-zh="Pion BFT 研究工作台 | Inverse Problem Approach" data-title-en="Pion BFT Research Workbench | Inverse Problem Approach">
+  <a class="skip-link" href="#main"><span class="lang-zh">跳到主要内容</span><span class="lang-en">Skip to content</span></a>
+
+  <header class="site-header" id="top">
+    <div class="nav-wrap page-width">
+      <a class="pion-brand" href="./index.html" aria-label="返回研究首页" data-label-zh="返回研究首页" data-label-en="Back to research home">
+        <span class="pion-brand-mark" aria-hidden="true">QCD</span>
+        <span>
+          <strong>Research Workbench B</strong>
+          <small><span class="lang-zh">Pion BFT 轴矢流反演工作台</span><span class="lang-en">Pion BFT Axial-Vector Inversion</span></small>
+        </span>
+      </a>
+      <nav class="pion-nav" aria-label="工作台导航" data-label-zh="工作台导航" data-label-en="Workbench navigation">
+        <a href="./index.html#workbenches"><span class="lang-zh">工作台总览</span><span class="lang-en">All workbenches</span></a>
+        <a href="./code-lab.html"><span class="lang-zh">三粒子 N+2 工作台</span><span class="lang-en">Three-particle N+2</span></a>
+      </nav>
+      <button class="language-button" type="button" aria-label="切换语言" data-label-zh="切换语言" data-label-en="Switch language" aria-pressed="false">
+        <span class="lang-zh">EN</span><span class="lang-en">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="pion-page">
+    <section class="pion-hero page-width" aria-labelledby="page-title">
+      <div>
+        <p class="section-number">WORKBENCH B · PION BFT AXIAL-VECTOR INVERSION</p>
+        <h1 id="page-title">Pion BFT <span class="lang-zh">研究工作台</span><span class="lang-en">Research Workbench</span></h1>
+        <p class="pion-intro">
+          <span class="lang-zh">Pion BFT 轴矢流逆问题数值工作台，涵盖 16 项物理与数值参数的离散扫描（108 档预计算解）、谱函数与正则化诊断、全局参数敏感度分析及 3 组二维联合响应面。</span>
+          <span class="lang-en">Numerical workbench for the Pion BFT axial-vector inverse problem, covering discrete scans across 16 physical and numerical parameters (108 precomputed levels), spectral and regularization diagnostics, global sensitivity analysis, and 3 two-dimensional parameter response surfaces.</span>
+        </p>
+      </div>
+      <div class="data-status" id="data-status" role="status" aria-live="polite">
+        Loading…
+      </div>
+    </section>
+
+    <section class="pion-workbench page-width" aria-label="Pion BFT research workbench">
+      <!-- Plot Style & Baseline Overlay Toolbar -->
+      <div class="pion-sci-toolbar" role="region" aria-label="图样式与基线叠加选项" data-label-zh="图样式与基线叠加选项" data-label-en="Plot style and baseline overlay options">
+        <div class="pion-sci-toolbar-group">
+          <span class="pion-sci-label"><span class="lang-zh">图样式：</span><span class="lang-en">Figure Style:</span></span>
+          <div class="pion-segmented" role="group" aria-label="选择图表排版样式">
+            <button type="button" class="pion-seg-btn is-active" data-journal-preset="aps">APS (Serif)</button>
+            <button type="button" class="pion-seg-btn" data-journal-preset="epjc">EPJC (Sans)</button>
+          </div>
+        </div>
+        <label class="pion-sci-toggle">
+          <input type="checkbox" id="pion-baseline-overlay" checked>
+          <span><span class="lang-zh">叠加基准曲线</span><span class="lang-en">Overlay baseline</span></span>
+        </label>
+      </div>
+
+      <div class="workbench-layout">
+        <!-- Column 01: 16 Movable Parameter Sliders -->
+        <aside class="workbench-panel parameter-panel" id="parameter-panel" aria-labelledby="parameter-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">01 · PARAMETERS</p>
+              <h2 id="parameter-heading"><span class="lang-zh">参数控制</span><span class="lang-en">Parameter Controls</span></h2>
+            </div>
+            <button class="secondary-button" id="reset-baseline" type="button" disabled>
+              <span class="lang-zh">恢复基准</span><span class="lang-en">Reset</span>
+            </button>
+          </div>
+          <p class="panel-summary" id="parameter-summary">
+            <span class="lang-zh">正在加载 16 项扫描参数…</span>
+            <span class="lang-en">Loading 16 scan parameters…</span>
+          </p>
+          <div class="parameter-groups" id="parameter-controls">
+            <div class="loading-block">Loading parameter definitions…</div>
+          </div>
+        </aside>
+
+        <!-- Column 02: Analysis & Diagnostic Figure Suite -->
+        <section class="workbench-panel analysis-panel" id="analysis-panel" aria-labelledby="analysis-heading">
+          <div class="panel-heading analysis-panel-head">
+            <div>
+              <p class="panel-kicker">02 · SPECTRAL &amp; DIAGNOSTIC ANALYSIS</p>
+              <h2 id="analysis-heading"><span class="lang-zh">数值分析与图表</span><span class="lang-en">Analysis &amp; Figures</span></h2>
+            </div>
+            <span class="analysis-active-pill" id="analysis-active-pill">Baseline · Λ = 6 GeV²</span>
+          </div>
+
+          <div class="analysis-notice" id="analysis-notice" role="status" aria-live="polite" hidden></div>
+
+          <div class="pion-tabs" role="tablist" aria-label="Pion BFT 图表视图" data-label-zh="Pion BFT 图表视图" data-label-en="Pion BFT figure tabs">
+            <button type="button" class="pion-tab is-active" role="tab" aria-selected="true" aria-controls="pion-tab-spectrum" id="pion-btn-spectrum">
+              <span class="lang-zh">谱函数与共振</span><span class="lang-en">Spectrum &amp; BW</span>
+            </button>
+            <button type="button" class="pion-tab" role="tab" aria-selected="false" aria-controls="pion-tab-reg" id="pion-btn-reg">
+              <span class="lang-zh">正则化与 QOC</span><span class="lang-en">Regularization</span>
+            </button>
+            <button type="button" class="pion-tab" role="tab" aria-selected="false" aria-controls="pion-tab-scan" id="pion-btn-scan">
+              <span class="lang-zh">单参数扫描</span><span class="lang-en">1D Scan</span>
+            </button>
+            <button type="button" class="pion-tab" role="tab" aria-selected="false" aria-controls="pion-tab-sens" id="pion-btn-sens">
+              <span class="lang-zh">全局敏感度</span><span class="lang-en">Sensitivity</span>
+            </button>
+            <button type="button" class="pion-tab" role="tab" aria-selected="false" aria-controls="pion-tab-surfaces" id="pion-btn-surfaces">
+              <span class="lang-zh">二维联合响应面</span><span class="lang-en">2D Surfaces</span>
+            </button>
+          </div>
+
+          <!-- Tab 1: Spectral Function & a1 Breit-Wigner -->
+          <div class="pion-tab-panel is-active" role="tabpanel" id="pion-tab-spectrum" aria-labelledby="pion-btn-spectrum">
+            <article class="sci-fig-card">
+              <header class="sci-fig-head">
+                <div>
+                  <span class="sci-fig-kicker">FIG. 1 · SPECTRAL RECONSTRUCTION</span>
+                  <h3><span class="lang-zh">重构轴矢谱函数 <em>ρ</em>(<em>s</em>)</span><span class="lang-en">Reconstructed Axial-Vector Spectral Function <em>ρ</em>(<em>s</em>)</span></h3>
+                </div>
+                <div class="sci-export-bar">
+                  <button type="button" class="sci-export-btn" data-export-chart="pion-chart-spectrum" data-export-fmt="svg" data-export-name="pion_bft_fig1_spectrum">SVG</button>
+                  <button type="button" class="sci-export-btn" data-export-chart="pion-chart-spectrum" data-export-fmt="png" data-export-name="pion_bft_fig1_spectrum">600 DPI PNG</button>
+                  <button type="button" class="sci-export-btn" data-export-chart="pion-chart-spectrum" data-export-fmt="csv" data-export-name="pion_bft_fig1_spectrum">CSV</button>
+                </div>
+              </header>
+              <div class="sci-plot-frame"><div id="pion-chart-spectrum" class="pion-plot" role="img" aria-label="Pion BFT 重构谱函数 ρ(s)"></div></div>
+              <p class="sci-fig-caption" id="caption-spectrum">
+                <span class="lang-zh"><strong>Fig. 1.</strong> 轴矢通道重构谱函数 <em>ρ</em>(<em>s</em>)：总谱（蓝实线）、<em>a</em><sub>1</sub>(1260) 共振项 <em>ρ</em><sub>res</sub>(<em>s</em>)（红虚线）、连续谱 <em>ρ</em><sup>c</sup>(<em>s</em>)（绿长虚线）及微扰参考 <em>ρ</em><sup>OPE</sup>(<em>s</em>)（黑点划线）。</span>
+                <span class="lang-en"><strong>Fig. 1.</strong> Reconstructed axial-vector spectral density <em>ρ</em>(<em>s</em>): total <em>ρ</em>(<em>s</em>) (solid blue), <em>a</em><sub>1</sub>(1260) resonance <em>ρ</em><sub>res</sub>(<em>s</em>) (dashed red), continuum <em>ρ</em><sup>c</sup>(<em>s</em>) (long-dashed green), and <em>ρ</em><sup>OPE</sup>(<em>s</em>) (dash-dotted black).</span>
+              </p>
+            </article>
+
+            <article class="sci-fig-card">
+              <header class="sci-fig-head">
+                <div>
+                  <span class="sci-fig-kicker">FIG. 2 · RESONANCE LINESHAPE</span>
+                  <h3><span class="lang-zh"><em>a</em><sub>1</sub>(1260) 能量依赖 Breit–Wigner 线型</span><span class="lang-en">Energy-Dependent <em>a</em><sub>1</sub>(1260) Breit–Wigner Lineshape</span></h3>
+                </div>
+                <div class="sci-export-bar">
+                  <button type="button" class="sci-export-btn" data-export-chart="pion-chart-bw" data-export-fmt="svg" data-export-name="pion_bft_fig2_bw_lineshape">SVG</button>
+                  <button type="button" class="sci-export-btn" data-export-chart="pion-chart-bw" data-export-fmt="png" data-export-name="pion_bft_fig2_bw_lineshape">600 DPI PNG</button>
+                  <button type="button" class="sci-export-btn" data-export-chart="pion-chart-bw" data-export-fmt="csv" data-export-name="pion_bft_fig2_bw_lineshape">CSV</button>
+                </div>
+              </header>
+              <div class="sci-plot-frame"><div id="pion-chart-bw" class="pion-plot pion-plot--compact" role="img" aria-label="a1(1260) Breit-Wigner 线型"></div></div>
+              <p class="sci-fig-caption">
+                <span class="lang-zh"><strong>Fig. 2.</strong> 归一化能量依赖 Breit–Wigner 分布 <em>BW</em><sub><em>a</em><sub>1</sub></sub>(<em>s</em>) (GeV<sup>−2</sup>)，其能量依赖宽度由 <em>a</em><sub>1</sub> → <em>ρπ</em> 两体相空间积分确定。</span>
+                <span class="lang-en"><strong>Fig. 2.</strong> Normalized energy-dependent Breit–Wigner lineshape <em>BW</em><sub><em>a</em><sub>1</sub></sub>(<em>s</em>) (GeV<sup>−2</sup>) governed by the <em>a</em><sub>1</sub> → <em>ρπ</em> phase-space width.</span>
+              </p>
+            </article>
+          </div>
+
+          <!-- Tab 2: Regularization & QOC Diagnostics -->
+          <div class="pion-tab-panel" role="tabpanel" id="pion-tab-reg" aria-labelledby="pion-btn-reg" hidden>
+            <article class="sci-fig-card">
+              <header class="sci-fig-head">
+                <div>
+                  <span class="sci-fig-kicker">FIG. 3a · REGULARIZATION PLATEAU</span>
+                  <h3><span class="lang-zh">衰变常数 <em>f</em><sub>π</sub>(<em>α</em>) 与 <em>f</em><sub><em>a</em><sub>1</sub></sub>(<em>α</em>) 平台曲线</span><span class="lang-en">Decay Constants <em>f</em><sub>π</sub>(<em>α</em>) &amp; <em>f</em><sub><em>a</em><sub>1</sub></sub>(<em>α</em>) vs. <em>α</em></span></h3>
+                </div>
+                <div class="sci-export-bar">
+                  <button type="button" class="sci-export-btn" data-export-chart="pion-chart-alpha-f" data-export-fmt="svg" data-export-name="pion_bft_fig3a_alpha_plateau">SVG</button>
+                  <button type="button" class="sci-export-btn" data-export-chart="pion-chart-alpha-f" data-export-fmt="png" data-export-name="pion_bft_fig3a_alpha_plateau">600 DPI PNG</button>
+                  <button type="button" class="sci-export-btn" data-export-chart="pion-chart-alpha-f" data-export-fmt="csv" data-export-name="pion_bft_fig3a_alpha_plateau">CSV</button>
+                </div>
+              </header>
+              <div class="sci-plot-frame"><div id="pion-chart-alpha-f" class="pion-plot pion-plot--compact" role="img" aria-label="衰变常数随正则化参数 alpha 变化曲线"></div></div>
+              <p class="sci-fig-caption">
+                <span class="lang-zh"><strong>Fig. 3a.</strong> 400 点对数网格下提取的 <em>f</em><sub>π</sub>（蓝实线）与 <em>f</em><sub><em>a</em><sub>1</sub></sub>（红虚线），竖直虚线标示选定的主参数 <em>α</em><sub>opt</sub>。</span>
+                <span class="lang-en"><strong>Fig. 3a.</strong> Extracted <em>f</em><sub>π</sub> (solid blue) and <em>f</em><sub><em>a</em><sub>1</sub></sub> (dashed red) across the 400-point logarithmic <em>α</em> grid; vertical dashed line marks selected main <em>α</em><sub>opt</sub>.</span>
+              </p>
+            </article>
+
+            <div class="pion-dual-grid">
+              <article class="sci-fig-card">
+                <header class="sci-fig-head">
+                  <div>
+                    <span class="sci-fig-kicker">FIG. 3b · QUASI-OPTIMALITY</span>
+                    <h3><span class="lang-zh">拟最优准则 <em>Q</em>(<em>α</em>)</span><span class="lang-en">Quasi-Optimality <em>Q</em>(<em>α</em>)</span></h3>
+                  </div>
+                  <div class="sci-export-bar">
+                    <button type="button" class="sci-export-btn" data-export-chart="pion-chart-alpha-qoc" data-export-fmt="svg" data-export-name="pion_bft_fig3b_qoc">SVG</button>
+                    <button type="button" class="sci-export-btn" data-export-chart="pion-chart-alpha-qoc" data-export-fmt="png" data-export-name="pion_bft_fig3b_qoc">600 DPI PNG</button>
+                    <button type="button" class="sci-export-btn" data-export-chart="pion-chart-alpha-qoc" data-export-fmt="csv" data-export-name="pion_bft_fig3b_qoc">CSV</button>
+                  </div>
+                </header>
+                <div class="sci-plot-frame"><div id="pion-chart-alpha-qoc" class="pion-plot pion-plot--small" role="img" aria-label="拟最优准则 Q(α) 曲线"></div></div>
+                <p class="sci-fig-caption">
+                  <span class="lang-zh"><strong>Fig. 3b.</strong> 拟最优判据 <em>Q</em>(<em>α</em>) = ‖<em>ρ</em><sub><em>k</em>+1</sub> − <em>ρ</em><sub><em>k</em></sub>‖<sub>2</sub> 随 <em>α</em> 的双对数曲线，用于定位最优正则化窗口并区分极小 <em>α</em> 处的噪声尖峰（<em>α</em><sub>literal</sub>）。</span>
+                  <span class="lang-en"><strong>Fig. 3b.</strong> Quasi-optimality diagnostic <em>Q</em>(<em>α</em>) = ‖<em>ρ</em><sub><em>k</em>+1</sub> − <em>ρ</em><sub><em>k</em></sub>‖<sub>2</sub> (log–log scale), separating the resolved minimum from ultra-small-<em>α</em> numerical noise (<em>α</em><sub>literal</sub>).</span>
+                </p>
+              </article>
+
+              <article class="sci-fig-card">
+                <header class="sci-fig-head">
+                  <div>
+                    <span class="sci-fig-kicker">FIG. 3c · LINEAR RESIDUAL</span>
+                    <h3><span class="lang-zh">相对线性残差稳定性</span><span class="lang-en">Relative Linear Residual</span></h3>
+                  </div>
+                  <div class="sci-export-bar">
+                    <button type="button" class="sci-export-btn" data-export-chart="pion-chart-alpha-stab" data-export-fmt="svg" data-export-name="pion_bft_fig3c_stability">SVG</button>
+                    <button type="button" class="sci-export-btn" data-export-chart="pion-chart-alpha-stab" data-export-fmt="png" data-export-name="pion_bft_fig3c_stability">600 DPI PNG</button>
+                    <button type="button" class="sci-export-btn" data-export-chart="pion-chart-alpha-stab" data-export-fmt="csv" data-export-name="pion_bft_fig3c_stability">CSV</button>
+                  </div>
+                </header>
+                <div class="sci-plot-frame"><div id="pion-chart-alpha-stab" class="pion-plot pion-plot--small" role="img" aria-label="相对线性残差曲线"></div></div>
+                <p class="sci-fig-caption">
+                  <span class="lang-zh"><strong>Fig. 3c.</strong> 正演残差 ‖<em>T x</em> − <em>b</em>‖ / ‖<em>b</em>‖ 随 <em>α</em> 的变化，表征数据保真度与平滑惩罚的权衡。</span>
+                  <span class="lang-en"><strong>Fig. 3c.</strong> Forward data-misfit norm ‖<em>T x</em> − <em>b</em>‖ / ‖<em>b</em>‖ versus <em>α</em>, showing the fidelity–regularization trade-off.</span>
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Tab 3: Single-Parameter Level Scan -->
+          <div class="pion-tab-panel" role="tabpanel" id="pion-tab-scan" aria-labelledby="pion-btn-scan" hidden>
+            <div class="pion-subtoolbar">
+              <label for="scan-param-select">
+                <span class="lang-zh">扫描参数：</span><span class="lang-en">Parameter:</span>
+              </label>
+              <select id="scan-param-select" class="pion-inline-select" aria-label="选择要查看扫描曲线的参数"></select>
+              <span class="pion-subtoolbar-hint" id="scan-param-hint"></span>
+            </div>
+
+            <article class="sci-fig-card">
+              <header class="sci-fig-head">
+                <div>
+                  <span class="sci-fig-kicker">FIG. 4 · SINGLE-PARAMETER SCAN</span>
+                  <h3 id="scan-fig-title"><span class="lang-zh">单参数档位扫描曲线</span><span class="lang-en">Single-Parameter Scan Trajectory</span></h3>
+                </div>
+                <div class="sci-export-bar">
+                  <button type="button" class="sci-export-btn" data-export-chart="pion-chart-level-scan" data-export-fmt="svg" data-export-name="pion_bft_fig4_level_scan">SVG</button>
+                  <button type="button" class="sci-export-btn" data-export-chart="pion-chart-level-scan" data-export-fmt="png" data-export-name="pion_bft_fig4_level_scan">600 DPI PNG</button>
+                  <button type="button" class="sci-export-btn" data-export-chart="pion-chart-level-scan" data-export-fmt="csv" data-export-name="pion_bft_fig4_level_scan">CSV</button>
+                </div>
+              </header>
+              <div class="sci-plot-frame"><div id="pion-chart-level-scan" class="pion-plot" role="img" aria-label="单参数扫描衰变常数变化图"></div></div>
+              <p class="sci-fig-caption" id="caption-level-scan"></p>
+            </article>
+
+            <div class="sci-table-wrap" id="pion-scan-table-wrap"></div>
+          </div>
+
+          <!-- Tab 4: Global 16-Parameter Sensitivity -->
+          <div class="pion-tab-panel" role="tabpanel" id="pion-tab-sens" aria-labelledby="pion-btn-sens" hidden>
+            <div class="pion-subtoolbar">
+              <span class="pion-sci-label"><span class="lang-zh">排序依据：</span><span class="lang-en">Sort by:</span></span>
+              <div class="pion-segmented" role="group" aria-label="敏感度排序指标">
+                <button type="button" class="pion-seg-btn is-active" data-sens-sort="f_pi">Δf<sub>π</sub> (MeV)</button>
+                <button type="button" class="pion-seg-btn" data-sens-sort="f_a1">Δf<sub>a₁</sub> (MeV)</button>
+              </div>
+            </div>
+
+            <article class="sci-fig-card">
+              <header class="sci-fig-head">
+                <div>
+                  <span class="sci-fig-kicker">FIG. 5 · GLOBAL SENSITIVITY RANKING</span>
+                  <h3><span class="lang-zh">全参数峰–峰值敏感度排序</span><span class="lang-en">Global Peak-to-Peak Parameter Sensitivity Ranking</span></h3>
+                </div>
+                <div class="sci-export-bar">
+                  <button type="button" class="sci-export-btn" data-export-chart="pion-chart-sensitivity" data-export-fmt="svg" data-export-name="pion_bft_fig5_sensitivity">SVG</button>
+                  <button type="button" class="sci-export-btn" data-export-chart="pion-chart-sensitivity" data-export-fmt="png" data-export-name="pion_bft_fig5_sensitivity">600 DPI PNG</button>
+                  <button type="button" class="sci-export-btn" data-export-chart="pion-chart-sensitivity" data-export-fmt="csv" data-export-name="pion_bft_fig5_sensitivity">CSV</button>
+                </div>
+              </header>
+              <div class="sci-plot-frame"><div id="pion-chart-sensitivity" class="pion-plot pion-plot--tall" role="img" aria-label="15 个物理与数值参数敏感度条形图"></div></div>
+              <p class="sci-fig-caption">
+                <span class="lang-zh"><strong>Fig. 5.</strong> 15 项物理与数值参数在各自扫描区间内引起的 <em>f</em><sub>π</sub>（深蓝）与 <em>f</em><sub><em>a</em><sub>1</sub></sub>（深红）峰–峰值跨度 Δ<em>f</em> = max − min (MeV)。<em>q</em><sup>2</sup><sub>max</sub>、胶子凝聚 ⟨(<em>α</em><sub>s</sub>/π)<em>G</em><sup>2</sup>⟩、<em>α</em>、<em>M</em><sub><em>a</em><sub>1</sub></sub> 与 Γ<sub><em>a</em><sub>1</sub></sub> 为主导敏感项，而 <em>σ</em><sub>0</sub>、<em>q</em><sup>2</sup><sub>min</sub> 与 <em>h</em><sub><em>y</em></sub> 影响低于 0.1 MeV。</span>
+                <span class="lang-en"><strong>Fig. 5.</strong> Peak-to-peak spreads Δ<em>f</em> = max − min (MeV) of <em>f</em><sub>π</sub> (navy) and <em>f</em><sub><em>a</em><sub>1</sub></sub> (crimson) across the scan range of all 15 physical and numerical parameters. <em>q</em><sup>2</sup><sub>max</sub>, gluon condensate, <em>α</em>, <em>M</em><sub><em>a</em><sub>1</sub></sub>, and Γ<sub><em>a</em><sub>1</sub></sub> dominate, whereas <em>σ</em><sub>0</sub>, <em>q</em><sup>2</sup><sub>min</sub>, and <em>h</em><sub><em>y</em></sub> shift results by &lt; 0.1 MeV.</span>
+              </p>
+            </article>
+
+            <div class="pion-moment-callout" id="pion-moment-callout"></div>
+            <div class="sci-table-wrap" id="pion-sensitivity-table-wrap"></div>
+          </div>
+
+          <!-- Tab 5: 2D Joint Response Surfaces -->
+          <div class="pion-tab-panel" role="tabpanel" id="pion-tab-surfaces" aria-labelledby="pion-btn-surfaces" hidden>
+            <div class="pion-surface-controls">
+              <div class="pion-surface-group">
+                <span class="pion-sci-label"><span class="lang-zh">二维参数平面：</span><span class="lang-en">Parameter Plane:</span></span>
+                <div class="pion-segmented" role="group" aria-label="选择二维参数平面">
+                  <button type="button" class="pion-seg-btn is-active" data-surface-id="lambda_alpha">Λ × α (7×7)</button>
+                  <button type="button" class="pion-seg-btn" data-surface-id="ma1_gamma1">M<sub>a₁</sub> × Γ<sub>a₁</sub> (7×7)</button>
+                  <button type="button" class="pion-seg-btn" data-surface-id="lambda_conds_gg">Λ × ⟨α<sub>s</sub>G²⟩ (7×5)</button>
+                </div>
+              </div>
+              <div class="pion-surface-group">
+                <span class="pion-sci-label"><span class="lang-zh">观测量：</span><span class="lang-en">Observable:</span></span>
+                <div class="pion-segmented" role="group" aria-label="选择二维响应面观测量">
+                  <button type="button" class="pion-seg-btn is-active" data-surface-obs="f_pi_MeV">f<sub>π</sub> (MeV)</button>
+                  <button type="button" class="pion-seg-btn" data-surface-obs="f_a1_MeV">f<sub>a₁</sub> (MeV)</button>
+                  <button type="button" class="pion-seg-btn" data-surface-obs="eta" id="btn-obs-eta" hidden>η (BW norm)</button>
+                </div>
+              </div>
+            </div>
+
+            <article class="sci-fig-card">
+              <header class="sci-fig-head">
+                <div>
+                  <span class="sci-fig-kicker">FIG. 6 · TWO-DIMENSIONAL JOINT RESPONSE SURFACE</span>
+                  <h3 id="surface-fig-title">Λ × α</h3>
+                </div>
+                <div class="sci-export-bar">
+                  <button type="button" class="sci-export-btn" data-export-chart="pion-chart-surface" data-export-fmt="svg" data-export-name="pion_bft_fig6_2d_surface">SVG</button>
+                  <button type="button" class="sci-export-btn" data-export-chart="pion-chart-surface" data-export-fmt="png" data-export-name="pion_bft_fig6_2d_surface">600 DPI PNG</button>
+                  <button type="button" class="sci-export-btn" data-export-chart="pion-chart-surface" data-export-fmt="csv" data-export-name="pion_bft_fig6_2d_surface">CSV</button>
+                </div>
+              </header>
+              <div class="sci-plot-frame"><div id="pion-chart-surface" class="pion-plot" role="img" aria-label="二维参数联合响应面多切片曲线图"></div></div>
+              <p class="sci-fig-caption" id="caption-surface"></p>
+            </article>
+
+            <div class="sci-table-wrap" id="pion-surface-table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- Column 03: Results & Scientific Validation Panel -->
+        <aside class="workbench-panel results-panel" id="results-panel" aria-labelledby="results-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">03 · RESULTS &amp; VALIDATION</p>
+              <h2 id="results-heading"><span class="lang-zh">结果与验证</span><span class="lang-en">Results &amp; Validation</span></h2>
+            </div>
+          </div>
+
+          <div class="result-state" id="result-state" aria-live="polite">
+            <span class="result-state-label"><span class="lang-zh">结果状态</span><span class="lang-en">Result state</span></span>
+            <strong id="result-state-code">LOADING</strong>
+            <p id="result-state-message">Loading…</p>
+          </div>
+
+          <div class="selection-summary" id="selection-summary">
+            <span class="selection-summary-label"><span class="lang-zh">当前参数组合</span><span class="lang-en">Current selection</span></span>
+            <strong id="selection-summary-value">Loading…</strong>
+          </div>
+
+          <div class="metric-grid" id="metric-grid" aria-label="Current result metrics">
+            <article class="metric">
+              <span class="metric-label">Main α <small class="metric-inline-note">(<span class="lang-zh">量纲待确认</span><span class="lang-en">unit unconfirmed</span>)</small></span>
+              <strong class="metric-value" data-metric="alpha">Unavailable</strong>
+            </article>
+            <article class="metric">
+              <span class="metric-label">f<sub>π</sub></span>
+              <strong class="metric-value" data-metric="f_pi_MeV">Unavailable</strong>
+              <small>MeV <span class="metric-delta" data-delta="f_pi_MeV"></span></small>
+            </article>
+            <article class="metric">
+              <span class="metric-label">f<sub>a₁</sub></span>
+              <strong class="metric-value" data-metric="f_a1_MeV">Unavailable</strong>
+              <small>MeV <span class="metric-delta" data-delta="f_a1_MeV"></span></small>
+            </article>
+            <article class="metric">
+              <span class="metric-label">Π<sub>0</sub></span>
+              <strong class="metric-value" data-metric="Pi0_GeV2">Unavailable</strong>
+              <small>GeV²</small>
+            </article>
+            <article class="metric">
+              <span class="metric-label">Π<sub>1</sub></span>
+              <strong class="metric-value" data-metric="Pi1_GeV2">Unavailable</strong>
+              <small>GeV²</small>
+            </article>
+          </div>
+
+          <div class="audit-line" id="alpha-audit">
+            <span><span class="lang-zh">literal α（仅审计）</span><span class="lang-en">literal α (audit only)</span></span>
+            <strong data-audit="alpha_literal">Unavailable</strong>
+          </div>
+
+          <div class="validation-block">
+            <h3><span class="lang-zh">验证状态</span><span class="lang-en">Validation status</span></h3>
+            <div class="validation-row">
+              <span>Numerical validation</span>
+              <strong class="validation-pass" id="numerical-validation">LOADING</strong>
+            </div>
+            <div class="validation-row">
+              <span>Physical validation</span>
+              <strong class="validation-pending" id="physical-validation">LOADING</strong>
+            </div>
+            <p class="validation-note">
+              <span class="lang-zh">数值验证通过不等同于物理验证。</span>
+              <span class="lang-en">Numerical validation does not imply physical validation.</span>
+            </p>
+          </div>
+
+          <details class="limitations">
+            <summary><span class="lang-zh">科学局限与边界</span><span class="lang-en">Scientific Limitations</span></summary>
+            <ul>
+              <li><span class="lang-zh">正则化参数 α 的物理量纲尚未确认。</span><span class="lang-en">The physical unit of α is not confirmed.</span></li>
+              <li><span class="lang-zh">literal α 仅作为极小 α 噪声尖峰审计记录保留。</span><span class="lang-en">literal α is retained strictly as a noise-spike audit record.</span></li>
+              <li><span class="lang-zh">moment_n &gt; 0 标记为非物理档位（NOT_PHYSICAL）。</span><span class="lang-en">moment_n &gt; 0 is marked NOT_PHYSICAL.</span></li>
+              <li><span class="lang-zh">胶子凝聚输入值与 OPE 截断约定尚待独立复核。</span><span class="lang-en">Gluon condensate normalization and OPE truncation await independent verification.</span></li>
+              <li><span class="lang-zh">反演过程未强加谱函数正定性约束，基准谱在阈值附近存在微弱负值。</span><span class="lang-en">Spectral positivity is not enforced; the baseline spectrum contains slight negative values near threshold.</span></li>
+              <li><span class="lang-zh">完整系统误差预算尚未构建完毕。</span><span class="lang-en">The full systematic-error budget is incomplete.</span></li>
+            </ul>
+          </details>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pion-footer page-width">
+    <a href="./index.html#workbenches">
+      <span class="lang-zh">返回工作台总览</span>
+      <span class="lang-en">Back to Workbenches</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+    <span><span class="lang-zh">Pion BFT 轴矢流逆问题研究工作台</span><span class="lang-en">Pion BFT Axial-Vector Inverse Problem Workbench</span></span>
+  </footer>
+
+  <script src="./vendor/plotly/plotly-basic.min.js"></script>
+  <script src="./sci-plot.js?v=sci-v3"></script>
+  <script src="./script.js"></script>
+  <script src="./research-data/pion-bft-core.js"></script>
+  <script src="./pion-bft.js?v=sci-v3"></script>
+</body>
+</html>

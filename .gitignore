@@ -1,0 +1,35 @@
+# Local heavy precomputation, research archives, and phase workspaces
+pion-bft-matlab-recompute/
+pion-bft-research/
+phase2.1-fix/
+phase2.2-*/
+_phase2_*/
+.matlab-phase5-pref/
+test-results/
+tools/
+
+# Keep only the two public PDFs linked from index.html
+docs/*
+!docs/Foundation.pdf
+!docs/Application.pdf
+
+# Exclude legacy/obsolete large data dumps (replaced by code/n2-solver.js)
+code/data/particle-spectra*.json
+code/data/particle-spectra*.js
+code/data/n2-matlab-extensions.json
+
+# Keep only the compact JS bundles in research-data/ (used on both file:// and GitHub Pages)
+research-data/*
+!research-data/pion-bft-core.js
+!research-data/parameters/
+research-data/parameters/*/*
+!research-data/parameters/*/charts.js
+
+# Build / OS / Python artifacts
+_site/
+__pycache__/
+*.pyc
+*.pyo
+*.map
+.DS_Store
+Thumbs.db
