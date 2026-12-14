@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17384d">
   <meta name="description" content="π、ρ(770) 与 a₁(1260) 的三粒子 N+2 非微扰 QCD 逆问题工作台：7 维参数联合扫描、谱函数重构、OPE 收敛与谱权线性分解。">
-  <link rel="canonical" href="__SITE_URL__code-lab.html">
+  <link rel="canonical" href="https://wwwwowwww017.github.io/InverseProblem4NonPerturbativeQCD/code-lab.html">
   <meta property="og:title" content="三粒子 N+2 谱函数工作台 | Inverse Problem Approach">
   <meta property="og:description" content="π、ρ(770) 与 a₁(1260) 三粒子 N+2 联合反演谱函数、OPE 收敛性、夸克–强子对偶破缺与线性谱权分解。">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="__SITE_URL__code-lab.html">
-  <meta property="og:image" content="__SITE_URL__assets/paper_spectral.png">
+  <meta property="og:url" content="https://wwwwowwww017.github.io/InverseProblem4NonPerturbativeQCD/code-lab.html">
+  <meta property="og:image" content="https://wwwwowwww017.github.io/InverseProblem4NonPerturbativeQCD/assets/paper_spectral.png">
   <meta property="og:site_name" content="非微扰 QCD 的逆问题方法">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="三粒子 N+2 谱函数工作台 | Inverse Problem Approach">
   <meta name="twitter:description" content="π、ρ(770) 与 a₁(1260) 的三粒子 N+2 联合反演数值工作台。">
-  <meta name="twitter:image" content="__SITE_URL__assets/paper_spectral.png">
+  <meta name="twitter:image" content="https://wwwwowwww017.github.io/InverseProblem4NonPerturbativeQCD/assets/paper_spectral.png">
   <title>三粒子 N+2 谱函数工作台 | Inverse Problem Approach</title>
   <link rel="icon" href="./assets/lzu_logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./lab.css?v=sci-v4">
@@ -31,7 +31,7 @@
     <nav class="lab-site-actions" aria-label="工作台导航" data-label-zh="工作台导航" data-label-en="Workbench navigation">
       <a href="./index.html"><span class="lang-zh">返回主页</span><span class="lang-en">Home</span></a>
       <a href="./pion-bft.html"><span class="lang-zh">Pion BFT 工作台</span><span class="lang-en">Pion BFT</span></a>
-      <a href="https://arxiv.org/abs/2610.40111" target="_blank" rel="noopener noreferrer" aria-label="在 arXiv 查看 Application 论文（新标签页）" data-label-zh="在 arXiv 查看 Application 论文（新标签页）" data-label-en="View Applications paper on arXiv (opens in a new tab)"><span class="lang-zh">arXiv:2610.40111 ↗</span><span class="lang-en">arXiv:2610.40111 ↗</span></a>
+      <a href="https://arxiv.org/abs/2610.40111" target="_blank" rel="noopener noreferrer" aria-label="在 arXiv 查看 Applications 论文（新标签页）" data-label-zh="在 arXiv 查看 Applications 论文（新标签页）" data-label-en="View Applications paper on arXiv (opens in a new tab)"><span class="lang-zh">arXiv:2610.40111 ↗</span><span class="lang-en">arXiv:2610.40111 ↗</span></a>
       <button class="language-button" type="button" aria-label="切换语言" data-label-zh="切换语言" data-label-en="Switch language" aria-pressed="false"><span class="lang-zh">EN</span><span class="lang-en">中文</span></button>
     </nav>
   </header>
@@ -52,7 +52,7 @@
         </header>
 
         <!-- Plot Style & Baseline Comparison Toolbar -->
-        <div class="sci-toolbar" role="region" aria-label="图样式与基线叠加选项" data-label-zh="图样式与基线叠加选项" data-label-en="Plot style and baseline overlay options">
+        <div class="sci-toolbar" role="region" aria-label="图样式与基准叠加选项" data-label-zh="图样式与基准叠加选项" data-label-en="Plot style and baseline overlay options">
           <div class="sci-toolbar-group">
             <span class="sci-toolbar-label"><span class="lang-zh">图样式：</span><span class="lang-en">Figure Style:</span></span>
             <div class="sci-segmented" role="group" aria-label="选择图表排版样式">
@@ -62,7 +62,7 @@
           </div>
           <label class="sci-toggle">
             <input type="checkbox" id="toggle-baseline-overlay" checked>
-            <span><span class="lang-zh">叠加基线曲线</span><span class="lang-en">Overlay baseline</span></span>
+            <span><span class="lang-zh">叠加基准曲线</span><span class="lang-en">Overlay baseline</span></span>
           </label>
         </div>
 
@@ -117,7 +117,7 @@
                 <button type="button" class="sci-export-btn" data-export-chart="chart-pion" data-export-fmt="csv" data-export-name="fig1_pion_spectrum">CSV</button>
               </div>
             </header>
-            <div class="lab-figure-frame"><div id="chart-pion" class="lab-plot" role="img" aria-label="π 介子 pole 与连续谱" data-label-zh="π 介子 pole 与连续谱" data-label-en="Pion pole and continuum"></div></div>
+            <div class="lab-figure-frame"><div id="chart-pion" class="lab-plot" role="img" aria-label="π 介子极点与连续谱" data-label-zh="π 介子极点与连续谱" data-label-en="Pion pole and continuum"></div></div>
             <p class="sci-caption">
               <span class="lang-zh"><strong>Fig. 1.</strong> 轴矢通道重构谱函数 <em>ρ</em>(<em>s</em>)：总谱（蓝实线）、连续谱 <em>ρ</em><sup>c</sup>(<em>s</em>)（绿长虚线）与微扰参考 <em>ρ</em><sup>OPE</sup>(<em>s</em>)（黑点划线），标出 π 极点 <em>s</em> = <em>m</em><sub>π</sub>² 与三 π 阈值 <em>s</em><sub>th</sub> = (3<em>m</em><sub>π</sub>)²。</span>
               <span class="lang-en"><strong>Fig. 1.</strong> Reconstructed axial-vector spectral function <em>ρ</em>(<em>s</em>): total spectrum (solid blue), continuum <em>ρ</em><sup>c</sup>(<em>s</em>) (dashed green), and perturbative reference <em>ρ</em><sup>OPE</sup>(<em>s</em>) (dash-dotted black), with pion-pole <em>s</em> = <em>m</em><sub>π</sub>² and 3π-threshold <em>s</em><sub>th</sub> = (3<em>m</em><sub>π</sub>)² markers.</span>
@@ -154,12 +154,12 @@
             <div class="lab-controls lab-control-grid">
               <div class="lab-parameter" data-parameter="m_rho">
                 <div class="lab-parameter-head"><label for="range-m-rho"><span class="lab-parameter-name"><span class="lang-zh">ρ 质量</span><span class="lang-en">Rho mass</span></span><span class="lab-parameter-symbol">m<sub>ρ</sub></span></label><output id="value-m-rho" for="range-m-rho">--</output></div>
-                <input id="range-m-rho" class="lab-range" data-parameter="m_rho" type="range" min="0" max="6" step="1" value="3" list="n2-ticks-7" aria-label="rho 质量扫描档位" data-label-zh="rho 质量扫描档位" data-label-en="Rho mass scan level">
+                <input id="range-m-rho" class="lab-range" data-parameter="m_rho" type="range" min="0" max="6" step="1" value="3" list="n2-ticks-7" aria-label="ρ 质量扫描档位" data-label-zh="ρ 质量扫描档位" data-label-en="Rho mass scan level">
                 <div class="lab-range-scale"><span id="min-m-rho">--</span><span id="levels-m-rho">--</span><span id="max-m-rho">--</span></div>
               </div>
               <div class="lab-parameter" data-parameter="Gamma_rho">
                 <div class="lab-parameter-head"><label for="range-Gamma-rho"><span class="lab-parameter-name"><span class="lang-zh">ρ 宽度</span><span class="lang-en">Rho width</span></span><span class="lab-parameter-symbol">Γ<sub>ρ</sub></span></label><output id="value-Gamma-rho" for="range-Gamma-rho">--</output></div>
-                <input id="range-Gamma-rho" class="lab-range" data-parameter="Gamma_rho" type="range" min="0" max="6" step="1" value="3" list="n2-ticks-7" aria-label="rho 宽度扫描档位" data-label-zh="rho 宽度扫描档位" data-label-en="Rho width scan level">
+                <input id="range-Gamma-rho" class="lab-range" data-parameter="Gamma_rho" type="range" min="0" max="6" step="1" value="3" list="n2-ticks-7" aria-label="ρ 宽度扫描档位" data-label-zh="ρ 宽度扫描档位" data-label-en="Rho width scan level">
                 <div class="lab-range-scale"><span id="min-Gamma-rho">--</span><span id="levels-Gamma-rho">--</span><span id="max-Gamma-rho">--</span></div>
               </div>
             </div>
@@ -206,17 +206,17 @@
               <p class="lab-figure-index">REGULARIZATION &amp; MATCHING PARAMETERS</p>
               <h2 id="common-inputs-title"><span class="lang-zh">公共反演参数</span><span class="lang-en">Common Inverse-Problem Parameters</span></h2>
             </div>
-            <button class="lab-reset-button" id="reset-parameters" type="button"><span class="lang-zh">恢复默认基线</span><span class="lang-en">Reset defaults</span></button>
+            <button class="lab-reset-button" id="reset-parameters" type="button"><span class="lang-zh">恢复默认基准</span><span class="lang-en">Reset defaults</span></button>
           </header>
           <div class="lab-controls lab-control-grid">
             <div class="lab-parameter" data-parameter="alpha">
               <div class="lab-parameter-head"><label for="range-alpha"><span class="lab-parameter-name"><span class="lang-zh">Tikhonov 正则化</span><span class="lang-en">Tikhonov regularization</span></span><span class="lab-parameter-symbol">α</span></label><output id="value-alpha" for="range-alpha">--</output></div>
-              <input id="range-alpha" class="lab-range" data-parameter="alpha" type="range" min="0" max="6" step="1" value="3" list="n2-ticks-7" aria-label="正则化参数 alpha 扫描档位" data-label-zh="正则化参数 alpha 扫描档位" data-label-en="Regularization alpha scan level">
+              <input id="range-alpha" class="lab-range" data-parameter="alpha" type="range" min="0" max="6" step="1" value="3" list="n2-ticks-7" aria-label="正则化参数 α 扫描档位" data-label-zh="正则化参数 α 扫描档位" data-label-en="Regularization alpha scan level">
               <div class="lab-range-scale"><span id="min-alpha">--</span><span id="levels-alpha">--</span><span id="max-alpha">--</span></div>
             </div>
             <div class="lab-parameter" data-parameter="Lambda">
-              <div class="lab-parameter-head"><label for="range-Lambda"><span class="lab-parameter-name"><span class="lang-zh">连续谱分离尺度</span><span class="lang-en">Continuum separation scale</span></span><span class="lab-parameter-symbol">Λ</span></label><output id="value-Lambda" for="range-Lambda">--</output></div>
-              <input id="range-Lambda" class="lab-range" data-parameter="Lambda" type="range" min="0" max="6" step="1" value="3" list="n2-ticks-7" aria-label="分离尺度 Lambda 扫描档位" data-label-zh="分离尺度 Lambda 扫描档位" data-label-en="Separation scale Lambda scan level">
+              <div class="lab-parameter-head"><label for="range-Lambda"><span class="lab-parameter-name"><span class="lang-zh">连续谱分离标度</span><span class="lang-en">Continuum separation scale</span></span><span class="lab-parameter-symbol">Λ</span></label><output id="value-Lambda" for="range-Lambda">--</output></div>
+              <input id="range-Lambda" class="lab-range" data-parameter="Lambda" type="range" min="0" max="6" step="1" value="3" list="n2-ticks-7" aria-label="分离标度 Λ 扫描档位" data-label-zh="分离标度 Λ 扫描档位" data-label-en="Separation scale Lambda scan level">
               <div class="lab-range-scale"><span id="min-Lambda">--</span><span id="levels-Lambda">--</span><span id="max-Lambda">--</span></div>
             </div>
           </div>
@@ -295,7 +295,7 @@
                 </div>
                 <div>
                   <div class="lab-figure-frame"><div id="chart-ext-alpha-qoc" class="lab-plot lab-plot--compact"></div></div>
-                  <p class="sci-caption"><span class="lang-zh"><strong>Fig. 6b.</strong> 拟最优判据 <em>Q</em>(<em>α</em>) = ∫(<em>α</em> ∂<em>ρ</em><sup>c</sup>/∂<em>α</em>)² d<em>s</em> 随 <em>α</em> 的双对数曲线。</span><span class="lang-en"><strong>Fig. 6b.</strong> Log–log curve of the quasi-optimality diagnostic <em>Q</em>(<em>α</em>) = ∫(<em>α</em> ∂<em>ρ</em><sup>c</sup>/∂<em>α</em>)² d<em>s</em>.</span></p>
+                  <p class="sci-caption"><span class="lang-zh"><strong>Fig. 6b.</strong> 拟最优准则函数 <em>Q</em>(<em>α</em>) = ∫(<em>α</em> ∂<em>ρ</em><sup>c</sup>/∂<em>α</em>)² d<em>s</em> 随 <em>α</em> 的双对数曲线。</span><span class="lang-en"><strong>Fig. 6b.</strong> Log–log curve of the quasi-optimality diagnostic <em>Q</em>(<em>α</em>) = ∫(<em>α</em> ∂<em>ρ</em><sup>c</sup>/∂<em>α</em>)² d<em>s</em>.</span></p>
                 </div>
               </div>
             </div>

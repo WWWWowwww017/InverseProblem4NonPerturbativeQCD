@@ -214,13 +214,13 @@
 
     $("kpi-fpi").textContent = `${fpi.toFixed(2)} MeV`;
     $("kpi-fpi-delta").textContent = Math.abs(dFpi) < 5e-3
-      ? translate("基线值 (Δ = 0.00 MeV)", "Baseline (Δ = 0.00 MeV)")
-      : translate(`${dFpi >= 0 ? "+" : ""}${dFpi.toFixed(2)} MeV（较基线）`, `${dFpi >= 0 ? "+" : ""}${dFpi.toFixed(2)} MeV vs. baseline`);
+      ? translate("基准值 (Δ = 0.00 MeV)", "Baseline (Δ = 0.00 MeV)")
+      : translate(`${dFpi >= 0 ? "+" : ""}${dFpi.toFixed(2)} MeV（较基准）`, `${dFpi >= 0 ? "+" : ""}${dFpi.toFixed(2)} MeV vs. baseline`);
 
     $("kpi-fa1").textContent = `${fa1.toFixed(2)} MeV`;
     $("kpi-fa1-delta").textContent = Math.abs(dFa1) < 5e-3
-      ? translate("基线值 (Δ = 0.00 MeV)", "Baseline (Δ = 0.00 MeV)")
-      : translate(`${dFa1 >= 0 ? "+" : ""}${dFa1.toFixed(2)} MeV（较基线）`, `${dFa1 >= 0 ? "+" : ""}${dFa1.toFixed(2)} MeV vs. baseline`);
+      ? translate("基准值 (Δ = 0.00 MeV)", "Baseline (Δ = 0.00 MeV)")
+      : translate(`${dFa1 >= 0 ? "+" : ""}${dFa1.toFixed(2)} MeV（较基准）`, `${dFa1 >= 0 ? "+" : ""}${dFa1.toFixed(2)} MeV vs. baseline`);
 
     const qhd = computeQhdPct(dataset.grid.s, dataset.spectrum.total, dataset.spectrum.perturbative_reference);
     const lamVal = Number(dataset.parameter_values?.Lambda ?? dataset.grid.s[dataset.grid.s.length - 1]);
@@ -256,7 +256,7 @@
         P.lineTrace(
           baselineMaterialized.grid.s,
           baselineMaterialized.spectrum.total,
-          translate("基线总谱", "Baseline total"),
+          translate("基准总谱", "Baseline total"),
           P.PALETTE.slate,
           { width: 1.35, dash: "dot" }
         )
@@ -322,7 +322,7 @@
         P.lineTrace(
           baselineMaterialized.grid.s,
           baselineMaterialized.spectrum.rho_pi_kernel,
-          translate("基线 <i>h</i><sub><i>ρπ</i></sub>(<i>s</i>)", "Baseline <i>h</i><sub><i>ρπ</i></sub>(<i>s</i>)"),
+          translate("基准 <i>h</i><sub><i>ρπ</i></sub>(<i>s</i>)", "Baseline <i>h</i><sub><i>ρπ</i></sub>(<i>s</i>)"),
           P.PALETTE.slate,
           { width: 1.4, dash: "dot" }
         )
@@ -359,7 +359,7 @@
         P.lineTrace(
           baselineMaterialized.grid.s,
           baselineMaterialized.spectrum.total,
-          translate("基线总谱", "Baseline total"),
+          translate("基准总谱", "Baseline total"),
           P.PALETTE.slate,
           { width: 1.35, dash: "dot" }
         )

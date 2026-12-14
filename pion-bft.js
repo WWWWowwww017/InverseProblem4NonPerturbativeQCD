@@ -17,7 +17,7 @@
     Gamma_rho: "Γ<sub>ρ</sub> (GeV)",
     sigma0: "<i>σ</i><sub>0</sub> (GeV<sup>2</sup>)",
     mu: "<i>μ</i> (GeV)",
-    conds_GG: "⟨(<i>α</i><sub>s</sub>/π)<i>G</i><sup>2</sup>⟩ (GeV<sup>4</sup>)",
+    conds_GG: "⟨<i>α</i><sub>s</sub><i>G</i><sup>2</sup>⟩ (GeV<sup>4</sup>)",
     q2_min: "<i>q</i><sup>2</sup><sub>min</sub> (GeV<sup>2</sup>)",
     q2_max: "<i>q</i><sup>2</sup><sub>max</sub> (GeV<sup>2</sup>)",
     hx: "<i>h</i><sub><i>x</i></sub> (GeV<sup>2</sup>)",
@@ -256,7 +256,7 @@
 
   function displayParameterName(control) {
     if (control.name === "alpha") return "α (Tikhonov reg.)";
-    if (control.name === "conds_GG") return "conds_GG ⟨(αs/π)G²⟩";
+    if (control.name === "conds_GG") return "conds_GG ⟨αsG²⟩";
     if (control.name === "Mass1") return "Mass1 (M_a1)";
     if (control.name === "Gamma1") return "Gamma1 (Γ_a1)";
     return control.name;
