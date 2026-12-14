@@ -324,12 +324,12 @@
             </div>
           </li>
 
-          <!-- F-02: Tikhonov Regularization (Three Equivalent Views) -->
+          <!-- F-02: Tikhonov Regularization (Two Equivalent Views) -->
           <li class="pillar-step" id="foundation-tikhonov" data-reveal>
             <div class="pillar-step-head">
               <span class="pillar-num">02</span>
               <div>
-                <h3><span class="lang-zh">求解策略：Tikhonov 正则化的三种等价理解</span><span class="lang-en">Strategy: Three Equivalent Views of Tikhonov Regularization</span></h3>
+                <h3><span class="lang-zh">求解策略：Tikhonov 正则化的两种等价理解</span><span class="lang-en">Strategy: Two Equivalent Views of Tikhonov Regularization</span></h3>
               </div>
             </div>
             <div class="pillar-body">
@@ -338,7 +338,7 @@
                 <span class="lang-en">Regularization approximates the ill-posed inverse <span class="math-inline" data-math="K^{-1}">K⁻¹</span> by a family of bounded linear operators <span class="math-inline" data-math="R_\alpha: G\to F">Rα : G → F</span> satisfying <span class="math-inline" data-math="\lim_{\alpha\to 0} R_\alpha K f = f">lim(α→0) RαKf = f</span>, converting the ill-posed problem into a nearby well-posed one.</span>
               </p>
 
-              <div class="trio-grid">
+              <div class="trio-grid trio-grid--two">
                 <article class="trio-card">
                   <p class="trio-label">1. <span class="lang-zh">算子形式</span><span class="lang-en">Operator Form</span></p>
                   <div class="math-display" data-math="R_\alpha = (K^*K + \alpha I)^{-1}K^*" data-math-fallback="Rα = (K*K + αI)⁻¹K*">Rα = (K*K + αI)⁻¹K*</div>
@@ -346,15 +346,9 @@
                 </article>
 
                 <article class="trio-card">
-                  <p class="trio-label">2. <span class="lang-zh">泛函最小化（变分视角）</span><span class="lang-en">Functional Minimization</span></p>
+                  <p class="trio-label">2. <span class="lang-zh">泛函最小化</span><span class="lang-en">Functional Minimization</span></p>
                   <div class="math-display" data-math="J_\alpha(f) := \|Kf - g^\delta\|_G^2 + \alpha\|f\|_F^2" data-math-fallback="Jα(f) := ‖Kf − gδ‖G² + α‖f‖F²">Jα(f) := ‖Kf − gδ‖G² + α‖f‖F²</div>
                   <p><span class="lang-zh">第一项为数据残差（类似 <span class="math-inline" data-math="\chi^2">χ²</span> 拟合），第二项为惩罚项以压制高频振荡。<span class="math-inline" data-math="F=L^2">F = L²</span> 约束幅值，<span class="math-inline" data-math="F=H^1">F = H¹</span> 引入一阶导数显式编码平滑先验。</span><span class="lang-en">Balances data fidelity (residual, akin to a <span class="math-inline" data-math="\chi^2">χ²</span> fit) against a penalty norm suppressing high-frequency oscillations (<span class="math-inline" data-math="L^2">L²</span> bounds size; <span class="math-inline" data-math="H^1">H¹</span> enforces smoothness).</span></p>
-                </article>
-
-                <article class="trio-card">
-                  <p class="trio-label">3. <span class="lang-zh">奇异值分解（谱滤波视角）</span><span class="lang-en">SVD Spectral Filtering</span></p>
-                  <div class="math-display" data-math="f_\alpha = \sum_j \frac{\mu_j}{\mu_j^2 + \alpha}(g, g_j)\,f_j" data-math-fallback="fα = Σ [μj / (μj² + α)] (g, gj) fj">fα = Σ [μj/(μj²+α)] (g, gj) fj</div>
-                  <p><span class="lang-zh">相对于无正则化的 <span class="math-inline" data-math="1/\mu_j">1/μj</span>（在 <span class="math-inline" data-math="\mu_j\to 0">μj → 0</span> 时发散），滤波因子保留 <span class="math-inline" data-math="\mu_j^2 \gg \alpha">μj² ≫ α</span> 的物理主模，压制 <span class="math-inline" data-math="\mu_j^2 \ll \alpha">μj² ≪ α</span> 的噪声放大模。</span><span class="lang-en">Replaces the divergent <span class="math-inline" data-math="1/\mu_j">1/μj</span> weight with <span class="math-inline" data-math="\mu_j/(\mu_j^2+\alpha)">μj/(μj²+α)</span>, retaining dominant signal modes (<span class="math-inline" data-math="\mu_j^2 \gg \alpha">μj² ≫ α</span>) while damping noise-amplified modes (<span class="math-inline" data-math="\mu_j^2 \ll \alpha">μj² ≪ α</span>).</span></p>
                 </article>
               </div>
             </div>
